@@ -17,3 +17,11 @@ I don't think there is a practical way to determine if data is present in the da
 
 
 The most reliable way to workaround an invalid checksum is probably to read the note's INODE information, parse it, and make sure it ends with an 0x01.
+
+
+
+
+
+------
+
+duke_nukem_64.N64 seems to have a seriously messed up initial inode table, but a valid second one.
