@@ -36,4 +36,4 @@ When exporting files, the filename should be of the form `{GAME_CODE}.sav`, wher
 
 For example, A Perfect Dark note would be saved as `NPDE.sav`
 
-This is only for convention. The `.sav` extension is not required for importing. The user can rename the file however he or she wishes. The file is checked internally via the `0xCAFE` magic number, by ensuring that the page bytes are a multiple of 256 and does not exceed `31488` bytes.
+This is only for convention. The `.sav` extension is not required for importing. The user can rename the file however he or she wishes. The file is checked internally via the `0xCAFE` magic number and by ensuring that the page bytes are a multiple of 256 and does not exceed `31488` bytes.
