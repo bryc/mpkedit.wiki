@@ -1,5 +1,50 @@
+Update:
+Three patches need to be applied
+
+1. Checksums blocks in the ID Area should be copied to all backup slots (Issue arises in Quest64's Mpk reading)
+2. Invalid primary IndexTable needs to be replaced with _valid_ backup IndexTable if it exists
+3. If the final integrity check is successful, in some cases the IndexTable's checksum needs to be updated. This should be performed.
+
+#### Updating the ID Area Checksum blocks
+```js
+function updateChecksum(data, offset) // offset = 0x20, 0x60, 0x80, 0xC0
+{
+    for(var i = 0; i < 32; i++)
+    {
+        data[offset + i] = data[0x20 + i];
+    }
+}
+```
+#### Calculating IndexTable checksum
+```js
+Parser.checksum = 0;
+Parser.checksum += (p + p2); // literally 1 line for calculating the checksum
+
+// though keep in mind, you have to AND it with 0xFF after the loop when comparing:
+Parser.checksum &= 0xFF;
+
+// For example, this updates the IndexTable checksum if it's invalid:
+if(data[0x101] !== (indexTable.checksum & 0xFF))
+{
+    data[0x101] = (indexTable.checksum & 0xFF);
+}
+```
+
+#### Restoring a valid backup IndexTable
+```js
+    if(indexTable.error.count > 0 && indexTable2.error.count === 0)
+    {
+        for(var i = 0x100; i < 0x200; i++)
+        {
+            data[i] = data[i + 0x100];
+        }
+        var indexTable  = readIndexTable(data, false); // Redo the read operation, so everything's current
+    }
+```
+----
 [Checksum Generator](http://jsbin.com/tugeme)
 
+----
 
 tom_and_jerry.n64
 turok_3_e.n64
