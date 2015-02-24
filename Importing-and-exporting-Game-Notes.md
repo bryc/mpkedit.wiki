@@ -21,6 +21,9 @@ A quick and easy way to verify the length of the Game Data is to check if it's m
 ```
 
 ### The _Initial Index_ value can be repurposed
+
+Edit: Instead of using `0xCAFE`, we can simply check if offsets `0x06`, `0x0A` and `0x0B` are equal to zero, because they are always zero (most definitely `0x06`, because any value other than zero destroys the I-NODE link)
+
 Normal game notes contain a value for the initial index in the IndexTable, however this value will need to change depending if the specified slots are in use. Because of this, the value will be often have to be changed when importing. Importing game notes will insert them in the nearest free slot in sequence. 
 
 Instead of leaving the value alone and simply changing it later, we can define a custom value such as `0xCAFE` so the file can easily be identified.
