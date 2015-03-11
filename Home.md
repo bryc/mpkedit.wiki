@@ -1,1 +1,1 @@
-Welcome to the mempak wiki!
+Note: gameCode and companyCode must be validated in Note header. They can't be 0000000000 etc.
