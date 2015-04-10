@@ -6,6 +6,8 @@ Some titles won't rely on either codes, and instead use the `noteName`, such as 
 The offset `0x08` must have bit 1 set. If it's not set, most games cannot load saves.
 One error message is "CONTROLLER PAK NOT INSERTED". Buck Bumble reports "CORRUPT OR DAMAGED CONTROLLER PAK"
 
+`06 00 07 00 06` INFINITE LOOP
+
 // 1. MemPak : Actual data to be read
 // 2. Filesystem Class
 //      0. Initialisation
