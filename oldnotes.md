@@ -1,88 +1,26 @@
-Update:
-Three patches need to be applied
+_This is old. With the more intelligent parsing method used since, the correct index table can easily be determined, regardless what the internal checksum is._
 
-1. Checksums blocks in the ID Area should be copied to all backup slots (Issue arises in Quest64's Mpk reading)
-2. Invalid primary IndexTable needs to be replaced with _valid_ backup IndexTable if it exists
-3. If the final integrity check is successful, in some cases the IndexTable's checksum needs to be updated. This should be performed.
+---------------------------------------------------------
 
-#### Updating the ID Area Checksum blocks
-```js
-function updateChecksum(data, offset) // offset = 0x20, 0x60, 0x80, 0xC0
-{
-    for(var i = 0; i < 32; i++)
-    {
-        data[offset + i] = data[0x20 + i];
-    }
-}
-```
-#### Calculating IndexTable checksum
-```js
-Parser.checksum = 0;
-Parser.checksum += (p + p2); // literally 1 line for calculating the checksum
-
-// though keep in mind, you have to AND it with 0xFF after the loop when comparing:
-Parser.checksum &= 0xFF;
-
-// For example, this updates the IndexTable checksum if it's invalid:
-if(data[0x101] !== (indexTable.checksum & 0xFF))
-{
-    data[0x101] = (indexTable.checksum & 0xFF);
-}
-```
-
-#### Restoring a valid backup IndexTable
-```js
-    if(indexTable.error.count > 0 && indexTable2.error.count === 0)
-    {
-        for(var i = 0x100; i < 0x200; i++)
-        {
-            data[i] = data[i + 0x100];
-        }
-        var indexTable  = readIndexTable(data, false); // Redo the read operation, so everything's current
-    }
-```
-----
-[Checksum Generator](http://jsbin.com/tugeme)
-
-----
-
-tom_and_jerry.n64
-turok_3_e.n64
+    tom_and_jerry.n64
+    turok_3_e.n64
 
 Both games main INODE table has an incorrect checksum. The backup INODE table is valid, but empty.
 They both contain valid note entries, which agree with the main INODE table, despite having an invalid checksum.
 
 Tom and Jerry example:
 
-First INODE: 0x05
-[05] = 0x06
-[06] = 0x01
+    First INODE: 0x05
+    [05] = 0x06
+    [06] = 0x01
 
 Page 05 contains data: "00 9B FF DF 03 FF 04 79 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" page 6 is all zeroes.
 
-
 I don't think there is a practical way to determine if data is present in the data pages.
-
 
 The most reliable way to workaround an invalid checksum is probably to read the note's INODE information, parse it, and make sure it ends with an 0x01.
 
-
-
-
-
-------
-
 duke_nukem_64.N64 seems to have a seriously messed up initial inode table, but a valid second one.
-
-------
-
-
-The focus of this software is to allow users to read and edit mempak files. 
-Some files may contain errors, and unfortunately these errors may not be easily fixed.
-
-The software can be used to detect these errors, but is not designed to repair or recover them.
-Only fully valid mempak files will be supported. In the future, the ability to repair
-these files may be added.
 
 Both INODES are the same, but invalid
 -----------------------------------------------------
@@ -125,10 +63,6 @@ INODES are not the same. Chk1 is invalid, Chk2 is valid
     duke_nukem_64.N64
     conkers_bad_fur_day.n64
     
-    
-    
-
-
                 if(i >= 0x10A && i % 2 == 1 && i !== 0 ) {
                     var p = ref.data[i + 0x100];
                     if(((p >= 5 && p <= 0x7F) || p==3 || p==1) === false) {
@@ -136,11 +70,7 @@ INODES are not the same. Chk1 is invalid, Chk2 is valid
                     }
                 }
 
-
-
-
 ---
-
 
     /* Initialize drag and drop */
     //r2rbrnd2.n64
