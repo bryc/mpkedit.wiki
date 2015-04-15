@@ -1,3 +1,18 @@
+    4E 54 55 45 35 31 00 05 FF 23 00 00 00 00 00 00
+    2D 2E 2B 28 24 0F 25 2F 25 0F 18 00 00 00 00 00
+    4E 54 55 45 35 31 00 05 FF 23 00 00 00 00 00 00
+    2D 2E 2B 28 24 0F 25 2F 25 0F 18 00 00 00 00 00
+
+Here are two notes, they're duplicate Turok save headers that point to `0x05` on the IndexTable. The game allows it - allows you to choose from two different files, but they use the same data.
+
+I've yet to see this occur legitimately, so it could well be that this behavior is simply not checked on the  N64. Could use some investigating.
+
+What happens when you save your game? Does it create a new file, or overwrite the current file?
+Does it change the noteName? Does the game rely on the noteName in any way? Try with other games.
+
+--------------------------------------------------------------------------
+
+
 Most titles ignore *Notes* that have a completely empty `gameCode` and `companyCode`. 
 e.g. 00 00 00 00 and 00 00.
 
