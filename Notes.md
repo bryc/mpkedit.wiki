@@ -1,3 +1,6 @@
+1. Parser: Enforce Maximum Number of notes (16) (Does the implementation already take care of this?)
+2. Parser: Enforce Maximum Number of Indexes (123)
+
 
 **`parseNoteTable`:**
 1. `gameCode` typically must exist, and cannot be `00 00 00 00`. Most games rely on this for identifying associated notes.    For example, Gex 64 (NX2E) relies on the noteName only (In the format `GEX:%s`), and any gameCode will function as long as it's not completely empty.
