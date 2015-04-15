@@ -1,3 +1,16 @@
+
+**`parseNoteTable`:**
+1. `gameCode` typically must exist, and cannot be `00 00 00 00`. Most games rely on this for identifying associated notes.    For example, Gex 64 (NX2E) relies on the noteName only (In the format `GEX:%s`), and any gameCode will function as long as it's not completely empty.
+2. `publisherCode` also typically must exist, and cannot be `00 00` although some games don't care.
+3, `noteName` is typically not empty, and many games rely on this, especially when making use of **extensions**.
+Perhaps use a more strict mode by default, and have an option for a more lax mode (for salvaging repairable data).
+
+
+**`headerCheck`:**
+1. Certain bits in the data must be set to avoid some errors (Pak is full, etc). However, `headerCheck` validates checksums without setting it. These bits should be fixed if they are not set, to be more robust.
+
+--------------------------------------------------------------------------
+
     4E 54 55 45 35 31 00 05 FF 23 00 00 00 00 00 00
     2D 2E 2B 28 24 0F 25 2F 25 0F 18 00 00 00 00 00
     4E 54 55 45 35 31 00 05 FF 23 00 00 00 00 00 00
