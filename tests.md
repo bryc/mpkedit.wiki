@@ -15,3 +15,12 @@ gameCode|publisherCode|0x8:1|noteName
 gameCode|publisherCode|0x8:1|noteName
 ---|---|---|---
 ignored|ignored|Must be set<br>(Fails to load save)|`noteName` must start with 'GEX3:'
+
+## Turok: Dinosaur Hunter
+4E 54 55 45 35 31 00 05 02 00 00 00 1A 00 00 00 2D 2E 2B 28 24 0F 25 2F 25 0F 11 00 00 00 00 00
+
+gameCode|publisherCode|0x8:1|noteName
+---|---|---|---
+**Must** be `NTUE` |**Must** be `51`|Must be set<br>("Error: Game Not Loaded")|Can be anything
+
+* MemPak menu shows only first character of extension.
