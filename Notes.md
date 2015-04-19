@@ -52,14 +52,3 @@ One error message is "CONTROLLER PAK NOT INSERTED". Buck Bumble reports "CORRUPT
       4. Save file
 3. User Interface
 -->
-
-#Buck Bumble
-
-gameCode|publisherCode|0x8:1|noteName
----|---|---|---
-Must be `NBLE` |Must be `41`|Must be set<br>Corrupt/Damaged Error|`noteName` cannot change
-
-* Only one Note per Controller Pak
-* All 4 bytes of `noteName` extension must be `00`
-
------------------------------------
