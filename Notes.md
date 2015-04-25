@@ -1,3 +1,34 @@
+Any sequences which share an index will be considered invalid, and removed.
+
+[5] -> 7  -> 1
+[6] -> 7 -> 1
+[8] -> 1
+
+In the above situation, we have three key indexes (5, 6, and 8). They all end correctly with a 1.
+However, 5 and 6 seem to share the index 7. This is interpreted as an error, and both 5 and 6 are removed from the IndexTable. 
+
+[5] -> 6  -> 7 -> 8 -> 6
+
+In this example, index 8 indicates to go to index 6. This exhibits an infinite loop. All of the examples thus far happen because an index is used more than once.
+
+
+[5] -> 6 -> 5
+
+This example is different because it references a key index. As a result, it would be ignored by the parser. In a situation like this, this can be detected by comparing all indexes by all parsed indexes, looking for a match.
+
+Lessons learned:
+
+1. All Note Indexes in the NoteTable MUST exist as key indexes in the IndexTable.
+2. An Index can only be used ONCE within the IndexTable.
+3. All sequences MUST end with 0x01. Therefore, There are as many sequences as occurrences of 0x01.
+4. The list of parsed indexes must exactly match the original list of indexes.
+--------------------------------------
+
+
+
+
+
+
 1. Parser: Enforce Maximum Number of notes (16) (Does the implementation already take care of this?)
 2. Parser: Enforce Maximum Number of Indexes (123)
 
