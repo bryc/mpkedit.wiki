@@ -37,9 +37,10 @@ Lessons learned:
 
 
 **`parseNoteTable`:**
+
 1. `gameCode` typically must exist, and cannot be `00 00 00 00`. Most games rely on this for identifying associated notes.    For example, Gex 64 (NX2E) relies on the noteName only (In the format `GEX:%s`), and any gameCode will function as long as it's not completely empty.
 2. `publisherCode` also typically must exist, and cannot be `00 00` although some games don't care.
-3, `noteName` is typically not empty, and many games rely on this, especially when making use of **extensions**.
+3. `noteName` is typically not empty, and many games rely on this, especially when making use of **extensions**.
 Perhaps use a more strict mode by default, and have an option for a more lax mode (for salvaging repairable data).
 
 
