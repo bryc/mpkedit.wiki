@@ -22,6 +22,9 @@ Lessons learned:
 2. An Index can only be used ONCE within the IndexTable.
 3. All sequences MUST end with `0x01`. Therefore, There are as many sequences as occurrences of `0x01`.
 4. The list of parsed indexes must exactly match the original list of indexes.
+
+
+
 --------------------------------------
 
 
