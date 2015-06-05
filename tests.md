@@ -1,3 +1,5 @@
+This page is to test how different games handle the MemPak, specifically offset `0x8:1` in the note header.
+
 ## Buck Bumble
 `4E 42 4C 45 34 31 00 05 82 02 00 00 00 00 00 00 1B 2E 1C 24 0F 1B 2E 26 1B 25 1E 00 00 00 00 00`
 
