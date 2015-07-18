@@ -2,11 +2,10 @@
 #N64 Controller Pak data format
 The N64 Controller Pak contains 32 KiB (32,768 bytes) battery-backed SRAM. The entire capacity is divided into 128 sections (known as _“pages”_) of 256 bytes each. 123 of these pages are reserved for game saves, whereas the first 5 pages hold system data cruical to the function of the Controller Pak. Among other things, it holds 16 save entries (known as _“notes”_), meaning that no more than 16 save files can be stored on one Controller Pak. Each note can use any number of pages, so long as it does not exceed the 123 page limit.
 
-+ **Page 0**: Header
-+ **Page 1**: Index table, primary
-+ **Page 2**: Index table, backup
-+ **Page 3**: Note table (1 of 2)
-+ **Page 4**: Note table (2 of 2)
++ **[Page 0](#page-0-header-0x0000--0x00ff)**: Header
++ **[Page 1](#page-1-index-table-primary-0x0100--0x01ff)**: Index table, primary
++ **[Page 2](#page-2-index-table-backup-0x0200--0x02ff)**: Index table, backup
++ **[Page 3 & 4](#page-3-and-4-note-table-0x0300--0x04ff)**: Note table
 
 ###Page 0: Header (`0x0000 – 0x00FF`)
 
@@ -59,8 +58,8 @@ Offset        | Description
 `0x09`        | Unknown, might be game-specific? `0x03` is common
 `0x0A`        | Unknown, Typically set to `0x00`
 `0x0B`        | Unknown, Typically set to `0x00`
-`0x0C`        | Filename extension[0] (N64 encoding)
-`0x0D`        | Filename extension[1], non-standard (N64 encoding)
-`0x0E`        | Filename extension[2], non-standard (N64 encoding)
-`0x0F`        | Filename extension[3], non-standard (N64 encoding)?, 0 / 15 / 38 / 178
-`0x10`:`0x1F` | Note name[16] (N64 character encoding)
+`0x0C`        | Filename extension (N64 encoding)
+`0x0D`        | Filename extension, non-standard (N64 encoding)
+`0x0E`        | Filename extension, non-standard (N64 encoding)
+`0x0F`        | Filename extension, non-standard (N64 encoding)?, 0 / 15 / 38 / 178
+`0x10`:`0x1F` | Note name (N64 character encoding)
