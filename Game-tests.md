@@ -1,5 +1,3 @@
-This page is to test how different games handle the MemPak, specifically offset `0x8:1` in the note header.
-
 ## Buck Bumble
 `4E 42 4C 45 34 31 00 05 82 02 00 00 00 00 00 00 1B 2E 1C 24 0F 1B 2E 26 1B 25 1E 00 00 00 00 00`
 
@@ -7,9 +5,9 @@ gameCode|publisherCode|0x8:1|noteName
 ---|---|---|---
 **Must** be `NBLE` |**Must** be `41`|Must be set<br>(Corrupt/Damaged Error)|`noteName` cannot change
 
-* Only reads the first NBLE note; ignores any others.
+* Only reads first NBLE note; ignores others
 * All 4 bytes of `noteName` extension must be `00`
-* MemPak menu shows only first character of extension.
+* MemPak menu shows only first character of extension
 
 ## Gex 3: Deep Cover Gecko
 `4E 58 33 45 34 5A 00 05 02 03 00 00 00 00 00 00 20 1E 31 13 3E 0F 0F 0F 0F 0F 0F 0F 0F 0F 0F 00`
@@ -19,7 +17,7 @@ gameCode|publisherCode|0x8:1|noteName
 ignored|ignored|Must be set<br>(Fails to load save)|`noteName` must start with 'GEX3:'
 
 ## Turok: Dinosaur Hunter
-4E 54 55 45 35 31 00 05 02 00 00 00 1A 00 00 00 2D 2E 2B 28 24 0F 25 2F 25 0F 11 00 00 00 00 00
+`4E 54 55 45 35 31 00 05 02 00 00 00 1A 00 00 00 2D 2E 2B 28 24 0F 25 2F 25 0F 11 00 00 00 00 00`
 
 gameCode|publisherCode|0x8:1|noteName
 ---|---|---|---
