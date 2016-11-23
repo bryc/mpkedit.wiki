@@ -11,5 +11,9 @@ instantly. [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-2193530
 
 
 Ideas...
-
+* MPK/DexDrive archive - maybe clean up/maintain my collection of test MPK/N64 files collected across the net. Maybe aim collect valid-working saves for every game! :)
 * Raw data importing. Exporting is supported, but not import? Useful for hackers who want to hex-edit without the noteheader. Low priority because its trivial to workaround (Just ignore 32byte header!)
+* Improved Note format -A checksum to ensure validity of the data would be nice. Implement it as an extension to the current format.
+* Full DexDrive support - Currently DexDrive files are import-only and lose all DexDrive-specific info. DexDrive support could be nice for those who use that device, however I don't have one and am not familiar with the format
+* Advanced view - For data purists, the note table isn't wiped, sorted, and all 16 slots are visible. Stuff like that. Allows editing of MPK files with minimal modification to the file structure.
+* Hex view - Able to view Hex/Ascii of the game's data. maybe the note table data too. Useful for debugging and hacking.
