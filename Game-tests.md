@@ -1,3 +1,5 @@
+_Note: This page is a WIP. 0x8:1 refers to a bit in the checksummed header that has an effect in-game (trying to figure out what exactly). This page basically documents different behaviours shown in various circumstances. Should add screenshots and more concise info. A glossary would also be nice._
+
 <!-- DUKE ZERO HOUR, ROAD RASH 64 -->
 # General rules
 * gameCode and publisherCode cannot be `00 00 00 00`
@@ -21,6 +23,7 @@ gameCode|publisherCode|0x8:1|noteName
 gameCode|publisherCode|0x8:1|noteName
 ---|---|---|---
 ignored|ignored|Must be set<br>(Fails to load save)|`noteName` must start with 'GEX3:'
+<!-- Does Gex 3 truly ignore the general rule at the top? -->
 
 ## Turok: Dinosaur Hunter
     4E 54 55 45 35 31 00 05 02 00 00 00 1A 00 00 00
