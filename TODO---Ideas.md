@@ -17,3 +17,26 @@ Ideas...
 * Full DexDrive support - Currently DexDrive files are import-only and lose all DexDrive-specific info. DexDrive support could be nice for those who use that device, however I don't have one and am not familiar with the format
 * Advanced view - For data purists, the note table isn't wiped, sorted, and all 16 slots are visible. Stuff like that. Allows editing of MPK files with minimal modification to the file structure.
 * Hex view - Able to view Hex/Ascii of the game's data. maybe the note table data too. Useful for debugging and hacking.
+
+
+
+
+***
+
+**Code for resetting origin sort:**
+```js
+		if(!origin || origin.nodeName !== "TR") {return false;}
+
+		var origin_id = parseInt(origin.id);
+		var origin_slot = parseInt(origin.parentNode.children[origin.id].id);
+
+		if(origin_id > origin_slot) {
+			origin.parentNode.insertBefore(
+				origin, origin.parentNode.children[origin_id+1]);
+		}
+
+		if (origin_id < origin_slot) {
+			origin.parentNode.insertBefore(
+				origin, origin.parentNode.children[origin.id]);
+		}
+```
