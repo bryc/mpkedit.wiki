@@ -1,4 +1,4 @@
-*<div align=right>bryc | https://github.com/bryc/mempak | 2015</div>*
+*<div align=right>bryc | https://github.com/bryc/mempak | 2015 (WIP)</div>*
 #N64 Controller Pak data format
 The N64 Controller Pak contains 32 KiB (32,768 bytes) battery-backed SRAM. The entire capacity is divided into 128 sections (known as _“pages”_) of 256 bytes each. 123 of these pages are reserved for game saves, whereas the first 5 pages hold system data cruical to the function of the Controller Pak. Among other things, it holds 16 save entries (known as _“notes”_), meaning that no more than 16 save files can be stored on one Controller Pak. Each note can use any number of pages, so long as it does not exceed the 123 page limit.
 
