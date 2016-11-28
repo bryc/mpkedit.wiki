@@ -63,3 +63,11 @@ Offset        | Description
 `0x0E`        | Filename extension, non-standard (N64 encoding)
 `0x0F`        | Filename extension, non-standard (N64 encoding)?, 0 / 15 / 38 / 178
 `0x10`:`0x1F` | Note name (N64 character encoding)
+
+
+
+DexDrive N64 format is simple:
+
+    64 + (16*256)
+    64bytes - header
+    16*256 - 16 slots of 256 bytes - used for save text descriptions
