@@ -10,7 +10,7 @@ instantly. [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-2193530
 * Investigate [issue 8](https://github.com/bryc/mempak/issues/8) - duplicate note entry behaviour
 
 **Ideas...**
-
+* Customize colors... Needs an Options menu.
 * MPK/DexDrive archive - maybe clean up/maintain my collection of test MPK/N64 files collected across the net. Maybe aim collect valid-working saves for every game! :)
 * Raw data importing. Exporting is supported, but not import? Useful for hackers who want to hex-edit without the noteheader. Low priority because its trivial to workaround (Just ignore 32byte header!)
 * Improved Note format -A checksum to ensure validity of the data would be nice. Implement it as an extension to the current format.
