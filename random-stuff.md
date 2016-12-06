@@ -1,0 +1,591 @@
+# old version of mempak from Feb 7 2015 before git
+
+```js
+// On a real N64, if the first INODE table fails the checksum it automatically
+// uses the second one. I have a couple of files that exhibit this problem
+// but my implementation ignores it and still looks for valid notes.
+// It seems that despite the first INODE table's checksum being invalid,
+// the data seems to still correspond to the note table, and it seems valid.
+
+/*
+A lot of DexDrive saves seem to have issues with their INODE tables.
+Some match, yet have invalid checksums.
+Others don't match, and have only one valid checksum.
+This issue prevents the integrity of the data from being easily known.
+However, it seems the first INODE table, regardless of state, retains the correct
+INODE sectors for note entries. 
+
+ Workarounds for checksum issues, when note data is present.
+ 
+ One INODE table checksum is valid
+ One INODE table checksum is invalid
+ 
+ In this situation, the invalid INODE may hold correct data, while
+ the valid INODE show incorrect data.
+ 
+ The inverse can also be true: 
+ 
+ The valid INODE could hold correct data, while the invalid INODE
+ may show incorrect data.
+ 
+ To counter this, we can cross-reference both INODE tables against
+ the actual data on the pak, as well as any notes stored on the pak.
+ 
+ If all of the data is found empty, and one of the INODE tables
+ confirms this, then it should be assumed to be the correct INODE table.
+ 
+ However, if data is found, and one of the INODE tables and note table confirms this,
+ then it should be assumed to be the correct INODE.
+ 
+ Algorithm:
+ 
+ 1. For each Note Entry, check its firstINODE value.
+ 2. Ensure that it correlates to 0x06 or higher in the INODE table. 
+ 3. Loop through the data associated to that note.
+ 4. Confirm that data is present in each INODE sector.
+ 
+ Do this for both INODE tables.
+
+ 
+ Each Note
+*/
+
+console.log("Hello! Drag MemPaks into the browser window (not the console) to read out their contents and stuff.");
+
+// N64 font value decoding, japanese values are x'd out because i can't decipher kanji reliably to put them in proper order
+var code64 = {
+    0: "",
+    3: "",
+    15: " ",
+    16: "0",
+    17: "1",
+    18: "2",
+    19: "3",
+    20: "4",
+    21: "5",
+    22: "6",
+    23: "7",
+    24: "8",
+    25: "9",
+    26: "A",
+    27: "B",
+    28: "C",
+    29: "D",
+    30: "E",
+    31: "F",
+    32: "G",
+    33: "H",
+    34: "I",
+    35: "J",
+    36: "K",
+    37: "L",
+    38: "M",
+    39: "N",
+    40: "O",
+    41: "P",
+    42: "Q",
+    43: "R",
+    44: "S",
+    45: "T",
+    46: "U",
+    47: "V",
+    48: "W",
+    49: "X",
+    50: "Y",
+    51: "Z",
+    52: "!",
+    53: '"',
+    54: "#",
+    55: "'",
+    56: "*",
+    57: "+",
+    58: ",",
+    59: "-",
+    60: ".",
+    61: "/",
+    62: ":",
+    63: "=",
+    64: "?",
+    65: "@",
+    66: "。",
+    67: "゛",
+    68: "゜",
+    69: "ァ",
+    70: "ィ",
+    71: "ゥ",
+    72: "ェ",
+    73: "ォ",
+    74: "ッ",
+    75: "ャ",
+    76: "ュ",
+    77: "ョ",
+    78: "ヲ",
+    79: "ン",
+    80: "ア",
+    81: "イ",
+    82: "ウ",
+    83: "エ",
+    84: "オ",
+    85: "カ",
+    86: "キ",
+    87: "ク",
+    88: "ケ",
+    89: "コ",
+    90: "サ",
+    91: "シ",
+    92: "ス",
+    93: "セ",
+    94: "ソ",
+    95: "タ",
+    96: "チ",
+    97: "ツ",
+    98: "テ",
+    99: "ト",
+    100: "ナ",
+    101: "ニ",
+    102: "ヌ",
+    103: "ネ",
+    104: "ノ",
+    105: "ハ",
+    106: "ヒ",
+    107: "フ",
+    108: "ヘ",
+    109: "ホ",
+    110: "マ",
+    111: "ミ",
+    112: "ム",
+    113: "メ",
+    114: "モ",
+    115: "ヤ",
+    116: "ユ",
+    117: "ヨ",
+    118: "ラ",
+    119: "リ",
+    120: "ル",
+    121: "レ",
+    122: "ロ",
+    123: "ワ",
+    124: "ガ",
+    125: "ギ",
+    126: "グ",
+    127: "ゲ",
+    128: "ゴ",
+    129: "ザ",
+    130: "ジ",
+    131: "ズ",
+    132: "ゼ",
+    133: "ゾ",
+    134: "ダ",
+    135: "ヂ",
+    136: "ヅ",
+    137: "デ",
+    138: "ド",
+    139: "バ",
+    140: "ビ",
+    141: "ブ",
+    142: "ベ",
+    143: "ボ",
+    144: "パ",
+    145: "ピ",
+    146: "プ",
+    147: "ペ",
+    148: "ポ"
+};
+
+
+var mp   = {};
+var file = {};
+
+function extract(noteID) // for extracting a specific note!
+{
+    var A = document.createElement('a');
+    A.download = file.name + "_" + noteID + "_out.bin";
+    A.href = "data:application/octet-stream;base64," +
+             btoa(String.fromCharCode.apply(null, mp.notes[noteID].data));
+
+    A.dispatchEvent( new MouseEvent('click') );
+}
+
+function extractMPK() // for saving the entire file!
+{
+    var A = document.createElement('a');
+    A.download = file.name + "_" + "full" + "_out.mpk";
+    A.href = "data:application/octet-stream;base64," +
+             btoa(String.fromCharCode.apply(null, mp.data));
+
+    A.dispatchEvent( new MouseEvent('click') );
+}
+
+function deleteNote(noteID) // for deleting notes
+{
+    // Simple and efficient note deleting:
+    // It takes the note pointer and iterates
+    // over all associated inodes, setting
+    // them to 0x03 "free space".
+    //     It then sets the inode in the note table
+    // to 0x00 which effectively marks the file
+    // as free. Checksum is updated in primary
+    // INODE table.
+    var noteOffset  = 0x300 + (32 * noteID);
+    var inodes = mp.notes[noteID].inodes;
+    console.log(inodes);
+    
+    // iterate inodes and set them to free
+    for (var i = 0; i < inodes.length; i++)
+    {
+        var inodeOffset = 0x100 + (2 * inodes[i] + 1);
+        mp.data[inodeOffset] = 0x03;
+        console.log(inodeOffset, mp.data[inodeOffset]);
+
+    }
+    mp.data[noteOffset + 7] = 0x00;
+    console.log(mp.data[noteOffset + 7]);
+    
+    for(i = 0x100, chk = 0; i < 0x200; i++, chk &= 0xFF)
+    {
+        // Calculate the checksum
+        if(i >= 0x10A) { chk += mp.data[i]; }
+    }
+    mp.data[0x100 + 1] = chk;
+}
+
+function checkID(offset)
+{
+    var sum1 = (mp.data[offset + 28] << 8) + mp.data[offset + 29];
+    var sum2 = (mp.data[offset + 30] << 8) + mp.data[offset + 31];
+    for(var i = 0, sum = 0; i < 28; i+= 2, sum &= 0xFFFF)
+    {
+        sum += (mp.data[offset + i] << 8) + mp.data[offset + i + 1];
+    }
+    
+    // Detect DexDrive invalid header
+    if(   (sum == sum1)  && ((0xFFF2 - sum) != sum2) && ((0xFFF2 - sum) == sum2 ^ 0x0C ))
+    {
+        // Update sum2
+        mp.data[offset + 31] ^= 0x0C;
+        sum2 = (mp.data[offset + 30] << 8) + mp.data[offset + 31];
+    }
+
+        return ((sum == sum1) && ((0xFFF2 - sum) == sum2));
+}
+
+function readMemPak()
+{
+    console.clear();
+    console.log("%cReading file: " + file.name, "font:900 14px verdana");
+    
+    mp.notes     = [];
+    mp.inodes    = [];
+    mp.freePages = 0;
+    mp.usedNotes = 0;
+    
+    // header operations
+    var checkHeader = checkID(0x20);
+    var ch0 = checkID(0x60);
+    var ch1 = checkID(0x80);
+    var ch2 = checkID(0xC0);
+
+    if (checkHeader === false)
+    {
+        console.log("Not a valid Controller Pak file.");
+        return false;
+    } else {
+        console.log("Header checksum valid  : ", checkHeader);
+        console.log("Other header checksums : ", ch0, ch1, ch2);
+    }
+
+    // INODE table operations
+    for(var i = 0x100, chk = 0, chk2 = 0, cnt = 0; i < 0x200; i++)
+    {
+        // Sum the identical bytes of the INODE table
+        if(mp.data[i] === mp.data[i + 0x100]) { cnt++; }
+        
+        // Calculate the checksum
+        if(i >= 0x10A) { chk += mp.data[i]; }
+        // Calculate the checksum
+        if(i >= 0x10A) { chk2 += mp.data[i + 0x100]; }
+        
+        // Sum the number of free pages
+        if(i >= 0x10A && mp.data[i] === 0x03) { mp.freePages++; }
+        
+        // Collect array of INODE values
+        if((i & 0x01) === 1) { mp.inodes.push(mp.data[i]); }
+    }
+    mp.usedPages = (123 - mp.freePages);
+    mp.inodeIsIdentical = (cnt === 256);
+   // TODO: Verbose checksum validation. Cannot just simply be a >= 0x51.
+   // because checksum overflows to 0. Perhaps save the full checksum as well?
+    mp.inodeChecksumCorrect  = (mp.data[0x101] === (chk  & 0xFF)) && chk  !== 0;
+    mp.inodeChecksumCorrect2 = (mp.data[0x201] === (chk2 & 0xFF)) && chk2 !== 0;
+    
+    console.log("Inode tables identical : ", mp.inodeIsIdentical);
+    console.log("Inode checksum correct : ", mp.inodeChecksumCorrect);
+    console.log("Inode checksum2 correct: ", mp.inodeChecksumCorrect2);
+    console.log("Number of used pages   : ", mp.usedPages);
+    console.log("Number of free pages   : ", mp.freePages,"\n");
+  
+  if((mp.inodeIsIdentical && mp.inodeChecksumCorrect && mp.inodeChecksumCorrect2 ) === false)
+    {
+      console.warn("Warning: Problems found with INODE data. It may be corrupt or invalid.","\n-----\n\n\n");
+    }
+   
+    // Note table operations
+    for(i = 0x300, j = 0; i < 0x500; i += 32, j++)
+    {
+        // The first thing we need to know is the inode value
+        // of each note entry. It should be between 5 and 127
+        // to indicate that data is present
+        
+
+        var b = mp.data[i + 7];
+        
+        // Additional things to check
+        var b1 = mp.data[i + 0x0A];
+        var b2 = mp.data[i + 0x0B];
+        var b3 = mp.data[i + 6];
+        var b4 = mp.data[i + 8] & 0x02;
+        
+        if(b >= 5 && b <= 127 && b1 === 0x00 && b2 === 0x00 && b3 === 0x00)
+        {
+            mp.usedNotes++;
+            
+            var gameNote    = {};
+            gameNote.inodes = [b];
+            gameNote.pages  = 1;
+            gameNote.data   = [];
+            gameNote.name   = "";
+            
+            // Game ID, Vendor etc
+            gameNote.game_id = String.fromCharCode(mp.data[i + 0], mp.data[i + 1], mp.data[i + 2]);
+            gameNote.region  = String.fromCharCode(mp.data[i + 3]);
+            gameNote.vendor  = String.fromCharCode(mp.data[i + 4], mp.data[i + 5]);
+
+            // Cycle through the inode table to find subsequent inodes
+            
+            var nextInode = mp.inodes[b];
+            while(nextInode >= 5 && nextInode <= 127)
+            {
+                // infinite loop here. need a method of validating file format.
+                if(gameNote.inodes.indexOf(nextInode) > -1 ){break;}
+                gameNote.inodes.push(nextInode);
+                nextInode = mp.inodes[nextInode];
+                gameNote.pages++;
+            }
+            var k;
+            // Let's use our inodes to collect the data
+            for(var inode in gameNote.inodes)
+            {
+                var dataOffset = 256 * gameNote.inodes[inode];
+                for(k = 0; k < 256; k++)
+                {
+                    gameNote.data.push(mp.data[dataOffset + k]);
+                }
+            }
+
+            // Get note name and extension
+            for(k = 0; k < 16; k++)
+            {
+                gameNote.name += code64[ mp.data[i + 16 + k] ];
+            }
+            if(mp.data[i + 12] !== 0)
+            {
+                gameNote.name += "." + code64[ mp.data[i + 12] ];
+            }
+
+            console.log(
+                j, gameNote.name, gameNote.game_id + gameNote.region, gameNote.vendor,
+                "Pages: " + gameNote.pages + " (" + gameNote.data.length + " bytes)"
+                );
+            console.log("\t" + gameNote.inodes + "\n");
+                
+            mp.notes.push(gameNote);
+        }
+    }
+    
+    mp.freeNotes = (16 - mp.usedNotes);
+    console.log("Number of used notes   : ", mp.usedNotes);
+    console.log("Number of free notes   : ", mp.freeNotes);
+}
+
+/* Drag handler */
+document.ondragover = function () { return false; };
+
+document.ondrop = function (e)
+{
+    //for(var w = 0; w < e.dataTransfer.files.length; w++)
+    //{
+    // Grab the file target, then read out 36 KB
+    var filez = e.dataTransfer.files[0];
+    var f = new FileReader();
+    f.filez = filez;
+    f.readAsArrayBuffer( filez.slice(0, 36928) );
+    // ----
+    f.onload = function (evt)
+    {
+        // Temporary array for read access
+        var _data = new Uint8Array(evt.target.result);
+        
+        // Let's check if it's a DexDrive file and strip the leading 0x1040 bytes
+        for (var i = 0, dex = ""; i < 0x0B; i++)
+        {
+            dex += String.fromCharCode( _data[i] );
+        }
+        if (dex === "123-456-STD")
+        {
+            _data = _data.subarray(0x1040);
+        }
+
+        // Create a proper byte array of the data
+        mp.data = new Uint8Array(32768);
+        for(i = 0; i < 32768; i++)
+        {
+            mp.data[i] = _data[i];
+        }
+        file.name = evt.target.filez.name;
+        // Then we start reading the data.
+        readMemPak();
+    };
+   // }
+    return false;
+};
+```
+
+***
+#PSX format. maybe in the future!
+
+        Memory Card Data Format
+        -----------------------
+
+        Data Size
+          Total Memory 128KB = 131072 bytes = 20000h bytes
+          1 Block 8KB = 8192 bytes = 2000h bytes
+          1 Frame 128 bytes = 80h bytes
+        The memory is split into 16 blocks (of 8 Kbytes each), and each block is split
+        into 64 sectors (of 128 bytes each). The first block is used as Directory, the
+        remaining 15 blocks are containing Files, each file can occupy one or more
+        blocks.
+
+        Header Frame (Block 0, Frame 0)
+          00h-01h Memory Card ID (ASCII "MC")
+          02h-7Eh Unused (zero)
+          7Fh     Checksum (all above bytes XORed with each other) (usually 0Eh)
+
+        Directory Frames (Block 0, Frame 1..15)
+          00h-03h Block Allocation State
+                    00000051h - In use ;first-or-only block of a file
+                    00000052h - In use ;middle block of a file (if 3 or more blocks)
+                    00000053h - In use ;last block of a file   (if 2 or more blocks)
+                    000000A0h - Free   ;freshly formatted
+                    000000A1h - Free   ;deleted (first-or-only block of file)
+                    000000A2h - Free   ;deleted (middle block of file)
+                    000000A3h - Free   ;deleted (last block of file)
+          04h-07h Filesize in bytes (2000h..1E000h; in multiples of 8Kbytes)
+          08h-09h Pointer to the NEXT block number (minus 1) used by the file
+                    (ie. 0..14 for Block Number 1..15) (or FFFFh if last-or-only block)
+          0Ah-1Eh Filename in ASCII, terminated by 00h (max 20 chars, plus ending 00h)
+          1Fh     Zero (unused)
+          20h-7Eh Garbage (usually 00h-filled)
+          7Fh     Checksum (all above bytes XORed with each other)
+        Filesize [04h..07h] and Filename [0Ah..1Eh] are stored only in the first
+        directory entry of a file (ie. with State=51h or A1h), other directory entries
+        have that bytes zero-filled.
+
+        Filename Notes
+        The first some letters of the filename should indicate the game to which the
+        file belongs, in case of commercial games this is conventionally done like so:
+        Two character region code:
+          "BI"=Japan, "BE"=Europe, "BA"=America
+        followed by 10 character game code,
+          in "AAAA-NNNNN" form     ;for Pocketstation executables replace "-" by "P"
+        where the "AAAA" part does imply the region too; (SLPS/SCPS=Japan,
+        SLUS/SCUS=America, SLES/SCES=Europe) (SCxS=Made by Sony, SLxS=Licensed by
+        Sony), followed by up to 8 characters,
+          "abcdefgh"
+        (which may identify the file if the game uses multiple files; this part often
+        contains a random string which seems to be allowed to contain any chars in
+        range of 20h..7Fh, of course it shouldn't contain "?" and "*" wildcards).
+
+        Broken Sector List (Block 0, Frame 16..35)
+          00h-03h Broken Sector Number (Block*64+Frame) (FFFFFFFFh=None)
+          04h-7Eh Garbage (usually 00h-filled) (some cards have [08h..09h]=FFFFh)
+          7Fh     Checksum (all above bytes XORed with each other)
+        If Block0/Frame(16+N) indicates that a given sector is broken, then the data
+        for that sector is stored in Block0/Frame(36+N).
+
+        Broken Sector Replacement Data (Block 0, Frame 36..55)
+          00h-7Fh Data (usually FFh-filled, if there's no broken sector)
+
+        Unused Frames (Block 0, Frame 56..62)
+          00h-7Fh Unused (usually FFh-filled)
+
+        Write Test Frame (Block 0, Frame 63)
+        Reportedly "write test". Usually same as Block 0 ("MC", 253 zero-bytes, plus
+        checksum 0Eh).
+
+        Title Frame (Block 1..15, Frame 0) (in first block of file only)
+          00h-01h  ID (ASCII "SC")
+          02h      Icon Display Flag
+                     11h...Icon has 1 frame  (static) (same image shown forever)
+                     12h...Icon has 2 frames (animated) (changes every 16 PAL frames)
+                     13h...Icon has 3 frames (animated) (changes every 11 PAL frames)
+                    Values other than 11h..13 seem to be treated as corrupted file
+                    (causing the file not to be listed in the bootmenu)
+          03h      Block Number (1-15)  "icon block count"  Uh?
+                           (usually 01h or 02h... might be block number within
+                           files that occupy 2 or more blocks)
+                           (actually, that kind of files seem to HAVE title frames
+                           in ALL of their blocks; not only in their FIRST block)
+                           (at least SOME seem to have such duplicated title frame,
+                           but not all?)
+          04h-43h  Title in Shift-JIS format (64 bytes = max 32 characters)
+          44h-4Fh  Reserved (00h)
+          50h-5Fh  Reserved (00h)  ;<-- this region is used for the Pocketstation
+          60h-7Fh  Icon 16 Color Palette Data (each entry is 16bit CLUT)
+        For more info on entries [50h..5Fh], see
+        --> Pocketstation File Header/Icons
+
+        Icon Frame(s) (Block 1..15, Frame 1..3) (in first block of file only)
+          00h-7Fh  Icon Bitmap (16x16 pixels, 4bit color depth)
+        Note: The icons are shown in the BIOS bootmenu (which appears when starting the
+        PlayStation without a CDROM inserted). The icons are drawn via GP0(2Ch)
+        command, ie. as Textured four-point polygon, opaque, with texture-blending,
+        whereas the 24bit blending color is 808080h (so it's quite the same as raw
+        texture without blending). As semi-transparency is disabled, Palette/CLUT
+        values can be 0000h=FullyTransparent, or 8000h=SolidBlack (the icons are
+        usually shown on a black background, so it doesn't make much of a difference).
+
+        Data Frame(s) (Block 1..15, Frame N..63; N=excluding any Title/Icon Frames)
+          00h-7Fh  Data
+        Note: Files that occupy more than one block are having only ONE Title area, and
+        only one Icon area (in the first sector(s) of their first block), the
+        additional blocks are using sectors 0..63 for plain data.
+
+        Shift-JIS Character Set (16bit) (used in Title Frames)
+        Can contain japanese or english text, english characters are encoded like so:
+          81h,40h      --> SPC
+          81h,43h..97h --> punctuation marks
+          82h,4Fh..58h --> "0..9"
+          82h,60h..79h --> "A..Z"
+          82h,81h..9Ah --> "a..z"
+        Titles shorter than 32 characters are padded with 00h-bytes.
+        Note: The titles are <usually> in 16bit format (even if they consist of raw
+        english text), however, the BIOS memory card manager does also accept 8bit
+        characters 20h..7Fh (so, in the 8bit form, the title could be theoretically up
+        to 64 characters long, but, nethertheless, the BIOS displays only max 32
+        chars).
+        For displaying Titles, the BIOS includes a complete Shift-JIS character set,
+        --> BIOS Character Sets
+        Shift-JIS is focused on asian languages, and does NOT include european letters
+        (eg. such with accent marks). Although the non-japanese PSX BIOSes DO include a
+        european character set, the BIOS memory card manager DOESN'T seem to translate
+        any title character codes to that character set region.
+
+
+        var t = "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7E 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0B 04 00 00 01 00 0A 0A 01 00 00 00 FC D6 81".split(" ");
+        
+        for(var i = 0, y = 0; i<t.length; i++)
+        {
+            y ^= parseInt(t[i], 16);
+        }
+        console.log(y.toString(16));
+http://www.raphnet.net/electronique/psx_adaptor/Playstation.txt
