@@ -17,6 +17,7 @@ Game Testing stuff
 
 
 **Ideas...**
+* A percentage bar for used pages and used notes.
 * Customize colors... Needs an Options menu.
 * MPK/DexDrive archive - maybe clean up/maintain my collection of test MPK/N64 files collected across the net. Maybe aim collect valid-working saves for every game! :)
 * Raw data importing. Exporting is supported, but not import? Useful for hackers who want to hex-edit without the noteheader. Low priority because its trivial to workaround (Just ignore 32byte header!)
