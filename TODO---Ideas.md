@@ -4,7 +4,7 @@ Just a list of things to do, from issues, etc.
 * Verbose file debugging
 * Create a publisherCode database
 * Revamp the GUI code and implement a Settings menu to enable/disable features
-* <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all
+* <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all - drag notes between browser windows?
 instantly. [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080)
 * Implement DexDrive comment support, and saving as DexDrive.
 * Implement a64 import
