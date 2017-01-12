@@ -1,13 +1,18 @@
 Just a list of things to do, from issues, etc.
 
 **TODO**
-
-* <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done
-* Game testing - collect data on game behaviours (concurrently with issue 4)
-* Investigate [issue 4](https://github.com/bryc/mempak/issues/4) - follow N64 lib functions closely (study it)
+* Verbose file debugging
+* Create a publisherCode database
+* Revamp the GUI code and implement a Settings menu to enable/disable features
+* <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all
 instantly. [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080)
-* Figure out what unused header areas does, possibly add a wipe feature, or something else.
+* Implement DexDrive comment support, and saving as DexDrive.
+Game Testing stuff
 * Investigate [issue 8](https://github.com/bryc/mempak/issues/8) - duplicate note entry behaviour
+* Investigate [issue 4](https://github.com/bryc/mempak/issues/4) - follow N64 lib functions closely (study it)
+* Game testing - collect data on game behaviours (concurrently with issue 4)
+* Figure out what unused header areas does, possibly add a wipe feature, or something else.
+
 
 **Ideas...**
 * Customize colors... Needs an Options menu.
