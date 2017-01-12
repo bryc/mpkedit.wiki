@@ -7,6 +7,8 @@ Just a list of things to do, from issues, etc.
 * <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all
 instantly. [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080)
 * Implement DexDrive comment support, and saving as DexDrive.
+* Implement a64 import
+* Implement new note format (support a64 and dexdrive comments)
 Game Testing stuff
 * Investigate [issue 8](https://github.com/bryc/mempak/issues/8) - duplicate note entry behaviour
 * Investigate [issue 4](https://github.com/bryc/mempak/issues/4) - follow N64 lib functions closely (study it)
