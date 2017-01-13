@@ -1,3 +1,36 @@
+# DexDrive GME (PSX, compatible?) header format (nocash description)
+
+
+    000h 12   ASCII String "123-456-STD",00h
+    00Ch 4    Usually zerofilled (or meaningless garbage in some files)
+    010h 5    Always 00h,00h,01h,00h,01h
+    015h 16   Copy of Sector 0..15 byte[00h] ;"M", followed by allocation states
+    025h 16   Copy of Sector 0..15 byte[08h] ;00h, followed by next block values
+    035h 11   Usually zerofilled (or meaningless garbage in some files)
+    040h F00h Fifteen Description Strings (each one 100h bytes, padded with 00h)
+    F40h 128K Memory Card Image (128K) (unused sectors 00h or FFh filled)
+
+# Adaptoid note format
+
+		// .a64 header should look something like this:
+		// NBCE 01 0203 0 {} {BLASTCORPS GAME}
+		// first 4 chars are the first 4 bytes
+		// next 2 chars are the next 2 bytes
+		// next 4 chars are bytes 8 and 9, in hex (huh?)
+		// next character is byte 10, in hex (but only one character this time)
+		// now we've got two sets of braces... the first one contains byte 12 in encoded form (use ReverseNotesA)
+		// the second one should contain bytes 16 through 31 (ReverseNotesA)
+```
+a64-notes
+[Game Save Description (optional, written by user)]
+a64-data
+[Game Header Data]
+[64x230 Character Hex Code]
+a64-crc
+[8 Character CRC Code]
+a64-end
+```
+
 # old version of mempak from Feb 7 2015 before git
 
 ```js
