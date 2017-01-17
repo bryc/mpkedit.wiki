@@ -1,15 +1,17 @@
 Just a list of things to do, from issues, etc.
 
 **TODO**
-* <s>Implement a64 import</s>--forget it, not a viable format(nrage is buggy and creates invalid a64 anyway)
 * Verbose file debugging
 * Revamp the GUI code and implement a Settings menu to enable/disable features
-* <s>Create a publisherCode database</s>
-* <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all - drag notes between browser windows?
+ * <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all - drag notes between browser windows?
 instantly.
-* <s>Implement DexDrive comment support</s>, and saving as DexDrive (probably wont do this).
 * Implement new note format (support comments)
-Game Testing stuff
+* <s>Create a publisherCode database</s>
+* <s>Implement DexDrive comment support</s>, and saving as DexDrive (probably wont do this).
+* <s>Implement a64 import</s>--forget it, not a viable format(nrage is buggy and creates invalid a64 anyway)
+
+#Game Testing stuff
+
 * Investigate [issue 8](https://github.com/bryc/mempak/issues/8) - duplicate note entry behaviour
 * Investigate [issue 4](https://github.com/bryc/mempak/issues/4) - follow N64 lib functions closely (study it)
 * Game testing - collect data on game behaviours (concurrently with issue 4)
@@ -17,13 +19,13 @@ Game Testing stuff
 
 
 **Ideas...**
-* <s>A percentage bar for used pages and used notes.</s>
 * Customize colors... Needs an Options menu.
 * MPK/DexDrive archive - maybe clean up/maintain my collection of test MPK/N64 files collected across the net. Maybe aim collect valid-working saves for every game! :)
 * Raw data importing. Exporting is supported, but not import? Useful for hackers who want to hex-edit without the noteheader. Low priority because its trivial to workaround (Just ignore 32byte header!) - Import raw save data [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080)
-* <s>Full DexDrive support - Currently DexDrive files are import-only and lose all DexDrive-specific info. DexDrive support could be nice for those who use that device.</s> Files mostly useless and software 16bit only (Salvaging comments implemented).
 * Advanced view - For data purists, the note table isn't wiped, sorted, and all 16 slots are visible. Stuff like that. Allows editing of MPK files with minimal modification to the file structure.
 * Hex view - Able to view Hex/Ascii of the game's data. maybe the note table data too. Useful for debugging and hacking.
+* <s>A percentage bar for used pages and used notes.</s>
+* <s>Full DexDrive support - Currently DexDrive files are import-only and lose all DexDrive-specific info. DexDrive support could be nice for those who use that device.</s> Files mostly useless and software 16bit only (Salvaging comments implemented).
 
 ***
 
