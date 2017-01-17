@@ -1,14 +1,14 @@
 Just a list of things to do, from issues, etc.
 
 **TODO**
-* Implement a64 import
+* <s>Implement a64 import</s>--forget it, not a viable format(nrage is buggy and creates invalid a64 anyway)
 * Verbose file debugging
 * Revamp the GUI code and implement a Settings menu to enable/disable features
 * <s>Create a publisherCode database</s>
 * <s>Investigate [issue 14](https://github.com/bryc/mempak/issues/14) - Note drag and reorder improvements (high priority)</s> - Half done - Fix the note-reordering completely, once and for all - drag notes between browser windows?
 instantly.
 * <s>Implement DexDrive comment support</s>, and saving as DexDrive (probably wont do this).
-* Implement new note format (support a64 and dexdrive comments)
+* Implement new note format (support comments)
 Game Testing stuff
 * Investigate [issue 8](https://github.com/bryc/mempak/issues/8) - duplicate note entry behaviour
 * Investigate [issue 4](https://github.com/bryc/mempak/issues/4) - follow N64 lib functions closely (study it)
