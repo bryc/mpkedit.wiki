@@ -19,6 +19,7 @@ instantly.
 
 
 **Ideas...**
+* Translation table for noteNames ... e.g. "ASB '99 ROSTER" -> "All-Star Baseball '99 - Roster" or "DKRACING-TIMES" -> "Diddy Kong Racing - Track time records"
 * Customize colors... Needs an Options menu.
 * MPK/DexDrive archive - maybe clean up/maintain my collection of test MPK/N64 files collected across the net. Maybe aim collect valid-working saves for every game! :)
 * Raw data importing. Exporting is supported, but not import? Useful for hackers who want to hex-edit without the noteheader. Low priority because its trivial to workaround (Just ignore 32byte header!) - Import raw save data [Issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080)
