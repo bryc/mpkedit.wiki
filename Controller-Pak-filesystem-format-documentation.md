@@ -1,4 +1,30 @@
 *<div align=right>bryc | https://github.com/bryc/mempak | 2015 (WIP)</div>*
+
+The Controller Pak filesystem (also known as PFS) shares many concepts originating in the FAT filesystem, particularly FAT16. It contains analogues to the *boot sector*, *File Allocation Table*, and *Directory Entry structure* that originated with FAT. However there are many distinct differences that make it unique.
+
+Unlike FAT, PFS has no concept of a data cluster, which is a contiguous group of sectors. Instead, the entire memory is divided into 256-byte sectors. The boot sector has been entirely repurposed and is used to store a serial number, some configuration bits, as well as an undefined label area. There is also a checksum protecting part of this sector.
+
+The file allocation table in PFS uses different values than FAT for markers such as _free space_ and _end-of-file_. It also contains a simple 8-bit checksum in the first node.
+
+Sector 4 and 5 (starting from 1) contain a fixed file entry structure. There are only sixteen available file entries, with directories not supported. Entries have a unique format that doesn't include fields such as a "date created" timestamp or filesize, and are referred to as _notes_.
+
+## Terms 
+
+**Page**: A page refers to a sector. Save data is made up of _n_ pages.<br>
+**Note**: Notes refer to a file-entry structure that represents a game save file.<br>
+**Page 0**: Boot sector. MPK Header. Serial/label area.<br>
+**Page 1**: Index table. File allocation table (Sector allocation table). Index node table. Linked list of nodes.<br>
+**Page 2**: Backup of **Page 1**.<br>
+**Page 3**: (1/2) File entry structures. Note entry structures. Table? List?<br>
+**Page 4**: (2/2) continuation of **Page 3**<br>
+**Page 5**: First free page. Further pages are also free.<br>
+
+
+
+------------------
+
+
+
 #N64 Controller Pak data format
 The N64 Controller Pak contains 32 KiB (32,768 bytes) battery-backed SRAM. The entire capacity is divided into 128 sections (known as _“pages”_) of 256 bytes each. 123 of these pages are reserved for game saves, whereas the first 5 pages hold system data cruical to the function of the Controller Pak. Among other things, it holds 16 save entries (known as _“notes”_), meaning that no more than 16 save files can be stored on one Controller Pak. Each note can use any number of pages, so long as it does not exceed the 123 page limit.
 
