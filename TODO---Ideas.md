@@ -19,6 +19,7 @@ instantly.
 
 
 **Ideas...**
+* If file is a "New" file (ie. not an opened file), open Modal popup to allow user to supply filename
 * Undo delete
 * Translation table for noteNames ... e.g. "ASB '99 ROSTER" -> "All-Star Baseball '99 - Roster" or "DKRACING-TIMES" -> "Diddy Kong Racing - Track time records"
 * Customize colors... Needs an Options menu.
