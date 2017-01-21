@@ -19,6 +19,7 @@ instantly.
 
 
 **Ideas...**
+* Undo delete
 * Translation table for noteNames ... e.g. "ASB '99 ROSTER" -> "All-Star Baseball '99 - Roster" or "DKRACING-TIMES" -> "Diddy Kong Racing - Track time records"
 * Customize colors... Needs an Options menu.
 * MPK/DexDrive archive - maybe clean up/maintain my collection of test MPK/N64 files collected across the net. Maybe aim collect valid-working saves for every game! :)
