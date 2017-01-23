@@ -14,3 +14,9 @@ mpkedit validates these .note files by first checking for `0xCAFE`, then checkin
 Planned is a new format to be implemented that adds **comment support** from DexDrive and *.a64 files. Perhaps additional info will be added, including easier format detection and a CRC32 checksum for file validation.
 
 The previous format will always be supported and can be selected in settings as an output format.
+
+
+
+--------
+
+Note: In the wild there are DexDrive saves that contain comment text but refer to non-existent notes. For example, note1 could have a comment, but have no data, but note1 has data but no comment. I cannot tell if this is a glitch of the file or if DexPlorer handles this some way. Assuming there is a 1:1 link between the DexDrive comment fields and the note fields, that comment would be lost. Also I will not support *.a64 files, they are too shoddy (PJ64 created corrupt ones a few times) and the note section is only modifiable in a text editor.
