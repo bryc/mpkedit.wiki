@@ -19,6 +19,7 @@ instantly.
 
 
 **Ideas...**
+* Detection of MPKEdit-modified file: There are some bits in the header that are possibly always set to 0. If MPKEdit-modified files set these bits, then a real N64 unsets them, it can be detected and any MPKEdit-specific data can be discarded (like comments). Note order can change, breaking location of the comments. Alternatively we can modify the note header itself for comment purposes.
 * If file is a "New" file (ie. not an opened file), open Modal popup to allow user to supply filename
 * Undo delete
 * Translation table for noteNames ... e.g. "ASB '99 ROSTER" -> "All-Star Baseball '99 - Roster" or "DKRACING-TIMES" -> "Diddy Kong Racing - Track time records"
