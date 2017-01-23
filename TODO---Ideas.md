@@ -50,3 +50,9 @@ instantly.
 				origin, origin.parentNode.children[origin.id]);
 		}
 ```
+
+
+```js
+// after proper feature detection, consider recommending IE users to upgrade:
+var upgrade = (!!document.documentMode || (!!!document.documentMode && !!window.StyleMedia));
+```
