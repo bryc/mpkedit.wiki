@@ -11,16 +11,26 @@ mpkedit validates these .note files by first checking for `0xCAFE`, then checkin
 
 ### New note format
 
-Planned is a new format to be implemented that adds **comment support** similar to DexDrive and *.a64 files. Perhaps additional info will be added, including easier format detection and a CRC32 checksum for file validation. This will be a tentative process.
+Planned is a new format to be implemented that adds **comment support** similar to DexDrive and *.a64 files. Perhaps additional info will be added, including format/version detection and a checksum for file validation.
 
-The previous format will always be supported and can be selected in settings as an output format.
+The basic format will still be supported and can perhaps be selected in settings as an output format.
+
+Initially, comments will only be able to be saved/loaded within note files. The problem is that MPK files can be modified by games. You can create new saves, delete/erase saves, and even reset the entire Controller Pak data. If I implement comment metadata as an 'extension' to normal MPK files, it is very possible that the comment<->note association could be lost. Some emulators may choose to overwrite, erase, or crop files to 32KB, losing the data. I will have to do tons of testing and busywork to figure out the best option.
+
+1. MPK extension after 32KB: Comments designated to numerical note slots.
+2. MPK extension after 32KB: Comments designated to hash codes representing unique notes.
+3. An alternative export mode, "extended MPK" which is for archival purposes and not emulator?
+
+We could extend the MPK header or INODE table in such a way that it could be used to detect the extended MPK format unobtrusively. Ideally, the extended MPK format should be robust enough to be supported by most emulators, assuming they don't bother checking the memory size of the MPK data. But if emulators cannot reliably support it, we can just make it an archival format. 
 
 --------
+Notes:
 
-Note: In the wild there are DexDrive saves that contain comment text but refer to non-existent notes. For example, note1 could have a comment, but have no data, but note1 has data but no comment. I cannot tell if this is a glitch of the file or if DexPlorer handles this some way. Assuming there is a 1:1 link between the DexDrive comment fields and the note fields, that comment would be lost. Also I will not support *.a64 files, they are too shoddy (PJ64 created corrupt ones a few times) and the note section is only modifiable in a text editor.
+a) For now I will not be attempting to support *.a64 note files. The only existing software/plugin that uses *.a64 (basically just the N-Rage plugin) has a shoddy implementation, and there is no complete description of the format.
 
-An example of files created in a64 format:
+Examples of files created in a64 format (notice missing data that essentially makes them unreadable):
 
+**waverace64.a64**
 ```
 a64-notes
 description of game save goes here...
@@ -30,7 +40,7 @@ NWRJ }
 4E455200412E53544557415254004D2E4A4554455200FFFF0505050505050505
 05050505050505050505050505050505000503000503000503FFFFFFFFFF....
 ```
-
+**perfect dark.a64**
 ```
 a64-notes
 description of game save goes here...
@@ -40,6 +50,14 @@ NPDE 4Y 0200 0 {} {perfect dark}
 0003000300030003000300030003000300030003000300030003000300030003
 000300030003000300030003000300030003000300030003000300030003....
 ```
-Notice that there is some corruption in the first file: note name is missing, publisher is missing, etc. Basically unusable. Also the `a64-notes` section is essentially only able to be modified in a text editor, which few users would ever bother to do. 
 
-Since the user will almost always have a MPK file instead, they should extract the note file with mpkedit instead.
+In fact, the format is flawed, as the publisher code or game code is not necessarily going to be ASCII. 
+Wave Race 64 actually uses a binary `0x01` as the publisher, which cannot be expressed in printable ASCII characters, so this note would be unreadable by Wave Race 64 upon importing. Furthermore, it is impossible to modify the a64-notes section without manually opening the a64 in a text editor. Essentially meaning no one will ever add a note/comment to their save file.
+
+Another reason for not supporting a64 is that, if you can create an a64 file, 99% of the time you already have the *.MPK file which is compatible with mpkedit. Users can just extract a note using mpkedit. Maybe in the future, the mpkedit .note format can be added to other software.
+
+b) The comments in DexDrive files often become decoupled. For example, comments could still exist for notes that have been erased, or comments no longer point to the correct note. Without manually 'repairing' these files, comments can be incorrect, or lost when loading into mpkedit. There is no way around this. 
+
+I believe the best way around this, is to generate a hashcode based on **non-changing, identifiable information**. This could include the Game Code, Publisher Code, Note Name, and perhaps all the other associated data. We can ignore the INODE number, and even the data itself, because those could possibly change. We should also ignore the order and position of the notes. Essentially > Generate a hashcode of all existing notes > lookup the hashcode in the comment data structure > load comments that match.
+
+If hashcodes are identical, (which might be possible if we ignore data/inode!), it should load comments in the order of the notes themselves (0,1,2,3...15). Assuming they were saved in that order, they would be retrieved back successfully even if duplicate hashcodes exist.
