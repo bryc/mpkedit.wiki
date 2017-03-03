@@ -11,7 +11,7 @@ mpkedit validates these .note files by first checking for `0xCAFE`, then checkin
 
 ### New note format
 
-Planned is a new format to be implemented that adds **comment support** from DexDrive and *.a64 files. Perhaps additional info will be added, including easier format detection and a CRC32 checksum for file validation. This will be a tentative process.
+Planned is a new format to be implemented that adds **comment support** similar to DexDrive and *.a64 files. Perhaps additional info will be added, including easier format detection and a CRC32 checksum for file validation. This will be a tentative process.
 
 The previous format will always be supported and can be selected in settings as an output format.
 
