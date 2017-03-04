@@ -14,7 +14,7 @@ Pages 4 and 5 (counting from 1) contain a fixed file entry structure for "_notes
 ## Terms 
 
 **Page**: A page refers to a single 256-byte block of data. Save data is made up of _n_ pages.<br>
-**Note**: Notes refer to a file-entry structure that represents basic metadata of a single save file.<br>
+**Note**: Notes are allocated save files in the filesystem and contain metadata such as name, game code, etc.<br>
 **Page 0**: Boot block. MPK header and serial/label area.<br>
 **Page 1**: Index table. File/inode/block/page allocation table. Linked list of blocks/pages.<br>
 **Page 2**: Backup of Index table (**Page 1**).<br>
