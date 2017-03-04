@@ -1,3 +1,5 @@
+A pastebin of sorts.
+
 # DexDrive GME (PSX, compatible?) header format (nocash description)
 
 
@@ -622,3 +624,30 @@ document.ondrop = function (e)
         }
         console.log(y.toString(16));
 http://www.raphnet.net/electronique/psx_adaptor/Playstation.txt
+
+
+
+
+**Code for resetting origin sort:**
+```js
+		if(!origin || origin.nodeName !== "TR") {return false;}
+
+		var origin_id = parseInt(origin.id);
+		var origin_slot = parseInt(origin.parentNode.children[origin.id].id);
+
+		if(origin_id > origin_slot) {
+			origin.parentNode.insertBefore(
+				origin, origin.parentNode.children[origin_id+1]);
+		}
+
+		if (origin_id < origin_slot) {
+			origin.parentNode.insertBefore(
+				origin, origin.parentNode.children[origin.id]);
+		}
+```
+
+
+```js
+// after proper feature detection, consider recommending IE users to upgrade:
+var upgrade = (!!document.documentMode || (!!!document.documentMode && !!window.StyleMedia));
+```
