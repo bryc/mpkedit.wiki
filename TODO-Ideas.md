@@ -2,6 +2,7 @@
 * Code clean-up/refactor before moving on
 * Design/implement new note format with comment support
 * [[Test games|Game tests]] and figure out remaining parts of MPK format
+* [Fix CSS alignment issue](http://i.imgur.com/n6q3aCF.png)
 
 ## Game Testing stuff
 * Figure out what unused header areas does.
