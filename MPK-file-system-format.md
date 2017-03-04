@@ -1,6 +1,7 @@
 *<div align=right>bryc | https://github.com/bryc/mempak | 2015 (WIP)</div>*
 
-The Controller Pak filesystem (also known as PFS) shares many concepts originating in the FAT filesystem, particularly FAT16. It contains analogues to the *boot sector*, *File Allocation Table*, and *Directory Entry structure* that originated with FAT. However there are many distinct differences that make it unique.
+## Comparison with other file systems
+The Controller Pak filesystem (also known as PFS) shares many concepts originating in the FAT filesystem, particularly FAT16. It contains analogues of the *boot sector*, *File Allocation Table*, and *Directory Entry structure* that originated with FAT. However there are many distinct differences that make it unique.
 
 Unlike FAT, PFS has no concept of a data cluster, which is a contiguous group of sectors. Instead, the entire memory is divided into 256-byte sectors. The boot sector has been entirely repurposed and is used to store a serial number, some configuration bits, as well as an undefined label area. There is also a checksum protecting part of this sector.
 
