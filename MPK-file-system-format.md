@@ -5,7 +5,7 @@
 <!-- Don't use sectors. Only disks have sectors. -->
 The Controller Pak filesystem (also known as PFS) borrows many concepts originating in the FAT filesystem, particularly FAT16. It contains analogues of the *boot sector*, *File Allocation Table*, and *Directory Entry structure* that originated with FAT. It may also take influences from UNIX-based filesystems (Inodes, for example). However it appears to be a unique, proprietary filesystem in itself.
 
-Unlike the FAT filesystem, which uses sectors and clusters, the PFS filesystem is simply divided into blocks known as _pages_ with a fixed size of 256 bytes. Similar to the boot sector in FAT, the first block of PFS has a similar purpose and is the first block of data to be checked/read. It is currently known to store a serial number, some configuration bits, and a "reserved" label area with no defined purpose.
+Unlike the FAT filesystem, which uses sectors and clusters, the PFS filesystem is simply divided into blocks of data known as _pages_ with a fixed size of 256 bytes. Similar to the boot sector in FAT, the first block of PFS has a similar purpose and is the first block of data to be checked/read. It is currently known to store a serial number, some configuration bits, and a "reserved" label area with no defined purpose.
 
 PFS uses linked list file allocation, similar to the FAT filesystem. However different marker values are used for denoting _free space_, _end-of-file_ and others. The format of the file allocation table is also different, which I call the index table.
 
