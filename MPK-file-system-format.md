@@ -1,24 +1,26 @@
 *<div align=right>bryc | https://github.com/bryc/mempak | 2015 (WIP)</div>*
 
 ## Comparison with other file systems
-The Controller Pak filesystem (also known as PFS) shares many concepts originating in the FAT filesystem, particularly FAT16. It contains analogues of the *boot sector*, *File Allocation Table*, and *Directory Entry structure* that originated with FAT. However there are many distinct differences that make it unique.
 
-Unlike FAT, PFS has no concept of a data cluster, which is a contiguous group of sectors. Instead, the entire memory is divided into 256-byte sectors. The boot sector has been entirely repurposed and is used to store a serial number, some configuration bits, as well as an undefined label area. There is also a checksum protecting part of this sector.
+<!-- Don't use sectors. Only disks have sectors. -->
+The Controller Pak filesystem (also known as PFS) borrows many concepts originating in the FAT filesystem, particularly FAT16. It contains analogues of the *boot sector*, *File Allocation Table*, and *Directory Entry structure* that originated with FAT. It may also take influences from UNIX-based filesystems (Inodes, for example). However it appears to be a unique, proprietary filesystem in itself.
 
-The file allocation table in PFS uses different values than FAT for markers such as _free space_ and _end-of-file_. It also contains a simple 8-bit checksum in the first node.
+Unlike the FAT filesystem, which uses sectors and clusters, the PFS filesystem is simply divided into blocks known as _pages_ with a fixed size of 256 bytes. Similar to the boot sector in FAT, the first block of PFS has a similar purpose and is the first block of data to be checked/read. It is currently known to store a serial number, some configuration bits, and a "reserved" label area with no defined purpose.
 
-Sector 4 and 5 (starting from 1) contain a fixed file entry structure. There are only sixteen available file entries, with directories not supported. Entries have a unique format that doesn't include fields such as a "date created" timestamp or filesize, and are referred to as _notes_.
+PFS uses linked list file allocation, similar to the FAT filesystem. However different marker values are used for denoting _free space_, _end-of-file_ and others. The format of the file allocation table is also different, which I call the index table.
+
+Pages 4 and 5 (counting from 1) contain a fixed file entry structure for "_notes_". This is similar to directory entries in FAT, however directories as not supported and there are only sixteen available file entries. Entries also have a unique format that doesn't include fields such as a "date created" timestamp or filesize.
 
 ## Terms 
 
-**Page**: A page refers to a sector. Save data is made up of _n_ pages.<br>
-**Note**: Notes refer to a file-entry structure that represents a game save file.<br>
-**Page 0**: Boot sector. MPK Header. Serial/label area.<br>
-**Page 1**: Index table. File allocation table (Sector allocation table). Index node table. Linked list of nodes.<br>
-**Page 2**: Backup of **Page 1**.<br>
-**Page 3**: (1/2) File entry structures. Note entry structures. Table? List?<br>
-**Page 4**: (2/2) continuation of **Page 3**<br>
-**Page 5**: First free page. Further pages are also free.<br>
+**Page**: A page refers to a single 256-byte block of data. Save data is made up of _n_ pages.<br>
+**Note**: Notes refer to a file-entry structure that represents basic metadata of a single save file.<br>
+**Page 0**: Boot block. MPK header and serial/label area.<br>
+**Page 1**: Index table. File/inode/block/page allocation table. Linked list of blocks/pages.<br>
+**Page 2**: Backup of Index table (**Page 1**).<br>
+**Page 3**: Note table (1/2): File entry structures. Note entry structures. Table? List?<br>
+**Page 4**: Note table (2/2): continuation of **Page 3**<br>
+**Page 5**: _First free/user-defined page. Pages 5-128 are all free for save data._<br>
 
 
 
