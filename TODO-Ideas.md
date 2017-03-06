@@ -23,3 +23,4 @@
 * Import (replace) raw save data ([issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080))
 * Save as DexDrive .n64 (probably wont do this).
 * Show in Config if file opened is DexDrive file and how many comments were found within it.
+* Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of load entire thing?
