@@ -22,3 +22,4 @@
 * Hex view: Display save data as raw hex/ascii. **Currently implemented for note table data**
 * Import (replace) raw save data ([issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080))
 * Save as DexDrive .n64 (probably wont do this).
+* Show in Config if file opened is DexDrive file and how many comments were found within it.
