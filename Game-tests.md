@@ -1,5 +1,7 @@
 _Note: This page is a WIP. 0x8:1 refers to a bit in the checksummed header that has an effect in-game (trying to figure out what exactly). This page basically documents different behaviours shown in various circumstances. Should add screenshots and more concise info. A glossary would also be nice._
 
+1. How many notes can be saved to a single MPK? (Something else to consider)
+
 <!-- DUKE ZERO HOUR, ROAD RASH 64 -->
 # General rules
 * gameCode and publisherCode cannot be `00 00 00 00`
