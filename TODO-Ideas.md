@@ -3,6 +3,7 @@
 * [[Test games|Game tests]] and figure out remaining parts of MPK format
 * Look into UTF-8 comment support for note files. 
 * Find out a good way to add comments to .MPK files, or a new format/extension to use.
+* Note title renaming (Advanced feature)
 * <s>Design/implement new note format with comment support</s>
 * <s>Fix CSS alignment issue</s>
 
