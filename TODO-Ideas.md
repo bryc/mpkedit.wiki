@@ -19,7 +19,7 @@
 * Allow user to specify output filename
 * Undo support
 * Themes
-* Drag notes between MPKEdit instances
+* Drag (or copy/paste) notes between MPKEdit instances
 * [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14). Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
 * Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
 * Hex view: Display save data as raw hex/ascii. **Currently implemented for note table data**
