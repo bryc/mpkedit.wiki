@@ -1,15 +1,18 @@
-**mpkedit** currently uses a very simple format for game note exports. 
+**mpkedit** uses a very simple format for game note exports. 
 
 Name | Size
 ---- | ----
-Header (Note entry) | 32 bytes
+MPKNote comment block (_optional extension_) | 16+256 bytes
+Note Entry Header (Note entry) | 32 bytes
 Raw save data | n * 256 bytes
 
-The header is just a copy of the 32-byte note entry data from the Note table itself. The only difference is that the INODE entry point is repurposed as a magic number (which must be `0xCAFE`) for detection of the note file. After the header, the raw save data is appended. The size in bytes is expected to be a multiple of 256 (`n * 256`), and can have a maximum of `n=123` pages in size.
+The **Note Entry Header** is simply a copy of the 32-byte note entry data from the Note table itself. The only difference is that the INODE entry point is repurposed as a magic number (which must be `0xCAFE`) for detection of the note file. After the header, the raw save data is appended. The size in bytes is expected to be a multiple of 256 (`n * 256`), and can have a maximum of `n=123` pages in size.
 
-mpkedit validates these .note files by first checking for `0xCAFE`, then checking if the size of the raw save data is a multiple of 256. mpkedit rejects any notes that do not fit within the pages remaining in a MPK file.
+Currently comment support is possible by prepending a 272-byte block before the Note Entry Header. This consists of a 16byte header with the magic string "MPKNote" for detection, followed by fixed 256 bytes for a comment (similar to DexDrive). It can only be ASCII for now, but UTF-8 should be supported eventually. There are some unused bytes in the header that could be used for other purposes in any revisions.
 
-### New note format
+mpkedit validates these .note files by first checking for `0xCAFE` or `MPKNote`, then checking if the size of the raw save data is a multiple of 256. mpkedit rejects any notes that do not fit within the pages remaining in a MPK file.
+
+### New note format (old notes)
 
 Planned is a new format to be implemented that adds **comment support** similar to DexDrive and a64 files. Perhaps additional info will be added, including format/version detection and a checksum for file validation.
 
@@ -18,7 +21,7 @@ The basic format will still be supported and can perhaps be selected in settings
 Initially, comments will only be able to be saved/loaded within note files. The problem is that MPK files can be modified by games. You can create new saves, delete/erase saves, and even reset the entire Controller Pak data. If I implement comment metadata as an 'extension' to normal MPK files, it is very possible that the comment<->note association could be lost. Some emulators may choose to overwrite, erase, or crop files to 32KB, losing the data. I will have to do tons of testing and busywork to figure out the best option.
 
 1. MPK extension after 32KB: Comments designated to numerical note slots.
-2. MPK extension after 32KB: Comments designated to hash codes representing unique notes.
+2. MPK extension after 32KB: Comments designated to hash codes representing unique notes. (This is probably best option)
 3. An alternative export mode, "extended MPK" which is for archival purposes and not emulator?
 
 We could extend the MPK header or INODE table in such a way that it could be used to detect the extended MPK format unobtrusively. Ideally, the extended MPK format should be robust enough to be supported by most emulators, assuming they don't bother checking the memory size of the MPK data. But if emulators cannot reliably support it, we can just make it an archival format. 
