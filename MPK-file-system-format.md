@@ -1,4 +1,4 @@
-*<div align=right>bryc | https://github.com/bryc/mempak | 2015 (WIP)</div>*
+*<div align=right>bryc | https://github.com/bryc/mempak | Last updated: 2015 (WIP)</div>*
 
 ## Comparison with other file systems
 
