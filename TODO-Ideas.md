@@ -1,8 +1,8 @@
 ## TODO
 * Test games to determine remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
+* UTF-8 support for comments (note files + MPK) (Use TextEncoder/TextDecoder API)
 * Code clean-up/refactor
 * Append comments to .MPK files: test implementation on emulators
-* UTF-8 support for comments (note files + MPK)
 * Add Note title renaming (advanced feature)
 * Try to match the N64 lib functions closely (such as parsing, repairing etc)
 
