@@ -1,27 +1,55 @@
-**mpkedit** uses a very simple format for game note exports. 
+**mpkedit** uses a simple binary format for game save exports. 
 
 Name | Size
 ---- | ----
-MPKNote comment block (_optional extension_) | 16+256 bytes
+MPKNote comment block (_optional extension_) | 16+512 bytes
 Note Entry Header (Note entry) | 32 bytes
 Raw save data | n * 256 bytes
 
-The **Note Entry Header** is simply a copy of the 32-byte note entry data from the Note table itself. The only difference is that the INODE entry point is repurposed as a magic number (which must be `0xCAFE`) for detection of the note file. After the header, the raw save data is appended. The size in bytes is expected to be a multiple of 256 (`n * 256`), and can have a maximum of `n=123` pages in size.
 
-Currently comment support is possible by prepending a 272-byte block before the Note Entry Header. This consists of a 16byte header with the magic string "MPKNote" for detection, followed by fixed 256 bytes for a comment (similar to DexDrive). It can only be ASCII for now, but UTF-8 should be supported eventually. There are some unused bytes in the header that could be used for other purposes in any revisions.
 
-mpkedit validates these .note files by first checking for `0xCAFE` or `MPKNote`, then checking if the size of the raw save data is a multiple of 256. mpkedit rejects any notes that do not fit within the pages remaining in a MPK file.
+## Raw Note files (no comments)
+The raw **Note Entry** (32 bytes) serves as a basic file header, with the identifying magic number `0xCAFE` in place of the starting IndexTable offset (since it is not required). Following the header is the save data itself, it's size being a multiple of 256. When parsing the note file, it would only need to check for `0xCAFE` at offset `0x07`, and optionally check that the size of the save data is a multiple of 256.
+
+This format is currently used when comments aren't present.
+
+## Version 0 (Deprecated)
+To add support for comments, an additional 16-byte header block is prepended to the raw format, with a fixed 256-byte block for comment data. Only single-byte "raw" characters are supported in version 0, so it's effectively using the `ISO-8859-1` encoding (limited to Latin-based languages). MPKEdit supports import of this format but not export.
+
+The 16-bit header used for detection/parameters look like this:
+```
+00 4D 50 4B 4E 6F 74 65 00 00 00 00 00 00 00 00
+```
+_`4D 50 4B 4E 6F 74 65` is the identifying string "MPKNote"._
+
+Detection by setting version byte to `0x00`. 
+
+## Version 1
+Building on Version 0, the comment block size doubles to 512, and is now zlib-compressed (DEFLATE) `UTF-8` text.
+
+Detection by setting version byte to `0x01`. 
+
+## MPK Comment Block (TODO)
+Implementing a comment block extension at the end of *.MPK files.
+
+1. Must support 1-16 comments.
+2. 16-byte header, immediately after MPK data (indicating presence of comments), contains identifying string and the number of comments in the file.
+3. zlib is not used to compress the strings here, as alignment/size is not an issue.
+4. First byte of comment-node is "string length in bytes"
+5. Second byte of comment-node is "save fingerprint (CRC-8)"
+6. CRC-8 is calculated based on: **starting IndexTable offset** + **gameCode** bytes (Identifies actual game save in the MPK itself).
+7. The next comment-node follows immediately after the string, and continues until comment amount from `MPKCmts` header is satisfied.
+
+
+***
+
 
 ### New note format (old notes)
-
-Planned is a new format to be implemented that adds **comment support** similar to DexDrive and a64 files. Perhaps additional info will be added, including format/version detection and a checksum for file validation.
-
-The basic format will still be supported and can perhaps be selected in settings as an output format.
 
 Initially, comments will only be able to be saved/loaded within note files. The problem is that MPK files can be modified by games. You can create new saves, delete/erase saves, and even reset the entire Controller Pak data. If I implement comment metadata as an 'extension' to normal MPK files, it is very possible that the comment<->note association could be lost. Some emulators may choose to overwrite, erase, or crop files to 32KB, losing the data. I will have to do tons of testing and busywork to figure out the best option.
 
 1. MPK extension after 32KB: Comments designated to numerical note slots.
-2. MPK extension after 32KB: Comments designated to hash codes representing unique notes. (This is probably best option)
+2. MPK extension after 32KB: Comments designated to hash codes representing unique notes. (**This is probably best option**)
 3. An alternative export mode, "extended MPK" which is for archival purposes and not emulator?
 
 We could extend the MPK header or INODE table in such a way that it could be used to detect the extended MPK format unobtrusively. Ideally, the extended MPK format should be robust enough to be supported by most emulators, assuming they don't bother checking the memory size of the MPK data. But if emulators cannot reliably support it, we can just make it an archival format. 
@@ -69,7 +97,7 @@ If hashcodes are identical, (which might be possible if we ignore data/inode!), 
 
 ***
 
-Detection of MPKEdit-modified file: There are some bits in the header that are possibly always set to 0. If MPKEdit-modified files set these bits, then a real N64 unsets them, it can be detected and any MPKEdit-specific data can be discarded (like comments). Note order can change, breaking location of the comments. Alternatively we can modify the note header itself for comment purposes. Could only store comments in note-file, or custom n64-incompatible MPK format.
+<s>Detection of MPKEdit-modified file: There are some bits in the header that are possibly always set to 0. If MPKEdit-modified files set these bits, then a real N64 unsets them, it can be detected and any MPKEdit-specific data can be discarded (like comments). Note order can change, breaking location of the comments. Alternatively we can modify the note header itself for comment purposes. Could only store comments in note-file, or custom n64-incompatible MPK format.</s>
 
 _Update August 2017: Okay, so this idea may be flawed, if I'm referring to offset 0x1A as the "always 0" bits. The game may behave oddly by messing with that offset too much, even with correct checksums.
 I think that mpkedit can simply discard comment data that isn't associated with any specific note without resorting to 'nuking' everything if MPKEdit detects a modified MPK file. Ideally we want to see if the comment data can be retained even when modified by emulators, etc._
