@@ -1,11 +1,10 @@
 ## TODO
+* Append comments to .MPK files: test implementation on emulators (Use TextEncoder/TextDecoder API)
 * Test games to determine remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
-* UTF-8 support for comments (note files + MPK) (Use TextEncoder/TextDecoder API)
 * Code clean-up/refactor
-* Append comments to .MPK files: test implementation on emulators
-* Add Note title renaming (advanced feature)
 * Try to match the N64 lib functions closely (such as parsing, repairing etc)
-
+* Add Note title renaming (advanced feature)
+* <s>UTF-8 support for comments (note files + MPK)</s>
 ## Ideas
 * Drag (or copy/paste) notes between MPKEdit instances
 * [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14). Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
