@@ -25,20 +25,28 @@ _`4D 50 4B 4E 6F 74 65` is the identifying string "MPKNote"._
 Detection by setting version byte to `0x00`. 
 
 ## Version 1
-Building on Version 0, the comment block size doubles to 512, and is now zlib-compressed (DEFLATE) `UTF-8` text.
+Building on Version 0, the comment block size is now arbitrary and uses `UTF-8` encoded text. Offset `0x0F` of the MPKNote header is the number of 16-byte blocks of data used by the comment, supporting up to 4096 bytes.
+
+Here is an example of the header:
+
+```
+01 4D 50 4B 4E 6F 74 65 00 00 00 00 00 00 00 02
+```
+The `0x02` at offset `0x0F` (last byte) indicates that the comment length consists of 32 (2*16) bytes. It should be considered a null-terminated string, discarding anything after the first null-byte found. UTF-8 characters contain no null bytes, beside the "NUL" character, which has no place here.
 
 Detection by setting version byte to `0x01`. 
 
 ## MPK Comment Block (TODO)
-Implementing a comment block extension at the end of *.MPK files.
+Implementing a comment block extension at the end of *.MPK files. Will need to test this implementation in actual emulators, but it's no big deal if emulators erase it (32KB limit), this extension is more 'archival' than anything. However, MPKEdit should differentiate between raw MPK and enhanced MPK, and allow the option to save without comments, if needed.
 
 1. Must support 1-16 comments.
 2. 16-byte header, immediately after MPK data (indicating presence of comments), contains identifying string and the number of comments in the file.
 3. zlib is not used to compress the strings here, as alignment/size is not an issue.
-4. First byte of comment-node is "string length in bytes"
+4. First byte of comment-node is an identifying mark `0xA5 (10100101)`
 5. Second byte of comment-node is "save fingerprint (CRC-8)"
-6. CRC-8 is calculated based on: **starting IndexTable offset** + **gameCode** bytes (Identifies actual game save in the MPK itself).
-7. The next comment-node follows immediately after the string, and continues until comment amount from `MPKCmts` header is satisfied.
+6. 3rd + 4th byte of comment-node is "comment length in bytes", 16-bit unsigned integer (enforce 4096 byte maximum per comment)
+7. CRC-8 is calculated based on: **starting IndexTable offset** + **gameCode** bytes (Identifies actual game save in the MPK itself).
+8. The next comment-node follows immediately after the string, and continues until comment amount from `MPKCmts` header is satisfied. (Example: Node 2 exists at: **Offset 0 + 4 + commentLength.** Node 3 then: **Offset 0 + 4 + commentLength1 + 4 + commentLength2.** - basically add 4 to each node when addressing the next node. Look-ahead behavior obeys the value in header, there is no termination mark at the end of the file. However If header value exceeds file's size, an error should be detected. Perhaps compare actual file size to the calculated size of comment block to make sure it matches.)
 
 
 ***
