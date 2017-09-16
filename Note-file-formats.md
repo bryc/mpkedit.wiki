@@ -47,6 +47,8 @@ Implementing a comment block extension at the end of *.MPK files. Will need to t
 6. 3rd + 4th byte of comment-node is "comment length in bytes", 16-bit unsigned integer (enforce 4096 byte maximum per comment)
 7. CRC-8 is calculated based on: **starting IndexTable offset** + **gameCode** bytes (Identifies actual game save in the MPK itself).
 8. The next comment-node follows immediately after the string, and continues until comment amount from `MPKCmts` header is satisfied. (Example: Node 2 exists at: **Offset 0 + 4 + commentLength.** Node 3 then: **Offset 0 + 4 + commentLength1 + 4 + commentLength2.** - basically add 4 to each node when addressing the next node. Look-ahead behavior obeys the value in header, there is no termination mark at the end of the file. However If header value exceeds file's size, an error should be detected. Perhaps compare actual file size to the calculated size of comment block to make sure it matches.)
+9. External 'definition' file support: Perhaps the 4-byte "PakID" code could be utilized to identify individual mempaks, and this could allow comments to be saved in an external file. The PakID could be stored as hexadecimal in the filename itself.
+10. XML or JSON variant. Since comments are UTF-8, and the binary data involved is minimal, we can simply store the comment digest in XML for separate files. Binary format would be preferred when appended to raw MPK saves.
 
 
 ***
