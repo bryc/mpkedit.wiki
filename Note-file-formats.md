@@ -25,7 +25,7 @@ _`4D 50 4B 4E 6F 74 65` is the identifying string "MPKNote"._
 Detection by setting version byte to `0x00`. 
 
 ## Version 1
-Building on Version 0, the comment block size is now arbitrary and uses `UTF-8` encoded text. Offset `0x0F` of the MPKNote header is the number of 16-byte blocks of data used by the comment, supporting up to 4096 bytes.
+Building on Version 0, the comment block size is now arbitrary and uses `UTF-8` encoded text. Offset `0x0F` of the MPKNote header is the number of 16-byte blocks of data used by the comment, supporting up to 4080 bytes.
 
 Here is an example of the header:
 
