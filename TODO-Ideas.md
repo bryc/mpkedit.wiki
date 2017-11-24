@@ -1,7 +1,6 @@
 ## TODO
 * Test games to determine remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
 * Code clean-up/refactor
-* Randomized/standard `PakId` for newly generated MPK data.
 * Fix bug in HTML entities code for multiple occurances in comments. `function fixHTML(r) {return r.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&apos;");`
 
 ## Ideas
