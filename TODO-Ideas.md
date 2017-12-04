@@ -17,3 +17,4 @@
 * (Low priority) Show in Config if file opened is DexDrive file and how many comments were found within it.
 * (Low priority) Undo support (Undo a delete, etc.)
 * (Very Low priority) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
+* (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool.
