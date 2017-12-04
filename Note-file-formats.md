@@ -60,3 +60,10 @@ Offset | Size | Description
 The above structures are appended directly after the 32KB MPK data. The initial 16-bit header provides detection of the presence of `MPKCmts`, a CRC-8 checksum for validating, and the number of comments contained in the list of entries. Comment entries target notes first by the starting index. If a note in the NoteTable uses that index as the starting index of the data, the comment will be associated to it. Comment entries also target the specific `gameCode` and `publisherCode` of the note through hashing, meaning if a different game occupies that index and the hash doesn't match, the comment is not displayed.
 
 It would also be possible to store this structure in separate `.cmt` files named by `pakId` (the randomly-assigned unique ID in the MPK data header). In fact, it could be better stored in plain-text JSON or XML format instead of the binary format here, which is used to follow the binary nature of the MPK formatting. However, many emulators do not produce random pakIds unless the in-game repair function is used and rewrites the header.
+
+## Version 2
+
+Currently there is no real need for a new version but I have a couple ideas:
+
+1. **Internal timestamp** Store Comment's "last modified" time in a 32-bit timestamp (epoch 1996-01-01, round 2 seconds, max date=2268). _Pipedream: An **additional 32-bit timestamp** derived from an emulator's reported **time of save**, if available._
+2. **Data verification/checksum**: A hex-editor friendly checksum providing quick and concise data validation of data+comment. Ideally 16-bit CRC. Current magic+heuristic method works fine. This would be useful for detecting bit-rot or corruption in the data. It should be optional. An option in the program to "ignore CRC checks" (default off) would be useful for hacking purposes.
