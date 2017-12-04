@@ -65,5 +65,6 @@ It would also be possible to store this structure in separate `.cmt` files named
 
 Currently there is no real need for a new version but I have a couple ideas:
 
-1. **Internal timestamp** Store Comment's "last modified" time in a 32-bit timestamp (epoch 1996-01-01, round 2 seconds, max date=2268). _Pipedream: An **additional 32-bit timestamp** derived from an emulator's reported **time of save**, if available._
-2. **Data verification/checksum**: A hex-editor friendly checksum providing quick and concise data validation of data+comment. Ideally 16-bit CRC. Current magic+heuristic method works fine. This would be useful for detecting bit-rot or corruption in the data. It should be optional. An option in the program to "ignore CRC checks" (default off) would be useful for hacking purposes.
+1. **Internal display name** In addition to the comment, a short name (32 characters max?) that can be used for note export filename, as well as a "Display name" for the note (instead of its original internal name).
+2. **Internal timestamp** Store Comment's "last modified" time in a 32-bit timestamp (epoch 1996-01-01, round 2 seconds, max date=2268). _Pipedream: An **additional 32-bit timestamp** derived from an emulator's reported **time of save**, if available._
+3. **Data verification/checksum**: A hex-editor friendly checksum providing quick and concise data validation of data+comment. Ideally 16-bit CRC. Current magic+heuristic method works fine. This would be useful for detecting bit-rot or corruption in the data. It should be optional. An option in the program to "ignore CRC checks" (default off) would be useful for hacking purposes.
