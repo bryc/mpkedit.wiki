@@ -1,20 +1,31 @@
-**mpkedit** uses a simple binary format for game save exports. 
+**MPKEdit** utilizes a number of custom binary formats for game save exports which are described here. 
+
+
+## Raw Note file (no comments)
+*Note: Still used for exports without comments until version 2.*
+
+The first and most basic format.
 
 Name | Size
 ---- | ----
-MPKNote comment block (_optional extension_) | 16+512 bytes
-Note Entry Header (Note entry) | 32 bytes
+Note Entry | 32 bytes
 Raw save data | n * 256 bytes
 
+The raw **Note Entry** (32 bytes) serves as the header. The **IndexTable entry point** at offset `0x07` is not required in a note export, and is overwritten with the file identifying mark `0xCAFE`. Following the Note Entry is the **save data itself**, it's size being a multiple of 256.
 
+To detect raw note files, it is only required to check for the existence of `0xCAFE` at offset `0x07`, and check that the size of the Raw save data is a multiple of 256 (optional, but good practice).
 
-## Raw Note files (no comments)
-The raw **Note Entry** (32 bytes) serves as a basic file header, with the identifying magic number `0xCAFE` in place of the starting IndexTable offset (since it is not required). Following the header is the save data itself, it's size being a multiple of 256. When parsing the note file, it would only need to check for `0xCAFE` at offset `0x07`, and optionally check that the size of the save data is a multiple of 256.
+## MPKNote file Version 0 (Deprecated)
+Initial comment support.
 
-This format is currently used when comments aren't present.
+Offset | Size | Description
+---- | ---- | ----
+0x000 | 1 | Version code (should be set to `0x00` for Version 0)
+0x001 | 7 | `MPKNote` magic string
+0x010 | 256 | Comment text (NUL-terminated), fixed 256-byte block of `00` (ASCII or ISO-8859-1 encoding)
+0x110 | – | Raw Note file data (follows above format)
 
-## Version 0 (Deprecated)
-To add support for comments, an additional 16-byte header block is prepended to the raw format, with a fixed 256-byte block for comment data. Only single-byte "raw" characters are supported in version 0, so it's effectively using the `ISO-8859-1` encoding (limited to Latin-based languages). MPKEdit supports import of this format but not export.
+To add support for comments, an additional 16-byte header block is prepended to the basic **Raw Note format**, with a fixed 256-byte block for comment data. Only single-byte "raw" characters are supported in version 0, so it's effectively using the `ISO-8859-1` encoding (limited to Latin-based languages). MPKEdit supports import of this format but not export.
 
 The 16-bit header used for detection/parameters look like this:
 ```
@@ -22,28 +33,35 @@ The 16-bit header used for detection/parameters look like this:
 ```
 _`4D 50 4B 4E 6F 74 65` is the identifying string "MPKNote"._
 
-Detection by setting version byte to `0x00`. 
+## MPKNote file Version 1
 
-## Version 1
-Building on Version 0, the comment block size is now variable and uses `UTF-8` encoded text. Offset `0x0F` of the MPKNote header is the number of 16-byte blocks of data used by the comment, supporting up to 4080 bytes. The maximum is 4080 because there can only be 255 rows of 16-byte blocks (`16 * 255 = 4080`). It is not 4096 because a value of zero indicates no comment is present. This should not happen in practice because commentless files are still saved in legacy format (Raw Note Files). 
+Offset | Size | Description
+---- | ---- | ----
+0x000 | 1 | Version code (should be set to `0x01` for Version 1)
+0x001 | 7 | `MPKNote` magic string
+0x00F | 1 | Number of 16-byte blocks used by the comment data
+0x010 | n | Comment text (NUL-terminated), size represented by `n * 16`, where n is 0-255.
+– | – | Raw Note file data
+
+Building on Version 0, the comment block size is now variable and uses `UTF-8` encoding. Offset `0x0F` of the `MPKNote` header is the number of 16-byte blocks of data used by the comment, supporting 0-4080 bytes. This is represented by formula `n * 16` where `n` can be 0-255. This makes a maximum of 4080 bytes because there can only be 255 rows of 16-byte blocks (`16 * 255 = 4080`).
 
 Here is an example of the header:
 
 ```
 01 4D 50 4B 4E 6F 74 65 00 00 00 00 00 00 00 02
 ```
-The `0x02` at offset `0x0F` (last byte) indicates that the comment length consists of 32 (2*16) bytes. It should be considered a null-terminated string, discarding anything after the first null-byte found. UTF-8 characters contain no null bytes, beside the "NUL" character, which has no place here.
+The `0x02` at offset `0x0F` (last byte) indicates that the comment length consists of 32 (2*16) bytes. The comment data should be considered a null-terminated string, discarding anything after the first null-byte found. UTF-8 characters contain no null bytes, beside the "NUL" character, which has no place here.
 
-Detection by setting version byte to `0x01`. 
+## MPK Comment Block (Version 0)
 
-## MPK Comment Block (Version 1)
-
+This is used within MPK files (appended) for retaining comment data.
 ### 16-byte MPKCmts header
 
 Offset | Size | Description
 ---- | ---- | ----
 0x00 | 1 | CRC-8 of all proceeding bytes (including all comment entries)
 0x01 | 7 | `MPKCmts` magic string
+0x08 | 1 | Version code (should be set to `0x00` for Version 0)
 0x0F | 1 | Number of comments (1-16)
 
 ### Comment entry (5 + n)
@@ -61,48 +79,40 @@ The above structures are appended directly after the 32KB MPK data. The initial 
 
 It would also be possible to store this structure in separate `.cmt` files named by `pakId` (the randomly-assigned unique ID in the MPK data header). In fact, it could be better stored in plain-text JSON or XML format instead of the binary format here, which is used to follow the binary nature of the MPK formatting. However, many emulators do not produce random pakIds unless the in-game repair function is used and rewrites the header.
 
-****
-****
-****
+***
 
-## Version 2
+## MPKNote file Version 2
 
-Currently there is no real need for a new version but I have a couple ideas:
+There is no immediate need for a new version but I have some ideas:
 
-1. **Internal display name** In addition to the comment, a short name (32 characters max?) that can be used for note export filename, as well as a "Display name" for the note (instead of its original internal name).
-2. **Internal timestamp** Store Comment's "last modified" time in a 32-bit timestamp (epoch 1996-01-01, round 2 seconds, max date=2268). _Pipedream: An **additional 32-bit timestamp** derived from an emulator's reported **time of save**, if available._
-3. **Data verification/checksum**: A hex-editor friendly checksum providing quick and concise data validation of data+comment. Ideally 16-bit CRC. Current magic+heuristic method works fine. This would be useful for detecting bit-rot or corruption in the data. It should be optional. An option in the program to "ignore CRC checks" (default off) would be useful for hacking purposes.
+1. **Data verification/checksum**: A checksum providing validation of `MPKNote` file data. Current magic+heuristic method works fine but an added checksum of comment+data would be useful for detecting bit-rot or corruption in the data. An option in the program to "ignore CRC checks" (default off) should be provided.
+2. **Internal display name**: In addition to the comment, a short name (32 characters max?) that can be used for note export filename, as well as a "Display name" for the note (instead of its original internal name). Should exist in its own field, perhaps controlled by a boolean. If this feature is implemented, we should also implement it for the global MPK.
+3. **Internal timestamp**: Store Comment's "last modified" time in a 32-bit timestamp (epoch 1996-01-01, round 2 seconds, max date=2268). _Pipedream: An **additional 32-bit timestamp** derived from an emulator's reported **time of save**, if available._
+4. **Increase header to 32-bytes**: To support additional fields, it may be necessary to increase the header lengths from 16 to 32 in both `MPKNote` and `MPKCmts`. Hopefully I can do so while still allowing backwards compatibility with previous note formats.
 
-## MPK Comment Block (Version 2 DRAFT)
-
-Highly likely that this will be implemented.
-
+## MPK Comment Block (Version 1 Draft)
 Offset | Size | Description
 ---- | ---- | ----
-0x00 | 1  | CRC-8 of all proceeding bytes (including all comment entries)
+0x00 | 1 | CRC-8 of all proceeding bytes (including all comment entries)
 0x01 | 7 | `MPKCmts` magic string
-0x08 | 1 | Version number (should start with 2)
+0x08 | 1 | Version code (should be set to `0x01` for Version 1)
 0x0D | 2 | Total size of comments (0-65535)
 0x0F | 1 | Number of comments (1-16)
 
 ### Comment entry (6 + n)
 Offset | Size | Description
 ---- | ---- | ----
-0x00 | 1 | Identifying mark `0xA5`
+0x00 | 1 | Identifying mark `0xA5` *
 0x01 | 1 | Starting index of NoteEntry (8-bits)
 0x02 | 1 | CRC-8 of first 8 bytes of target NoteEntry<br>(gameCode, publisherCode, startingIndex)<br>Identifies specific game etc.
 0x03 | 1 | CRC-8 of save data
 0x04 | 2 | Length of UTF-8 text data (in bytes)
 0x06 | 1-4080 | UTF-8 text data
 
-
-
-**Changes:**
-
-1. Header: `0x08` is now format version number (8-bits), and the first valid value will start at 2.
+**List of changes:**
+1. Header: `0x08` is now format version number (8-bits), and the first valid value will start at 1.
 2. Header: `0x0D` and `0x0E` represent 16-bit int, the total size of all comments. Helpful for checking/precomputing the `MPKCmts` block size before parsing.
-3. Comment entry: An additional CRC-8 is added for verifying save data. Verbose, only useful for informational purposes when used in a live environment (overwriting the save file changes CRC8, drawing question to the validity of the comment). This increases the base size of the comment entry from 5 to 6.
-
+3. *Comment entry: An additional CRC-8 is added for verifying save data. Verbose, only useful for informational purposes when used in a live environment (overwriting the save file changes CRC8, drawing question to the validity of the comment). This increases the base size of the comment entry from 5 to 6.
 
 **Notes:**
 1. **Rethink comment identification**: Comments are linked to a hash of IndexTable + GameName + PublisherName. For the most part, this correctly invalidates comments with mismatched data (trying to load a comment for wrong gameName or an empty MPK). I decided against linking it to a hash of the save data itself, since the comment would be lost if the save data changed later on. This brings on an easily missed issue: There's no certainty that your comment is valid for the current version of the save if the user has overwritten it. Perhaps we can store a checksum of the save data (16-bit or 24-bit CRC? we really do want to avoid false positives here.) and safely notify the user that the comment refers to a different or correct version of the save data. For example, the comment icon can turn crimson red, indicating that the user has overwritten the save file since last updating the comment--the comment may still be valid, but the user may want to update it. While not super important and adds complexity, it would add verbosity and might be useful or interesting. We could also reuse the checksum which is produced already.
