@@ -4,9 +4,9 @@ These are notes for the refactor. In general, I'm going to be reviewing every li
 
 Look into the status with DnD overlays. There is a bug in Firefox still. Is there any new method for this?
 
-## Pixicon
+## <s>Pixicon</s>
 
-Pixicon is still technically not finished and the updated version differs from whatever version I committed last. It's also minified. I need to finalize pixicon, optimize it, and implement the final version to MPKEdit.
+<s>Pixicon is still technically not finished and the updated version differs from whatever version I committed last. It's also minified. I need to finalize pixicon, optimize it, and implement the final version to MPKEdit.</s>
 
 ## Modals
 
