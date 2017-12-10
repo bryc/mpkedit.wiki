@@ -1,5 +1,9 @@
 These are notes for the refactor. In general, I'm going to be reviewing every line of code, checking for any errors, or ways to optimize and improve the code's structure and readability. I need to add comments badly, so I will be commenting the code heavily.
 
+## DnD update
+
+Look into the status with DnD overlays. There is a bug in Firefox still. Is there any new method for this?
+
 ## Pixicon
 
 Pixicon is still technically not finished and the updated version differs from whatever version I committed last. It's also minified. I need to finalize pixicon, optimize it, and implement the final version to MPKEdit.
