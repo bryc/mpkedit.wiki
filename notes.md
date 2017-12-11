@@ -1,5 +1,13 @@
 These are notes for the refactor. In general, I'm going to be reviewing every line of code, checking for any errors, or ways to optimize and improve the code's structure and readability. I need to add comments badly, so I will be commenting the code heavily.
 
+## Better Debug output
+
+Debugging is a mess right now. I want to unify all debugging `console.log` calls, categorize them, and let the debug output be configured in the settings (Log level).
+
+Also, I'd like to look into a more cleaner solution than `curfile` in **parser.js**. It's only used for debug logs, and it's been repurposed for detecting whether **the current parsed file is a newly opened file**. I'd like to find a better solution for both. 
+
+Also, It would be nice to be able to disable debug logs when parsing an already-opened file (i.e. deleting notes, adding notes).
+
 ## DnD update
 
 Look into the status with DnD overlays. There is a bug in Firefox still. Is there any new method for this?
@@ -12,9 +20,9 @@ Look into the status with DnD overlays. There is a bug in Firefox still. Is ther
 
 The modals (popup windows) need to be cleaned up visually, and there are additional features planned for these. I had already wanted to refactor MPKEdit before implementing modals, so I may have been careless when adding the code - will need attention. Making it look pretty and adding features should be done later, when its implemented properly. 
 
-## Chrome App
+## <s>Chrome App</s>
 
-I haven't tested the Chrome App since many updates. I should test and make sure everything's working and visually acceptable. The Chrome App code will eventually need to be ported over to NW.js or something. 
+<s>I haven't tested the Chrome App since many updates. I should test and make sure everything's working and visually acceptable. The Chrome App code will eventually need to be ported over to NW.js or something.</s>
 
 ## Make sure MPKEdit doesn't crash when missing non-essential modules.
 
