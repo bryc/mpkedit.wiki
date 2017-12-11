@@ -4,6 +4,7 @@
 * Reverse engineer the libultra code for: 1) NoteEntry writing 2) Checksummed header writing 3) IndexTable writing. 
 
 ## Ideas
+* Flexible and verbose, configurable debug output (plan exactly how it should be done) (High priority)
 * (Medium priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14). Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
 * (Medium priority) Add Note title renaming (advanced feature)
 * (Medium priority) Drag (or copy/paste) notes between MPKEdit instances
@@ -11,7 +12,7 @@
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
 * Load a note when a "Note info" window is open: Replace data if gameID is same (Ask for confirmation). Support Raw save data. ([issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080))
 * Match the N64 lib functions closely (specifically on repairing and parsing, etc.)
-* Flexible and verbose, configurable debug output (plan exactly how it should be done)
+
 * Themes
 * Allow user to specify/modify output filename
 * (Low priority) Show in Config if file opened is DexDrive file and how many comments were found within it.
