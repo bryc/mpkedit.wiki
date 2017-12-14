@@ -1,5 +1,6 @@
 ## TODO
-* Code clean-up/refactor
+* <s>Code clean-up</s>
+* Variable renaming/refactoring
 * Finish testing to gain insight into remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
 * Reverse engineer the libultra code for: 1) NoteEntry writing 2) Checksummed header writing 3) IndexTable writing. 
 
