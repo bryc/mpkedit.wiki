@@ -1,5 +1,194 @@
 A pastebin of sorts.
 
+# Refactoring Notes
+
+These are notes for the refactor. In general, I'm going to be reviewing every line of code, checking for any errors, or ways to optimize and improve the code's structure and readability. I need to add comments badly, so I will be commenting the code heavily.
+
+## Better Debug output
+
+Debugging is a mess right now. I want to unify all debugging `console.log` calls, categorize them, and let the debug output be configured in the settings (Log level).
+
+Also, I'd like to look into a more cleaner solution than `curfile` in **parser.js**. It's only used for debug logs, and it's been repurposed for detecting whether **the current parsed file is a newly opened file**. I'd like to find a better solution for both. 
+
+Also, It would be nice to be able to disable debug logs when parsing an already-opened file (i.e. deleting notes, adding notes).
+
+## DnD update
+
+Look into the status with DnD overlays. There is a bug in Firefox still. Is there any new method for this?
+
+## <s>Pixicon</s>
+
+<s>Pixicon is still technically not finished and the updated version differs from whatever version I committed last. It's also minified. I need to finalize pixicon, optimize it, and implement the final version to MPKEdit.</s>
+
+## Modals
+
+The modals (popup windows) need to be cleaned up visually, and there are additional features planned for these. I had already wanted to refactor MPKEdit before implementing modals, so I may have been careless when adding the code - will need attention. Making it look pretty and adding features should be done later, when its implemented properly. 
+
+## <s>Chrome App</s>
+
+<s>I haven't tested the Chrome App since many updates. I should test and make sure everything's working and visually acceptable. The Chrome App code will eventually need to be ported over to NW.js or something.</s>
+
+## Make sure MPKEdit doesn't crash when missing non-essential modules.
+
+Such as fsys.js, codedb.js, FileSaver.min.js...
+
+## ES6 Modules
+
+ES6 now has `import` and `export`... I should look into its suitability for updating my current module pattern. Perhaps consider other patterns as well. CommonJS is a big name for this. 
+
+****
+
+## Reverse engineering of libultra methods
+
+See [[disasm]].
+
+The goal of this project was always to understand as much as possible how the MPK filesystem works. With the little information available, I had to fill in many gaps of knowledge. MPKEdit is the result. As it is now, it works very reliably, even being able to recalculate header checksum. But it lacks some repair functions that libultra provides, such as being able to salvage correct data from a corrupted file.
+
+There are other parts that I need to reverse engineer to figure out:
+
+1. IndexTable has some empty data before the first `00 03` marker. Some DexDrive files strangely stored data in there. I need to figure out if it's ever actually used or not.
+2. Label area and checksum blocks - It would be nice to see where the `0x81` comes from, where `FF FF FF FF` and the random pakId comes from, as well as any configuration bits in there. Confirmation of whether the label area can be safely written to would be helpful. 
+3. NoteEntry table - The strange `0x02` bit that is required, and all the other bits that vary wildly. Also of interest is the specific handling of the three null bytes.
+4. The repair functions. I would like to implement my own analogues of libultra's repair functions, perhaps surpassing its ability.
+
+This will require a lot of work, and is a project unto itself. I will be having to use a debugger, setting breakpoints, isolating entire routines in MIPS assembly, and analyzing them. Might have to actually learn MIPS this time and even assemble ROMs. Would also help if I go through all n64 developer files, specifically getting the libultra binary to analyze.  I should probably do the Mario XOR thing first.
+
+
+****
+****
+****
+
+# Old TODO list
+
+```
+TODO:
+
+Look through app.js, state.js etc. Find shit to fix.
+Clean up JS files.
+Do thourough testing before moving on.
+
+Logging is important. Do the console log shit. Separate the GUI, and clean it
+up. See what can be done for extensions.
+
+
+
+. A visualization of the INODE data, to gain an understanding of
+how its doing its thing.
+
+
+`````````````````. Disable prototype shit, use normal objects.
+`````````````````. Move saveAS to its own file.
+`````````````````. Rename js files!
+`````````````````. Rename State.insert to State.insertNote ?
+------------------------------------------------
+. Rename  o to ofs or offset?
+. Rename origin to reorderOrigin? or dragOrigin?
+------------------------------------------------
+. Hold SHIFT to re-order notes. Allow dragging notes outside browser?
+. Create a Publisher ID database... ?
+------------------
+. Analysis: "Defrag"/Organize/Reorder the IndexTable
+	OR... Reverse it, or Randomize it.
+------------------
+. An "info" page about the current MPK file? Statistics? "Reserved bits in file extension in use?"
+------------------
+.Load RAW save file into a specific Save slot
+------------------
+.Add full support for DexDrive file features!
+.Add support for other note file types?
+
+----POTENTIAL SHIT----
+.Make Blue bar into a progress bar? of space remaining etc.
+. Confirm Delete? Confirm Save? etc.
+.What if a Note file is larger than physically possible? Almost never possible.
+-------------------------------
+
+
+1. Sophisticated and configurable logging system
+----
+	I want to be able to configure the output of console logs,
+	not just rely on hard-coded logs.
+
+	Example:
+
+	msg("ERROR: Data invalid: %file", "w", filename);
+
+	In the above line, we throw a hard warning that a file couldn't
+	be opened.
+
+	msg("ERROR: No room to import note", "w");
+
+	Another example of a hard warning, this would occur when attempting
+	to import a note that won't fit in the current file.
+
+	Ideally, these hard warnings would be enabled by default. 
+
+
+	Soft warnings?
+
+
+	msg("Reserved bits of ext used in note: %noteName", "sw", noteName);
+
+	This for example would give useful info, or indicate a potential problem.
+
+
+
+	Verbose Info
+
+	msg("Opening: %filename", "v1", filename);
+
+	This could provide multiple levels of verbose messages,
+	displaying file information for debugging purposes.
+
+~~~~~~~~~~~~~~~~~~~
+Referenced TODOs:
+. Add Message when attempting to load a note that is too large
+
+~~~~~~~~~~~~~~~~~~
+
+
+2. Retain original file structure of MPK file.
+----
+
+	Currently the program will 'rewrite' the NoteTable, deleting invalid
+	data, wiping it clean, and moving note headers to the top, keeping 
+	the general order.
+
+	This is done because the app is designed to hide empty rows, and allow
+	note-reordering. 
+
+	However, this potentially discards information, such as the original
+	positions in the note table, as well as ghost entries.
+
+
+	Some options:
+
+	1) Do not modify the NoteTable until the last minute, such as when a
+	user re-orders a note, or saves the file.
+
+	2) Retain the original note data and order in a secondary mode
+	that shows ghost entries.
+
+	The second option is probably the best one, but it would take
+	a lot of work to implement. Still important though.
+
+	Other notes:
+
+	This secondary mode could also involve or support other advanced features I have been thinking about. 
+
+~~~~~~~~~~~~~~~~~~~
+Referenced TODOs:
+. Advanced Display: Show NoteIDs, note-checksum, etc. Serial code?
+	Page and Note count could be part of advanced view.
+
+~~~~~~~~~~~~~~~~~~
+```
+
+****
+****
+****
+
+
 # DexDrive GME (PSX, compatible?) header format (nocash description)
 
 
