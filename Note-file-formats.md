@@ -1,8 +1,8 @@
-**MPKEdit** utilizes a number of custom binary formats for game save exports which are described here. 
+**MPKEdit** uses a custom binary format for save exports which are described here. 
 
 
 ## Raw Note file (no comments)
-*Note: Still used for exports without comments until version 2.*
+*Note: Still used for exports without comments until version 2(?)*
 
 The first and most basic format.
 
@@ -80,9 +80,42 @@ The above structures are appended directly after the 32KB MPK data. The initial 
 It would also be possible to store this structure in separate `.cmt` files named by `pakId` (the randomly-assigned unique ID in the MPK data header). In fact, it could be better stored in plain-text JSON or XML format instead of the binary format here, which is used to follow the binary nature of the MPK formatting. However, many emulators do not produce random pakIds unless the in-game repair function is used and rewrites the header.
 
 ***
+## MPK Comment Block (Version 1)
+
+Version 0 of MPKCmts had some serious issues, which will be addressed in Version 1. Version 0 files will become incompatible after this is implemented.
+
+Offset | Size | Description
+---- | ---- | ----
+0x00 | 7 | `MPKCmts` magic string
+0x07 | 1 | Version code (should be set to `0x01` for Version 1)
+0x08 | 4 | 32-bit hash of entire MPKCmts block (with hash field set to `00000000`)
+0x0F | 1 | Number of comments (1-16)
+
+### Comment entry (8 + n)
+Offset | Size | Description
+---- | ---- | ----
+0x00 | 1 | Note identifying mark (computed by hash values)
+0x01 | 3 | **Note selector**:<br>`00000000 00000000 01111111` = Index<br>`00000000 00111111 00000000` = gameCode 1<br>`00001111 11000000 00000000` = gameCode 2<br>`11110000 00000000 00000000` = regionCode
+0x04 | 2 | Length of UTF-8 text data (in bytes)
+0x06 | 2 | 16-bit data hash (optional, to identify changes between saves. `0x0` to disable)
+0x08 | 4 | *(unimplemented)* 32-bit last-modified timestamp of Note
+0x0C | 1-4080 | UTF-8 text comment data
+
+**List of changes:**
+1. Header: `0x08` is now format version number (8-bits), and the first valid value will start at 1.
+2. ...
 
 ## MPKNote file Version 2
 
+Version 2 of MPKNote will have support for 32-bit timestamps, and unlikely but possible, hash verification (might require increasing the header size).
+
+
+
+
+
+
+
+<!--
 There is no immediate need for a new version but I have some ideas:
 
 1. **Data verification/checksum**: A checksum providing validation of `MPKNote` file data. Current magic+heuristic method works fine but an added checksum of comment+data would be useful for detecting bit-rot or corruption in the data. An option in the program to "ignore CRC checks" (default off) should be provided.
@@ -90,30 +123,23 @@ There is no immediate need for a new version but I have some ideas:
 3. **Internal timestamp**: Store Comment's "last modified" time in a 32-bit timestamp (epoch 1996-01-01, round 2 seconds, max date=2268). _Pipedream: An **additional 32-bit timestamp** derived from an emulator's reported **time of save**, if available._
 4. **Increase header to 32-bytes**: To support additional fields, it may be necessary to increase the header lengths from 16 to 32 in both `MPKNote` and `MPKCmts`. Hopefully I can do so while still allowing backwards compatibility with previous note formats.
 
-## MPK Comment Block (Version 1 Draft)
-Offset | Size | Description
----- | ---- | ----
-0x00 | 1 | CRC-8 of all proceeding bytes (including all comment entries)
-0x01 | 7 | `MPKCmts` magic string
-0x08 | 1 | Version code (should be set to `0x01` for Version 1)
-0x0D | 2 | Total size of comments (0-65535)
-0x0F | 1 | Number of comments (1-16)
+-->
 
-### Comment entry (6 + n)
-Offset | Size | Description
----- | ---- | ----
-0x00 | 1 | Identifying mark `0xA5` *
-0x01 | 1 | Starting index of NoteEntry (8-bits)
-0x02 | 1 | CRC-8 of first 8 bytes of target NoteEntry<br>(gameCode, publisherCode, startingIndex)<br>Identifies specific game etc.
-0x03 | 1 | CRC-8 of save data
-0x04 | 2 | Length of UTF-8 text data (in bytes)
-0x06 | 1-4080 | UTF-8 text data
 
-**List of changes:**
-1. Header: `0x08` is now format version number (8-bits), and the first valid value will start at 1.
-2. Header: `0x0D` and `0x0E` represent 16-bit int, the total size of all comments. Helpful for checking/precomputing the `MPKCmts` block size before parsing.
-3. *Comment entry: An additional CRC-8 is added for verifying save data. Verbose, only useful for informational purposes when used in a live environment (overwriting the save file changes CRC8, drawing question to the validity of the comment). This increases the base size of the comment entry from 5 to 6.
 
+
+
+
+
+
+
+
+
+<!--
 **Notes:**
-1. **Rethink comment identification**: Comments are linked to a hash of IndexTable + GameName + PublisherName. For the most part, this correctly invalidates comments with mismatched data (trying to load a comment for wrong gameName or an empty MPK). I decided against linking it to a hash of the save data itself, since the comment would be lost if the save data changed later on. This brings on an easily missed issue: There's no certainty that your comment is valid for the current version of the save if the user has overwritten it. Perhaps we can store a checksum of the save data (16-bit or 24-bit CRC? we really do want to avoid false positives here.) and safely notify the user that the comment refers to a different or correct version of the save data. For example, the comment icon can turn crimson red, indicating that the user has overwritten the save file since last updating the comment--the comment may still be valid, but the user may want to update it. While not super important and adds complexity, it would add verbosity and might be useful or interesting. We could also reuse the checksum which is produced already.
-2. Replace Identifying mark with a deterministic (seeded) sequence (possibly based on the master CRC-8). Provides better confidence in validating comment entries when parsing, but adds complexity/confusion in implementation. Need to find the best algorithm for this (maybe the LCG PRNG is fine?). At first thought the Identifying mark could be removed entirely, but this adds ambiguity, requiring more stringent parsing conditions. The format should be designed with it in mind, and a single byte per comment entry is not expensive. It should be kept.
+1. <s>**Rethink comment identification**: Comments are linked to a hash of IndexTable + GameName + PublisherName. For the most part, this correctly invalidates comments with mismatched data (trying to load a comment for wrong gameName or an empty MPK). I decided against linking it to a hash of the save data itself, since the comment would be lost if the save data changed later on. This brings on an easily missed issue: There's no certainty that your comment is valid for the current version of the save if the user has overwritten it. Perhaps we can store a checksum of the save data (16-bit or 24-bit CRC? we really do want to avoid false positives here.) and safely notify the user that the comment refers to a different or correct version of the save data. For example, the comment icon can turn crimson red, indicating that the user has overwritten the save file since last updating the comment--the comment may still be valid, but the user may want to update it. While not super important and adds complexity, it would add verbosity and might be useful or interesting. We could also reuse the checksum which is produced already. And when the MPK is saved, the stored checksum is updated and corrected.</s> ~ Appears to be implemented properly.
+2. <s>Replace Identifying mark with a deterministic (seeded) sequence (possibly based on the master CRC-8). Provides better confidence in validating comment entries when parsing, but adds complexity/confusion in implementation. Need to find the best algorithm for this (maybe the LCG PRNG is fine?). At first thought the Identifying mark could be removed entirely, but this adds ambiguity, requiring more stringent parsing conditions. The format should be designed with it in mind, and a single byte per comment entry is not expensive. It should be kept.</s> ~Identifying marks are now computed based on the number of comments, save data hash, and comment lengths. This way this is no ambiguity when parsing.
+
+3. <s>Replace CRC-8 checksum. CRC-8 is VERY slow as a hashing function. It also is limited to 8-bits.</s> ~ CRC-8 is no longer used anymore. Comment identification is done by direct comparison, and cyrb32 is used elsewhere.
+
+-->
