@@ -1,4 +1,5 @@
 ## TODO
+<!-- * Default to MPKNote format for all note exports. Add option to use Raw files if no comment is present. -->
 * <s>Code clean-up</s>
 * More refactoring/optimization & Variable renaming (prefer ES6)
     * Test and rewrite checkIndexes.
