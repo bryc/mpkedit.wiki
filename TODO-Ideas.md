@@ -8,8 +8,8 @@
 
 ## Ideas
 * Flexible and verbose, configurable debug output (plan exactly how it should be done) (High priority)
-* IndexTable Defrag and Randomize (High priority)
 * (Medium priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14). Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
+* IndexTable Defrag and Randomize (Medium priority)
 * (Medium priority) Add Note title renaming (advanced feature)
 * (Medium priority) Drag (or copy/paste) notes between MPKEdit instances
 * (Medium priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing.
