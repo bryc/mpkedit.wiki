@@ -1,0 +1,20 @@
+## MPKMeta block - version 0
+
+Offset | Size | Description
+---- | ---- | ----
+0x00 | 7 | `MPKMeta` magic string
+0x07 | 1 | Format version number (Current = `0x00`)
+0x08 | 4 | Hash of entire MPKMeta block, with hashfield zeroed out (using MurmurHash2)
+0x0C | 3 | Unused
+0x0F | 1 | Number of entries (1-16)
+
+### Meta entry
+Offset | Size | Description
+---- | ---- | ----
+0x00 | 1 | Note identifying mark (computed by XOR offsets 1-4 with `0xA5`)
+0x01 | 1 | IndexTable offset for specified note
+0x02 | 3 | Last 3 bytes of Game Code (eg. 'OPE' of N**OPE**)
+0x05 | 2 | Comment length in bytes (1-4080)
+0x07 | 1-4080 | UTF-8 text comment data
+
+When saving comments to .MPK files, the MPKMeta block is appended to the end of the MPK file for storage. In future versions, it may also be used for metadata other than comments such as date-saved timestamps.
