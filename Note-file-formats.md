@@ -14,7 +14,7 @@ Offset | Size | Description
 
 This is a header that appears before the **Raw Note file** data. The comment block size is variable, controlled by `NUM_BLOCKS` field at offset `0x0F`. The comment data is decoded as UTF-8 and can be up to 4080 bytes in size (limited by `NUM_BLOCKS` field). Possible sizes is represented by formula `n * 16` where `n` can be 0-255.
 
-There is a 32-bit unix timestamp that stores the time the .note file was saved if it does not already exist. This is a optional feature, since timestamps are not that useful unless coming directly from an emulator at the time of save. In a future MPKNote 2.0, it will probably be bumped up to 64-bit.
+There is an unsigned 32-bit unix timestamp that stores the time the .note file was saved. It can represent dates up to year 2106. Right now it's not very useful and just serves as a way to remember the date the .note file was saved. In the future maybe emulators can save timestamps automatically in this format so there is an exact record of when each note was saved, but I'm not holding my breath. 
 
 **Here is an example of the header as a hexdump:**
 
