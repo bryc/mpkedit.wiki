@@ -15,8 +15,8 @@ Offset | Size | Description
 ### Meta entry
 Offset | Size | Description
 ---- | ---- | ----
-0x00 | 1 | Note identifying mark (computed by XOR offsets 1-4 with `0xA5`)
+0x00 | 1 | Entry sanity byte (Result of XORing `0xA5` with offsets 1, 2, 3, 4)
 0x01 | 1 | IndexTable offset for specified note
 0x02 | 3 | Last 3 bytes of Game Code (eg. 'OPE' of N**OPE**)
 0x05 | 2 | Comment length in bytes (1-4080)
-0x07 | 1-4080 | UTF-8 text comment data
+0x07 | 1-4080 | Raw UTF-8 text comment data
