@@ -8,7 +8,7 @@ Offset | Size | Description
 ---- | ---- | ----
 0x00 | 7 | `MPKMeta` magic string
 0x07 | 1 | Format version number (Current = `0x00`)
-0x08 | 4 | Hash of entire MPKMeta block, with hashfield zeroed out (using MurmurHash2)
+0x08 | 4 | Hash of entire MPKMeta block, with hashfield zeroed out (using 32-bits MurmurHash3_128)
 0x0C | 3 | Unused
 0x0F | 1 | Number of entries (1-16)
 
