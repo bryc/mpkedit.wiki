@@ -1,25 +1,36 @@
 **MPKEdit** uses a block format to extend the capabilities of .MPK files, allowing comment text for save files. 
 
-When saving comments to .MPK files, the MPKMeta block is appended to the end of the .MPK file for storage. In future versions, it may also be used for metadata other than comments such as date-saved timestamps.
+When saving comments to .MPK files, the MPKMeta block is appended _to the end_ of the .MPK. In the future, it may also be used for metadata other than comments such as **date-saved timestamps**.
 
 ## MPKMeta block - version 0
+
+### MPKMeta header
+
+A 16-byte header that is expected to be at the very end of a 32KB .MPK file. The hashsum is calculated from the start of this block, all the way to the end of the file (there is no "end of file" marker for MPKMeta, however the full data length can be calculated through parsing the individual entries).
 
 Offset | Size | Description
 ---- | ---- | ----
 0x00 | 7 | `MPKMeta` magic string
 0x07 | 1 | Format version number (Current = `0x00`)
-0x08 | 4 | Hash of entire MPKMeta block, with hashfield zeroed out (using 32-bits MurmurHash3_128)
+0x08 | 4 | Hash of _entire_ MPKMeta block, with hashfield zeroed out (using 32-bits MurmurHash3_128)
 0x0C | 3 | Unused
 0x0F | 1 | Number of entries (1-16)
 
+AfterWhen parsers find existence of "MPKMeta" block at the end of a 32KB MPK file, 
+
 ### Meta entry
+
+Immediately after the 16-byte header is where meta entries are stored. The number of entries is defined in the header, and the first byte of each entry is used as an integrity check. The comment length acts as a pointer to get to the next meta entry (if it exists).
+
 Offset | Size | Description
 ---- | ---- | ----
-0x00 | 1 | Entry sanity byte (Result of XORing `0xA5` with offsets 1, 2, 3, 4)
+0x00 | 1 | Entry sanity byte (Result of XORing `0xA5` and offsets 1-4 of Note Entry)
 0x01 | 1 | IndexTable offset for specified note
 0x02 | 3 | Last 3 bytes of Game Code (eg. 'OPE' of N**OPE**)
 0x05 | 2 | Comment length in bytes (1-4080)
 0x07 | 1-4080 | Raw UTF-8 text comment data
+
+The **Entry sanity byte** is computed as follows: It is the XOR of bytes 1^2^3^4 and `0xA5`. It's essentially a very simple checksum to let the parser know the Meta entry is valid. The second byte (offset `0x01`) specifies the IndexTable location for the specific note in question. And bytes 2-4 specify the Note game code and region. These 4 bytes are what MPKEdit needs to pair comment data to actual save data in the .MPK file itself.
 
 <!-- Hidden note:
 Taking the last 3 bytes of game code is the best solution. Another solution could potentially shave off one byte to store
