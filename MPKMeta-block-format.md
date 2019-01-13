@@ -45,3 +45,8 @@ In fact, we could ignore the 3rd character, ignoring game region, but it wouldn'
 
 I also considered 1-byte hashes, but due to collisions that could undermine the accuracy of identifying the data.
 -->
+
+
+## MPKCmts block
+
+Before I finalized the first version format, `MPKCmts` was the original name for the magic string, now `MPKMeta`. It changed many times before being finalized in version 0. I was originally experimenting with a CRC-8 checksum in various places. Ultimately I picked a simple XOR sanity byte to aid in parsing, and used an overall MurmurHash3 hash to protect the full block from any data corruption.
