@@ -1,4 +1,4 @@
-**MPKEdit** uses a block format to extend the capabilities of .MPK files, allowing comment text for save files. 
+**MPKEdit** uses a block-extension format to extend the capabilities of .MPK files, allowing comment text for save files. 
 
 When saving comments to .MPK files, the MPKMeta block is appended _to the end_ of the .MPK. In the future, it may also be used for metadata other than comments such as **date-saved timestamps**.
 
