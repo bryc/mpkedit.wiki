@@ -16,8 +16,6 @@ Offset | Size | Description
 0x0C | 3 | Unused
 0x0F | 1 | Number of entries (1-16)
 
-AfterWhen parsers find existence of "MPKMeta" block at the end of a 32KB MPK file, 
-
 ### Meta entry
 
 Immediately after the 16-byte header is where meta entries are stored. The number of entries is defined in the header, and the first byte of each entry is used as an integrity check. The comment length acts as a pointer to get to the next meta entry (if it exists).
