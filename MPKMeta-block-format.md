@@ -2,6 +2,8 @@
 
 When saving comments to .MPK files, the MPKMeta block is appended _to the end_ of the .MPK. In the future, it may also be used for metadata other than comments such as **date-saved timestamps**.
 
+The current version code is `0x00`. The format is described below.
+
 ## MPKMeta block - version 0
 
 ### MPKMeta header
@@ -12,9 +14,11 @@ Offset | Size | Description
 ---- | ---- | ----
 0x00 | 7 | `MPKMeta` magic string
 0x07 | 1 | Format version code (Current = `0x00`). Return an error for any unsupported version codes.
-0x08 | 4 | Hash of _entire_ MPKMeta block, with hashfield zeroed out (using 32-bits MurmurHash3_128).<br>For simplicity sake, this will be revised to start at `0x0C` when I bump the version to 1.
+0x08 | 4 | Hash of _entire_ MPKMeta block, with hashfield zeroed out (using 32-bits MurmurHash3_128).
 0x0C | 3 | Unused
 0x0F | 1 | Number of entries (1-16)
+
+Note: In the next format version (`0x01`), the checksum range will be revised. It will **not** cover the **magic string**, **version code** or **itself** (the 4-byte hashfield), and instead start at offset `0x0C`. This will simplify things and avoid having to skip or zero-out the hashfield when computing the hash.
 
 ### Meta entry
 
