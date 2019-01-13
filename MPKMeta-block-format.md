@@ -32,6 +32,14 @@ Offset | Size | Description
 
 The **Entry sanity byte** is computed as follows: It is the XOR of bytes 1^2^3^4 and `0xA5`. It's essentially a very simple checksum to let the parser know the Meta entry is valid. The second byte (offset `0x01`) specifies the IndexTable location for the specific note in question. And bytes 2-4 specify the Note game code and region. These 4 bytes are what MPKEdit needs to pair comment data to actual save data in the .MPK file itself.
 
+### Calculating the block size.
+
+First of all, the header is 16 bytes, and stores the number of meta entries present. In version `0x00`, Every meta entry consists of 7 bytes plus a variable-length comment. The length of the comment is conveniently stored in the meta entry.
+
+Thus the formula for calculating the full block size is: `16 + EntryCount * (7 + commentLength)`.
+
+Note that the size of the meta entry (7 bytes) is subject to change if any new features get added, removed, or changed, in a future format revision. So that should be kept in mind when supporting multiple format variants.
+
 <!-- Hidden note:
 Taking the last 3 bytes of game code is the best solution. Another solution could potentially shave off one byte to store
 the same information, however it is not elegant. The 3-byte method, while requiring an extra byte, is efficient and yet more measurable. Since it is just an 24-bit ASCII string that would be compared against another ASCII string.
