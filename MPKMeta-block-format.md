@@ -34,11 +34,11 @@ The **Entry sanity byte** is computed as follows: It is the XOR of bytes 1^2^3^4
 
 ### Calculating the block size.
 
-First of all, the header is 16 bytes, and stores the number of meta entries present. In version `0x00`, Every meta entry consists of 7 bytes plus a variable-length comment. The length of the comment is conveniently stored in the meta entry.
+First of all, the header is 16 bytes, and stores the number of meta entries present. In version `0x00`, Every meta entry consists of 7 bytes plus a variable-length comment (4080 bytes maximum per comment). The length of the comment is conveniently stored in the meta entry. The size of the meta entry (7 bytes) is subject to change if any new features get added, removed, or changed, in a future format revision. So that should be kept in mind when supporting multiple format variants.
 
 Thus the formula for calculating the full block size is: `16 + EntryCount * (7 + commentLength)`.
 
-Note that the size of the meta entry (7 bytes) is subject to change if any new features get added, removed, or changed, in a future format revision. So that should be kept in mind when supporting multiple format variants.
+One would of course have to parse the full entry list to obtain all the `commentLength` values, and total them. The full block size could have been stored in the header, but I don't see a reason. The block itself is checksum-protected, appending extra padding bytes will invalidate the block during parsing, as will trimming any bytes at the end. So a file-end marker or block size int isn't necessary for parsing purposes.
 
 <!-- Hidden note:
 Taking the last 3 bytes of game code is the best solution. Another solution could potentially shave off one byte to store
