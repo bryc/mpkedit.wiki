@@ -34,7 +34,7 @@ The **Entry sanity byte** is computed as follows: It is the XOR of bytes 1^2^3^4
 
 ### Calculating the block size.
 
-First of all, the header is 16 bytes, and stores the number of meta entries present. In version `0x00`, Every meta entry consists of 7 bytes plus a variable-length comment (4080 bytes maximum per comment). The length of the comment is conveniently stored in the meta entry. The size of the meta entry (7 bytes) is subject to change if any new features get added, removed, or changed, in a future format revision. So that should be kept in mind when supporting multiple format variants.
+First of all, the header is 16 bytes, and stores the number of meta entries present. In version `0x00`, Every meta entry consists of 7 bytes plus a variable-length comment (4080 bytes maximum). The length of the comment is conveniently stored in the meta entry. The size of the meta entry (7 bytes) is subject to change if any new features get added, removed, or changed, in a future format revision. So that should be kept in mind when supporting multiple format variants.
 
 Thus the formula for calculating the full block size is: `16 + EntryCount * (7 + commentLength)`.
 
