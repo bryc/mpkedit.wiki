@@ -18,7 +18,7 @@ Offset | Size | Description
 0x0C | 3 | Unused
 0x0F | 1 | Number of entries (1-16)
 
-Note: In the next format version (`0x01`), the checksum range will be revised. It will **not** cover the **magic string**, **version code** or **itself** (the 4-byte hashfield), ~and instead start at offset `0x0C`~. This will simplify things and avoid having to skip or zero-out the hashfield when computing the hash. **Edit: Maybe just append the checksum as a trailer?**
+Note: In the next format version (`0x01`), the checksum range will be revised. It will **not** cover the **magic string**, **version code** or **itself** (the 4-byte hashfield), ~and instead start at offset `0x0C`~. This will simplify things and avoid having to skip or zero-out the hashfield when computing the hash. **Edit: Maybe just append the checksum as a trailer? Checksums everything, opens 4 bytes in header for further expansion, still backwards compatible and probably not require much code change. And theoretically makes parsing a bit more robust with the existence of a trailer/footer.**
 
 ### Meta entry
 
