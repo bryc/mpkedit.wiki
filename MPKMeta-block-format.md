@@ -18,7 +18,7 @@ Offset | Size | Description
 0x0C | 3 | Unused
 0x0F | 1 | Number of entries (1-16)
 
-Note: In the next format version (`0x01`), the checksum range will be revised. It will **not** cover the **magic string**, **version code** or **itself** (the 4-byte hashfield), and instead start at offset `0x0C`. This will simplify things and avoid having to skip or zero-out the hashfield when computing the hash.
+Note: In the next format version (`0x01`), the checksum range will be revised. It will **not** cover the **magic string**, **version code** or **itself** (the 4-byte hashfield), ~and instead start at offset `0x0C`~. This will simplify things and avoid having to skip or zero-out the hashfield when computing the hash. **Edit: Maybe just append the checksum as a trailer?**
 
 ### Meta entry
 
