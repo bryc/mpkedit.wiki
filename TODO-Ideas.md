@@ -1,6 +1,7 @@
 ## TODO
 <!-- * Default to MPKNote format for all note exports. Add option to use Raw files if no comment is present. -->
-* <s>Code clean-up</s>
+* Code clean-up
+* Implement new [raw note import routine](https://github.com/bryc/mempak/issues/12#issuecomment-469005407).
 * More refactoring/optimization & Variable renaming (prefer ES6)
     * Test and rewrite checkIndexes.
 * Finish gametesting to gain insight into remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
