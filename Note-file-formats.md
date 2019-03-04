@@ -37,6 +37,8 @@ The **Note Entry** (32 bytes) serves as the header. The **IndexTable entry point
 
 To detect basic note files, it is only required to check for the existence of `0xCAFE` at offset `0x07`, and check that the size of the Raw save data is a multiple of 256 (optional, but good practice).
 
+Further parsing hardening is not recommended. Theoretically you could regex the gameCode but this breaks compatibility with non-standard codes by homebrew apps which are technically still valid notes. Nintendo themselves even broke convention with Wave Race 64 and used the hex code 0x01 for their publisher code instead of "01" in ASCII.
+
 ****
 <s>
 ## MPKNote header - version 0 (Deprecated)
