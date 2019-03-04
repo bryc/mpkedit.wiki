@@ -26,16 +26,16 @@ There is a temporary unsigned 32-bit unix timestamp that stores the time the .no
 
 The `0x01` at offset `0x00` indicates the version is set to **1**. At offset `0x01`, the magic string MPKNote (`4D 50 4B 4E 6F 74 65`) is used to identify the presence of the header. `0x02` at offset `0x0F` (last byte) indicates that the comment length consists of **2 blocks** of 16 bytes, 32 bytes in total. Comment is 32 bytes of UTF-8 data, represented by the text "Lorem ipsum dolor sit amet, cons" in this case. If any NULL byte is found early, consider that to be the end of the comment string.
 
-## Raw Note file
+## Basic Note file
 
 Name | Size
 ---- | ----
 Note Entry | 32 bytes
 Raw save data | n * 256 bytes
 
-The raw **Note Entry** (32 bytes) serves as the header. The **IndexTable entry point** at offset `0x07` is not required in a note export, and is overwritten with the file magic number `0xCAFE`. Following the Note Entry is the **save data itself**, it's size being a multiple of 256.
+The **Note Entry** (32 bytes) serves as the header. The **IndexTable entry point** at offset `0x07` is not required in a note export, and is overwritten with the file magic number `0xCAFE`. Following the Note Entry is the **save data itself**, it's size being a multiple of 256.
 
-To detect raw note files, it is only required to check for the existence of `0xCAFE` at offset `0x07`, and check that the size of the Raw save data is a multiple of 256 (optional, but good practice).
+To detect basic note files, it is only required to check for the existence of `0xCAFE` at offset `0x07`, and check that the size of the Raw save data is a multiple of 256 (optional, but good practice).
 
 ****
 <s>
