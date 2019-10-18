@@ -6,15 +6,14 @@ Offset | Size | Description
 ---- | ---- | ----
 0x00 | 1 | Format version number (should be set to `0x01` for Version 1)
 0x01 | 7 | magic string `MPKNote`
-0x08 | 3 | Unused
-0x0B | 4 | _Optional_: Note Timestamp (Unix time, unsigned int) - temporary
+0x08 | 7 | Unused
 0x0F | 1 | Number of 16-byte blocks used by the comment data
 0x10 | - | Comment text (NUL-terminated), size represented by `n * 16`, where n is 0-255.
 – | – | Raw Note file data
 
 This is a header that appears before the **Raw Note file** data. The comment block size is variable, controlled by `NUM_BLOCKS` field at offset `0x0F`. The comment data is decoded as UTF-8 and can be up to 4080 bytes in size (limited by `NUM_BLOCKS` field). Possible sizes is represented by formula `n * 16` where `n` can be 0-255.
 
-There is a temporary unsigned 32-bit unix timestamp that stores the time the .note file was saved. It can represent dates up to year 2106. Right now it's not very useful and just serves as a way to remember the date the .note file was saved, for testing purposes. Ideally a 64-bit (8-byte) timestamp should be used.
+There is a Unix timestamp saved with comment data for testing purposes (32-bit unsigned, up to year 2106). This is not part of the spec as it's not included in the MPKMeta just yet. Just for testing purposes and as a redundancy to Windows date-modified field.
 
 **Here is an example of the header as a hexdump:**
 
