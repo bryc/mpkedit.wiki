@@ -7,8 +7,8 @@ Offset | Size | Description
 0x00 | 1 | Format version number (should be set to `0x01` for Version 1)
 0x01 | 7 | Magic string `MPKNote`
 0x08 | 7 | Unused
-0x0F | 1 | Number of 16-byte blocks used by the comment data
-0x10 | - | Comment text (NUL-terminated), size represented by `n * 16`, where n is 0-255.
+0x0F | 1 | Number of 16-byte blocks used by Comment text (size is represented by `n * 16`, where n is 0-255)
+0x10 | - | Comment text (UTF-8, NUL-terminated)
 – | – | Raw Note file data
 
 This is a header that appears before the **Raw Note file** data. The comment block size is variable, controlled by `NUM_BLOCKS` field at offset `0x0F`. The comment data is decoded as UTF-8 and can be up to 4080 bytes in size (limited by `NUM_BLOCKS` field). Possible sizes is represented by formula `n * 16` where `n` can be 0-255.
