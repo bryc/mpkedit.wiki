@@ -4,7 +4,7 @@ When saving comments to .MPK files, the MPKMeta block is appended _to the end_ o
 
 The current version code is `0x00`. The format is described below.
 
-## MPKMeta block - version 0
+## MPKMeta block - revision 0
 
 ### MPKMeta header
 
@@ -78,9 +78,7 @@ the same information, however it is not elegant. The 3-byte method, while requir
 In fact, we could ignore the 3rd character, ignoring game region, but it wouldn't be robust.
 
 I also considered 1-byte hashes, but due to collisions that could undermine the accuracy of identifying the data.
--->
-
 
 ## MPKCmts block
-
 Before I finalized the first version format, `MPKCmts` was the original name for the magic string, now `MPKMeta`. The format changed many times before being finalized in version 0. I was originally experimenting with a CRC-8 checksum in various places. Ultimately I chose a simple XOR sanity byte to aid in parsing, and an overall MurmurHash3 hash to protect the full block from any data corruption.
+-->
