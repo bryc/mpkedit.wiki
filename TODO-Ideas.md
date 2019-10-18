@@ -13,6 +13,7 @@
 * Add option that enables a second button for saving raw notes without holding CTRL.
 
 ## Ideas
+* (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
 * Able to save notes in internal database.
 * Lightweight tooltip library for comments.
 * Flexible and verbose, configurable debug output (plan exactly how it should be done) (High priority)
@@ -22,5 +23,5 @@
 * Allow user to specify/modify output filename. Aka "Save As".
 * (Low priority) Show in Config if file opened is DexDrive file and how many comments were found within it.
 * (Very low priority) Undo support (Undo a delete, etc.)
-* (Very Low priority) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
+
 * (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool.
