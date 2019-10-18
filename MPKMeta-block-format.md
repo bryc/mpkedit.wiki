@@ -4,7 +4,7 @@ When saving comments to .MPK files, the MPKMeta block is appended _to the end_ o
 
 The current version code is `0x00`. The format is described below.
 
-## MPKMeta block - revision 0
+## MPKMeta block - Revision 0
 
 ### MPKMeta header
 
