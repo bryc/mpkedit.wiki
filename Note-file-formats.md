@@ -7,7 +7,7 @@ Offset | Size | Description
 0x00 | 1 | Format version number (should be set to `0x01` for Version 1)
 0x01 | 7 | Magic string `MPKNote`
 0x08 | 7 | Unused
-0x0F | 1 | Number of 16-byte blocks used by Comment text (total = `n * 16`, where n is 0-255)
+0x0F | 1 | Number of 16-byte blocks used by Comment text (`n * 16`, where n is 0-255)
 0x10 | - | Comment text (UTF-8, NUL-terminated)
 – | – | Raw Note file data
 
