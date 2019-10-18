@@ -9,6 +9,7 @@
 * Reverse engineer the libultra code for: 1) NoteEntry writing 2) Checksummed header writing 3) IndexTable writing. 
 
 ## Ideas
+* Able to save notes in internal database.
 * Lightweight tooltip library.
 * Flexible and verbose, configurable debug output (plan exactly how it should be done) (High priority)
 * (Medium priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14). Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
