@@ -23,8 +23,8 @@ This is a header that appears before the **Raw Note file** data. The comment blo
 
 The `0x01` at offset `0x00` indicates the version is set to **1**. At offset `0x01`, the magic string MPKNote (`4D 50 4B 4E 6F 74 65`) is used to identify the presence of the header. `0x02` at offset `0x0F` (last byte) indicates that the comment length consists of **2 blocks** of 16 bytes, 32 bytes in total. Comment is 32 bytes of UTF-8 data, represented by the text "Lorem ipsum dolor sit amet, cons" in this case. If any NULL byte is found early, consider that to be the end of the comment string.
 
-Potential new features for revision 2:
-* Compression for the UTF-8 text (only if viable)
+Potential new features for Revision 2:
+* Compression for the UTF-8 text (only if found viable)
 * Internal Date/time saving
 * Potentially increased header size (+16 bytes)
 * Checksum/hash support
