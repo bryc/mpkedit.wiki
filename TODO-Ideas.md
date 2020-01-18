@@ -1,5 +1,6 @@
 ## TODO (2020)
 * (High priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14). Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
+ * Likely going to be a separate mode.
 * Finish gametesting to gain insight into remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
 * Reverse engineer the libultra code for: 1) NoteEntry writing 2) Checksummed header writing 3) IndexTable writing. 4) Parsing/Repairing, etc.
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
