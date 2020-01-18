@@ -10,6 +10,8 @@ Potential new features for Revision 2:
 Note: There is a Unix timestamp saved with comment data for testing purposes (32-bit unsigned, up to year 2106). This is just for testing purposes, so don't rely on it.
 -->
 
+Note file formats used in MPKEdit are described below. The current version of MPKNote is `0x01`.
+
 ## MPKNote header - Revision 1
 
 Offset | Len | Description
