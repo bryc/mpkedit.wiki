@@ -46,7 +46,8 @@ Further parsing hardening is not recommended. Theoretically you could regex the 
 
 ****
 
-## DEPRECATED: MPKNote header - Revision 0
+## MPKNote header - Revision 0 (Deprecated)
+> *This initial `MPKNote` version existed only for a short period of time, so future versions may drop import support. Don't use it.*
 
 Offset | Size | Description
 ---- | ---- | ----
@@ -55,4 +56,5 @@ Offset | Size | Description
 0x010 | 256 | Comment text (NUL-terminated), fixed 256-byte block of `00` (ASCII or ISO-8859-1 encoding)
 0x110 | – | Raw Note file data (follows above format)
 
-Initial comment support. Only 256 bytes per comment (Like DexDrive). Comment data is parsed in raw `ISO-8859-1` single-byte encoding. MPKEdit supports import of this format but not export.
+MPKNote header allows for storing N64 Note comments. Only 256 characters per comment (Like DexDrive). Comment data is parsed in raw `ISO-8859-1` single-byte encoding, allowing some European characters.
+
