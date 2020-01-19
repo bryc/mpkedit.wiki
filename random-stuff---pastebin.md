@@ -900,3 +900,45 @@ If hashcodes are identical, (which might be possible if we ignore data/inode!), 
 
 _Update August 2017: Okay, so this idea may be flawed, if I'm referring to offset 0x1A as the "always 0" bits. The game may behave oddly by messing with that offset too much, even with correct checksums.
 I think that mpkedit can simply discard comment data that isn't associated with any specific note without resorting to 'nuking' everything if MPKEdit detects a modified MPK file. Ideally we want to see if the comment data can be retained even when modified by emulators, etc._
+
+# MPK Game behavior
+
+
+This document describes how games interpret the Note data, one criteria at a time, including any notable differences between games.
+
+## `00 00 00 00` Game Code & `00 00` Publisher Code
+
+Libultra will erase any Note that has a null game code or publisher code. At least one bit is required in both fields to avoid this. Normally this should never occur in an MPK dump, as it effectively causes save data to be erased without even prompting the user to 'repair Controller Pak'.
+
+Strangely, there is a single occurrence of this in the wild. On GameFAQs there is a [DexDrive save](https://www.gamefaqs.com/n64/470189-tony-hawks-pro-skater-2/saves/1163) for Tony Hawk's Pro Skater 2 that contains both `00 00 00 00` and `00 00`. This causes the data to be erased upon boot, but _it is repairable_ if the game code and publisher code is manually replaced with the correct values `4E 54 51 45` and `35 32` respectively.
+
+As another example, the publisher code used in Wave Race 64 is `00 01` and contains only a single bit set. This was a goof on the developers, as the publisher code for Nintendo in other games is `01` in ASCII (`30 31` in hex). If the publisher code is changed to `00 00`, the save data is erased as expected. Also interesting: Wave Race 64's Note uses the Japanese game code even on the American version.
+
+# MPKMeta Note packing
+
+`packNoteInfo` was made to encode game codes and indexes into as few bits as possible (packing 4 bytes into 3 bytes), but I ultimately decided it was pointless, might as well use the 4 bytes, but still cool how it works, almost like a subset of ASCII.
+
+```js
+    MPKEdit.packNoteInfo = function(index, gameCode) {
+        var map = [
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890",
+            "EPJDFISUBAXY" // append any new lang codes. 3 free slots!
+        ], gcode1, gcode2, region, output;
+
+        if(index > 0x7F && !gameCode) {
+            gcode1 = map[0][index >>> 7 & 0x3F];
+            gcode2 = map[0][index >>> 13 & 0x3F];
+            region = map[1][index >>> 19 & 0xF];
+            output = [index & 0x7F, gcode1+gcode2+region];
+        } else if(index < 0x80 && 3 === gameCode.length) {
+            gcode1 = map[0].indexOf(gameCode[0]);
+            gcode2 = map[0].indexOf(gameCode[1]);
+            region = map[1].indexOf(gameCode[2]);
+            output = (region << 19) + (gcode2 << 13) + (gcode1 << 7) + (index & 0x7F);
+        } else {
+            console.error("Something went wrong in packNoteInfo");
+            return false;
+        }
+        return output;
+    };
+```
