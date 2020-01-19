@@ -1,23 +1,93 @@
-## Disassembled libultra functions.
-- [pfsreformat.o](#pfsreformato)
-- [pfschecker.o](#pfscheckero)
-- [pfsinit.o](#pfsinito)
-- [pfsallocatefile.o](#pfsallocatefileo)
-- [pfsdeletefile.o](#pfsdeletefileo)
-- [pfsreadwritefile.o](#pfsreadwritefileo)
-- [pfsfilestate.o](#pfsfilestateo)
-- [pfssearchfile.o](#pfssearchfileo)
-- [pfssetlabel.o](#pfssetlabelo)
-- [pfsgetlabel.o](#pfsgetlabelo)
-- [pfsisplug.o](#pfsisplugo)
-- [pfsfreeblocks.o](#pfsfreeblockso)
-- [pfsnumfiles.o](#pfsnumfileso)
-- [pfsinitpak.o](#pfsinitpako)
-- [pfsrepairid.o](#pfsrepairido)
-- [pfsgetstatus.o](#pfsgetstatuso)
-- [pfsselectbank.o](#pfsselectbanko)
-- [contpfs.o](#contpfso)
+## Disassembled libultra functions
 
+Obj | Len | API
+--- | ---- | ---
+[pfsreformat.o](#pfsreformato)           | 768  | `osPfsReFormat(OSPfs*, OSMesgQueue*, int)`
+[pfschecker.o](#pfscheckero)             | 1824 | `osPfsChecker(OSPfs*)`
+[pfsinit.o](#pfsinito)                   | 160  | `osPfsInit(OSMesgQueue*, OSPfs*, int)`
+[pfsallocatefile.o](#pfsallocatefileo)   | 1060 | `osPfsAllocateFile(OSPfs*, u16, u32, u8*, u8*, int, s32*)`
+[pfsdeletefile.o](#pfsdeletefileo)       | 532  | `osPfsDeleteFile(OSPfs*, u16, u32, u8*, u8*)`
+[pfsreadwritefile.o](#pfsreadwritefileo) | 1088 | `osPfsReadWriteFile(OSPfs*, s32, u8, int, int, u8*)`
+[pfsfilestate.o](#pfsfilestateo)         | 404  | `osPfsFileState(OSPfs*, s32, OSPfsState*)`
+[pfssearchfile.o](#pfssearchfileo)       | 440  | `osPfsFindFile(OSPfs*, u16, u32, u8*, u8*, s32*)`
+[pfssetlabel.o](#pfssetlabelo)           | 192  | `osPfsSetLabel(OSPfs*, u8*)`
+[pfsgetlabel.o](#pfsgetlabelo)           | 144  | `osPfsGetLabel(OSPfs*, u8*, int*)`
+[pfsisplug.o](#pfsisplugo)               | 724  | `osPfsIsPlug(OSMesgQueue*, u8*)`
+[pfsfreeblocks.o](#pfsfreeblockso)       | 272  | `osPfsFreeBlocks(OSPfs*, s32*)`
+[pfsnumfiles.o](#pfsnumfileso)           | 256  | `osPfsNumFiles(OSPfs*, s32*, s32*)`
+[pfsinitpak.o](#pfsinitpako)             | 708  | `osPfsInitPak(OSMesgQueue*, OSPfs*, int)`
+[pfsrepairid.o](#pfsrepairido)           | 88   | `osPfsRepairId(OSPfs*)`
+[pfsgetstatus.o](#pfsgetstatuso)         | 516  | `osPfsGetStatus`, `osPfsRequestOneChannel`, `osPfsGetOneChannelData`
+[pfsselectbank.o](#pfsselectbanko)       | 100  | `osPfsSelectBank`
+[contpfs.o](#contpfso)                   | 2692 | `osSumcalc`, `osIdCheckSum`, `osRepairPackId`, `osCheckPackId`, `osGetId`, `osCheckId` etc.
+
+```c
+/* Type def */
+/* file system struct */
+typedef struct {
+	int		status;
+	OSMesgQueue 	*queue;
+	int		channel;
+	u8		id[32];
+	u8		label[32];
+	int		version;
+	int		dir_size;
+	int		inode_table;		/* block location */
+	int		minode_table;		/* mirrioring inode_table */
+	int		dir_table;		/* block location */
+	int		inode_start_page;	/* page # */
+	u8		banks;
+	u8		activebank;
+} OSPfs;
+
+typedef struct {
+	u32	file_size;	/* bytes */
+  	u32 	game_code;
+  	u16 	company_code;
+  	char  	ext_name[4];
+  	char 	game_name[16];
+} OSPfsState;
+
+/* Global def */
+/* File System size */
+#define	OS_PFS_VERSION		0x0200
+#define	OS_PFS_VERSION_HI	(OS_PFS_VERSION >> 8)
+#define	OS_PFS_VERSION_LO	(OS_PFS_VERSION & 255)
+
+#define PFS_FILE_NAME_LEN       16
+#define PFS_FILE_EXT_LEN        4
+#define BLOCKSIZE		32		/* bytes */
+#define PFS_ONE_PAGE            8		/* blocks */
+#define PFS_MAX_BANKS		62
+
+/* File System flag */
+#define PFS_READ                0
+#define PFS_WRITE               1
+#define PFS_CREATE              2
+
+/* File System status */
+#define PFS_INITIALIZED		0x1
+#define PFS_CORRUPTED		0x2		/* File system was corrupted */
+#define PFS_ID_BROKEN		0x4
+#define PFS_MOTOR_INITIALIZED	0x8
+#define	PFS_GBPAK_INITIALIZED	0x10
+
+/* File System error number */
+#define PFS_ERR_NOPACK		1	/* no memory card is plugged or   */
+#define PFS_ERR_NEW_PACK        2	/* ram pack has been changed to a */
+					/* different one 		  */
+#define PFS_ERR_INCONSISTENT    3	/* need to run Pfschecker 	  */
+#define PFS_ERR_CONTRFAIL	CONT_OVERRUN_ERROR              
+#define PFS_ERR_INVALID         5	/* invalid parameter or file not exist*/
+#define PFS_ERR_BAD_DATA        6       /* the data read from pack are bad*/
+#define PFS_DATA_FULL           7	/* no free pages on ram pack      */
+#define PFS_DIR_FULL            8	/* no free directories on ram pack*/
+#define PFS_ERR_EXIST		9	/* file exists 			  */
+#define PFS_ERR_ID_FATAL	10	/* dead ram pack */
+#define PFS_ERR_DEVICE		11	/* wrong device type*/
+#define PFS_ERR_NO_GBCART	12 	/* no gb cartridge (64GB-PAK) */
+#define PFS_ERR_NEW_GBCART	13 	/* gb cartridge may be changed */
+```
 
 ### pfsreformat.o
 
