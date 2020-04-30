@@ -1,6 +1,6 @@
 ## TODO (2020)
 * (High priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14).
-  * Likely going to be a separate mode, as that is most efficient.
+  * Likely going to be a separate mode, as that is most practical.
   * Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
 * (Medium priority) Add Note title renaming (advanced feature, for debugging purposes)
   * Just a JS command thing maybe for testing MPKs with strange Note Names.
