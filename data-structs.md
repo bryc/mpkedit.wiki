@@ -55,6 +55,12 @@ typedef struct {
     /* 0x10 */ u8 game_name[PFS_FILE_NAME_LEN];
 } __OSDir;
 ```
+- if `status` is set to 0, it is defined as `DIR_STATUS_EMPTY`, meaning it determines the existence of this note.
+- `status` has a flag known as `DIR_STATUS_OCCUPIED`, defined as a value of `0x02`. This is checked against in libultra. There also appears to be a `DIR_STATUS_UNKNOWN`, which has the value of 0x01 - but it has no references, so it may be unused.
+- Other bits sometimes get set in `status`, as well as `reserved`, which is puzzling. I don't seem to have an answer for it yet.
+- `data_sum` seems to be set to `0` when writing to MPK, and is never used for its intended purpose, which was perhaps a checksum.
+
+
 
 # Inode Table stuff
 ```
