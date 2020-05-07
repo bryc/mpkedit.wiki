@@ -55,3 +55,30 @@ typedef struct {
     /* 0x10 */ u8 game_name[PFS_FILE_NAME_LEN];
 } __OSDir;
 ```
+
+# Inode Table stuff
+```
+// __OSInodeUnit
+typedef union {
+    /* 0x0 */ struct
+    {
+        /* 0x0 */ u8 bank;
+        /* 0x1 */ u8 page;
+    } inode_t;
+    /* 0x0 */ u16 ipage;
+} __OSInodeUnit;
+
+
+// contpfs.c
+// 8-bit inode checksum gets written this way
+inode->inode_page[0].inode_t.page = __osSumcalc((u8*)&inode->inode_page[offset], (-offset) * 2 + 256);
+
+// 8-bit inode checksum gets checked this way
+sum = __osSumcalc((u8*)&inode->inode_page[offset], (-offset) * 2 + 256);
+if (sum != inode->inode_page[0].inode_t.page) { }
+
+
+// inode and minode written this way
+ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + j, addr, FALSE);
+ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + j, addr, FALSE);
+```
