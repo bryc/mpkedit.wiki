@@ -3,7 +3,7 @@
 ![image](https://user-images.githubusercontent.com/1408749/81239544-2e8bb280-8fd3-11ea-9191-05313c29531a.png)
 
 
-- `banks` has to be exactly 0x01. It is an integer that defines the size of the MPK format. A value higher than 0x01 implies larger than 32K of space - which was never used. It seems games will not behave if this value is higher (but this can be investigated).
+- `banks` has to be exactly 0x01. It is an integer that defines the size of the MPK format. A value higher than 0x01 implies larger than 32K of space - which was never commercially available. It seems games will not behave if this value is higher (but this can be investigated).
 - `deviceid` has to be at least `00 01`. It acts as a bitfield. An error occurs if bit 1 is not set. libultra itself does not use it.
 - `version` seems to be unused, aside to being written during osPfsInitPak or osPfsRepairId.
 - `serial_low`/`serial_mid` are not used by libultra. however the SDK mentions each Controller Pak has a unique serial number here, and that it is used for insertion/removal. But the "Controller Pak Library" doesn't seem to check it in any way.
