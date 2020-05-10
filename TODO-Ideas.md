@@ -1,4 +1,5 @@
 ## TODO (2020)
+* (High priority) Fix bug in pixicon - top right pixel is missing.
 * (High priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14).
   * Likely going to be a separate mode, as that is most practical.
   * Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
