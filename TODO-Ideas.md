@@ -30,3 +30,25 @@
 * (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
 <!-- * (Medium priority) Show DexDrive stats in config or somewhere. Honestly what was I thinking, what's the point? DexDrive has nothing else to offer. -->
 <!-- * Default to MPKNote format for all note exports. Add option to use Raw files if no comment is present. Why? Not unless there's something super useful that applies to all note files, not just comments. -->
+
+
+
+## Notes
+- Bakushou Jinsei 64 leaves a lot of garbage data at the end. 15,840 bytes.
+- 64 Oozumou 2 leaves a lot of garbage data at the beginning. 10,944 bytes. Not sure if this is legit.
+- Virtual Pro Wrestling 64 contains the hexspeak `CAFE4ABE`.
+- Jikkyou Powerful Pro Yakyuu 5 uses a simple 8-bit checksum in final byte.
+- Susume! Taisen Puzzle Dama Toukon! Marumata Chou uses a simple 8-bit checksum in final byte.
+- J.League Eleven Beat 1997 uses a simple 8-bit checksum 16 bytes before the end.
+- Parlor Pro 64 leaves 96 bytes of garbage data in final page.
+- Hamster Monogatari leaves 128 bytes of garbage data in final page.
+- SD Hiryuu no Ken Densetsu leaves 64 bytes of garbage data in final page.
+- Ultraman 64 leaves 128 bytes of garbage data in final page.
+- Chou Kuukan Night Pro Yakyuu King 2 leaves 160 bytes of garbage data in final page.
+
+
+## blah
+
+- http://n64.icequake.net/mirror/64scener.parodius.com/tools/nfo/obs-eve3.txt
+- http://n64.icequake.net/mirror/64scener.parodius.com/tools/nfo/memconv.txt
+- http://n64.icequake.net/mirror/64scener.parodius.com/tools/nfo/mpk2n64.txt
