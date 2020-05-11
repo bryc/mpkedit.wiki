@@ -26,6 +26,7 @@ Ideas....
   - Dexdrive save origin (if the file originates from a DexDrive)
   - Flashcart save origin (if the file originates from flashcart - not reliable?)
   - Hacked/cheat file (if the file is modified or illegitimate)
+  - ROM hack save (Save file is for a ROM hack of a game)
   - Unknown / Empty / In-progress / Complete (Save completion indicator)
 - Extra timestamp (Latest save date)
 
