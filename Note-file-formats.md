@@ -12,7 +12,51 @@ Note: There is a Unix timestamp saved with comment data for testing purposes (32
 
 Note file formats supported in MPKEdit are described below. The current version of MPKNote is `0x01`.
 
-## MPKNote header - Revision 1
+## MPKNote header - Version 3
+
+Planning ahead a bit. Version 3 will likely need a larger header size. Version byte will be 3, and it would be interesting to make Version 2 "forwards compatible - ignoring any extra features v3 may add.
+
+I need to decide on a size, be it 16 extra or 32 extra bytes. Or perhaps one byte which defines extra header rows, like how comments are done?
+
+Ideas....
+
+- Checksum or hash - a solution for file integrity
+- File attributes/flag
+  - Emulator save origin (if the file originates from an emulator)
+  - Dexdrive save origin (if the file originates from a DexDrive)
+  - Flashcart save origin (if the file originates from flashcart - not reliable?)
+  - Hacked/cheat file (if the file is modified or illegitimate)
+  - Unknown / Empty / In-progress / Complete (Save completion indicator)
+- Extra timestamp (Latest save date)
+
+
+## MPKNote header - Version 2
+
+Still a draft while I massage everything out. I think I will force this to be the default .note format, as it is most useful.
+
+Offset | Len | Description
+---- | ---- | ----
+0x00 | 1 | Format version number (should be set to `0x02` for Version 2)
+0x01 | 7 | Magic string `MPKNote`
+0x08 | 1 | Number of rows (theoretically idea for expansion)
+0x08 | 1 | Hash/checksum (unsure of algorithm)
+0x0A | 5 | 40-bit timestamp (unix time)
+0x0F | 1 | Number of 16-byte blocks used for comment data, `n`
+0x10 | n × 16 | Comment data (UTF-8, NUL-terminated)
+– | – | **Basic Note file** data (see below for structure)
+
+This is a backwards compatible addition to the previous version. This version adds a 40-bit timestamp. The timestamp value is defined as (in priority order):
+
+1. The stored timestamps in the MPKMeta data itself.
+2. The stored internal timestamp found in imported .note file.
+3. The `date-modified`of an imported .note file without any internal timestamp.
+4. The collective `date-modified` of an MPK file containing notes.
+
+There may be a checksum/hash value, I am not sure yet. 16-bits is not a lot - maybe it's better spent as bitflags. If used, I will propose a simple algorithm called cyrb16. It will protect all of the data, starting from the timestamp all the way to the end of the file, allowing it detect any errors the comment data (if existing) as well as the note data.
+
+We will see. but the timestamps are important.
+
+## MPKNote header - Version 1
 
 Offset | Len | Description
 ---- | ---- | ----
