@@ -24,6 +24,7 @@ Ideas....
 - File attributes/flag
   - Emulator save origin (if the file originates from an emulator)
   - Dexdrive save origin (if the file originates from a DexDrive)
+  - MPKEdit save origin (came from MPKEdit MPK file or MPKEdit note file)
   - Flashcart save origin (if the file originates from flashcart - not reliable?)
   - Hacked/cheat file (if the file is modified or illegitimate)
   - ROM hack save (Save file is for a ROM hack of a game)
