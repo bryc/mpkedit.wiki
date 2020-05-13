@@ -45,7 +45,7 @@
 - SD Hiryuu no Ken Densetsu leaves 64 bytes of garbage data in final page.
 - Ultraman 64 leaves 128 bytes of garbage data in final page.
 - Chou Kuukan Night Pro Yakyuu King 2 leaves 160 bytes of garbage data in final page.
-- Nushi Tsuri 64 leaves 46 bytes and 74 bytes of garbage data in its _only_ page. Two different sections.
+- Nushi Tsuri 64 leaves 70 bytes and 116 bytes of garbage data in its _only_ page. Two different sections.
 
 ## blah
 
