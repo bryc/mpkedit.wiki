@@ -35,7 +35,7 @@
 
 ## Notes
 - Bakushou Jinsei 64 leaves a lot of garbage data at the end. 15,840 bytes.
-- 64 Oozumou 2 leaves a lot of garbage data at the beginning. 10,944 bytes. Not sure if this is legit.
+- 64 Oozumou 2 leaves a lot of garbage data near the beginning (after 32 bytes of actual data). 10,944 bytes. Then at the end, it writes 768 bytes of real data, then leaves 32 bytes (or 128? all over the place) of garbage data.
 - Virtual Pro Wrestling 64 contains the hexspeak `CAFE4ABE`.
 - Jikkyou Powerful Pro Yakyuu 5 uses a simple 8-bit checksum in final byte.
 - Susume! Taisen Puzzle Dama Toukon! Marumata Chou uses a simple 8-bit checksum in final byte.
