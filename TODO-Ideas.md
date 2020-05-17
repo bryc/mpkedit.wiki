@@ -40,7 +40,7 @@
 - J.League Eleven Beat 1997 uses a simple 8-bit checksum 16 bytes before the end.
 
 
-## Games with garbage MPK data
+## Games with garbage (uninitialized) MPK data
 - Bakushou Jinsei 64 leaves a lot of garbage data at the end. 15,840 bytes.
 - 64 Oozumou 2 leaves a lot of garbage data near the beginning (after 32 bytes of actual data). 10,944 bytes. Then at the end, it writes 768 bytes of real data, then leaves 32 bytes (or 128? all over the place) of garbage data.
 - Parlor Pro 64 leaves 96 bytes of garbage data in final page.
@@ -48,7 +48,7 @@
 - SD Hiryuu no Ken Densetsu leaves 64 bytes of garbage data in final page.
 - Ultraman 64 leaves 128 bytes of garbage data in final page.
 - Chou Kuukan Night Pro Yakyuu King 2 leaves 160 bytes of garbage data in final page.
-- Nushi Tsuri 64 leaves 70 bytes and 116 bytes of garbage data in its _only_ page. Two different sections.
+- Nushi Tsuri 64 leaves 70 bytes and 116 bytes of garbage data in its _only_ page. Two different sections. When note is first created, the entire page is entirely uninitialized.
 
 ## blah
 
