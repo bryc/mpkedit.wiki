@@ -5,7 +5,7 @@ In summary, there are 64 bytes that are 98% reliable for extension in this area.
 
 A full area of 128 bytes is possible, but the label area is not reliable, especially the first byte. 224 bytes could potentially be possible, by overwriting back-up slots. However if pak needs to repair, it will overwrite the backups.
 
-The label area should be initialized as 0. Factory-sealed Paks seem to leave this at 0. The filled value is only due to `pfsSetLabel` being used in rare cases in some games.
+The label area should be initialized as 0. Factory-sealed Paks seem to leave this at 0. The filled value is only due to `pfsSetLabel` being used in rare cases in some games. All other unused areas should be left to 0 as well, unless I can find a way to use it for additional storage of some stuff.
 
 ## "Checksummed ID Area" (__OSPackId)
 
