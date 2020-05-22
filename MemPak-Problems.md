@@ -57,3 +57,9 @@ Obviously a dead battery means the end of your save files. But it is a _complete
 The type of memory used here is battery-backed SRAM. It's not super clear how a dead battery can change the data, but it often does so by 'randomizing' the data (due to thermal noise). There is also evidence that show certain bit patterns such as `AA 55` or `C9 C9` or `71 8E`. Also the level of corruption can vary depending on how long power is lost to the chip. 
 
 Ideally, to work out the original contents of MPK data, we don't want corruption. But there is also a slight possibility that the bit patterns such as `AA 55` may have actually been written in the factory. But it is still garbage data.
+
+# The Problem with Unofficial Mempaks
+
+Unofficial Paks often encounter unexplaind failures. I've personally only had failures on knock-off PS1 and GC memory cards, but it makes sense. But what about the factory contents? Knock off brands probably never had access to official Nintendo documents. They were cheaply made and were direct competitors to Nintendo. 
+
+So there is a real likelihood that different manufacturers formatted the initial data differently than others. This would be almost impossible to prove, but it may explain certain patterns found in example MPK dumps.
