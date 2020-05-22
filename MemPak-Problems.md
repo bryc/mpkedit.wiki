@@ -46,7 +46,7 @@ void format_mempacks() {
 }
 ```
 
-What this code does is writes hard-coded values to the starting memory of the MPK, _for every game_. So every game has the exact same serial number, etc. The `for` loop is also inaccurate - it writes `0` and `0x03` far further than it should, and ends up contaminating the data.
+What this code does is writes hard-coded values to the starting memory of the MPK, _for every game_. So every game has the exact same serial number, etc. The `for` loop is also inaccurate - it writes `0` and `0x03` far further than it should, and ends up contaminating the data. _(In PJ64 at least this is fixed now)._
 
 Nemu64 (2000) and Daedalus (2001) actually did a better job, but it was still flawed. They used a game's "repair" function on an empty file, and used that dump in their code for every game. That still meant that the ID was identical for every .MPK file it created, and it looked like it had been 'repaired'.
 
