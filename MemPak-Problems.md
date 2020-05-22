@@ -52,7 +52,7 @@ Nemu64 (2000) and Daedalus (2001) actually did a better job, but it was still fl
 
 # The Problem with Batteries (and corruption)
 
-Obviously a dead battery means the end of your save files. But it is a _complete_ loss, meaning any insights into the original factory contents is also lost. When you "repair" a damaged Controller Pak, you are overwriting data that may have never been touched since it was first formatted in the factory.
+Obviously a dead battery means the end of your save files. But it is a _complete_ loss, meaning any insights into the original factory contents are also lost. When you "repair" a damaged Controller Pak, you are overwriting data that may have never been touched since it was first formatted in the factory.
 
 The type of memory used here is battery-backed SRAM. It's not super clear how a dead battery can change the data, but it often does so by 'randomizing' the data (due to thermal noise). There is also evidence that show certain bit patterns such as `AA 55` or `C9 C9` or `71 8E`. Also the level of corruption can vary depending on how long power is lost to the chip. 
 
