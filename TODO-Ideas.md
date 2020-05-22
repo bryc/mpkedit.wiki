@@ -8,6 +8,7 @@
   * Just a JS command thing maybe for testing MPKs with strange Note Names.
 * Finish gametesting to gain insight into remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
 * Reverse engineer the libultra code for: 1) NoteEntry writing 2) Checksummed header writing 3) IndexTable writing. 4) Parsing/Repairing, etc.
+* Improved ability to repair `IndexTable` problems as good or better as libultra.
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
 * Per-game data parsing engine for displaying save variable contents.
 * (Medium priority) IndexTable Defrag (Rebuild) and Randomize (for debugging purposes)
