@@ -1,4 +1,5 @@
 ## TODO (2020)
+* Add Heuristics for existing DexDrive comments that aren't perfectly matched to a note.
 * Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
 * (High priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14).
