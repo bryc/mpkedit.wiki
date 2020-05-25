@@ -1,4 +1,5 @@
 ## TODO (2020)
+* Add support for MMF note files.
 * Add Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc).
 * Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
