@@ -20,16 +20,16 @@ I need to decide on a size, be it 16 extra or 32 extra bytes. Or perhaps one byt
 
 Ideas....
 
-- Checksum or hash - a solution for file integrity
+- Parse comment as JSON or something similar (establish metadata standard)
+- Checksum or hash - a solution for file integrity. Not enough room, has to use extensions.
 - File attributes/flag
   - Emulator save origin (if the file originates from an emulator)
   - Dexdrive save origin (if the file originates from a DexDrive)
-  - MPKEdit save origin (came from MPKEdit MPK file or MPKEdit note file)
-  - Flashcart save origin (if the file originates from flashcart - not reliable?)
+  - ~Flashcart save origin (if the file originates from flashcart - not reliable?)~
   - Hacked/cheat file (if the file is modified or illegitimate)
-  - ROM hack save (Save file is for a ROM hack of a game)
+  - ~ROM hack save (Save file is for a ROM hack of a game)~
   - Unknown / Empty / In-progress / Complete (Save completion indicator)
-- Extra timestamp (Latest save date)
+- Extra timestamp (Latest save date) - could look into it, but not that interested
 
 
 ## MPKNote header - Version 2
@@ -40,8 +40,8 @@ Offset | Len | Description
 ---- | ---- | ----
 0x00 | 1 | Format version number (should be set to `0x02` for Version 2)
 0x01 | 7 | Magic string `MPKNote`
-0x08 | 1 | Number of rows (theoretically idea for expansion)
-0x08 | 1 | Hash/checksum (unsure of algorithm)
+0x08 | 1 | `0000 00xx`: (**extend**) 0=none, 1=+1 row (32b), 2=+2 row (48b), 3=+3 row (64b)<br>`0000 xx00`: (**origin**) 0=none, 1=emu, 2=dex, 3=mpk/other<br>`x000 0000`: (**cheated**) 0=genuine save, 1=modified or gameshark used
+0x09 | 1 | 
 0x0A | 5 | 40-bit timestamp (unix time)
 0x0F | 1 | Number of 16-byte blocks used for comment data, `n`
 0x10 | n × 16 | Comment data (UTF-8, NUL-terminated)
