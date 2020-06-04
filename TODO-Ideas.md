@@ -1,42 +1,43 @@
 ## TODO (2020)
-* Add way to change region of a save file.
-* Add support for RetroArch SRM file somehow (they're weird)
-* Add support for MMF note files.
-* Add Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc).
-* Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
+* (High priority) Add way to change region of a save file.
+* (High priority) Add support for RetroArch SRM file somehow (they're weird)
+* (High priority) Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
 * (High priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14).
   * Likely going to be a separate mode, as that is most practical.
   * Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
-* (Medium priority) Add Note title renaming (advanced feature, for debugging purposes)
-  * Just a JS command thing maybe for testing MPKs with strange Note Names.
-* Finish gametesting to gain insight into remaining behaviors of MPK format (note entry bits, checksummed header bit, edge cases such as [issue 8](https://github.com/bryc/mempak/issues/8))
-* Reverse engineer the libultra code for: 1) NoteEntry writing 2) Checksummed header writing 3) IndexTable writing. 4) Parsing/Repairing, etc.
-* Improved ability to repair `IndexTable` problems as good or better as libultra.
+* (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
+* (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
+  * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
+  * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
-* Per-game data parsing engine for displaying save variable contents.
-* (Medium priority) IndexTable Defrag (Rebuild) and Randomize (for debugging purposes)
-  * Test and rewrite checkIndexes (I assume this is related)
-* Import a note to a specific slot when a "Note info" window is open. Support Raw save data. ([issue](https://github.com/bryc/mempak/issues/12#issuecomment-219353080))
+  * Per-game data parsing engine for displaying save variable contents.
+* (Medium priority) Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc). Find all the affected files, and see if an automated solution can be applied.
+* (Medium priority) Add Note title renaming (advanced feature, for debugging purposes) - JS console command.
+* (Low priority) Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII). Only affects future unknown homebrew type things.
+* (Low priority) GameTests: Checksummed header bits (See how games react to various differences in the ID header)
 
 ## TODO (Heat death of the universe)
 * Code clean-up (Always going to be an issue I guess)
   * Refactoring/optimization/Variable renaming (prefer ES6)
+* (Low priority) Reverse engineer the libultra code for: 1) Unknown bits/garbage data, other misc things. Low priority since there's nothing really important to RE - it's mostly studying unused bits, which don't improve MPKEdit.
 <!-- * Add a config setting which sets "raw" data export as the default. -->
+<!-- * Import a note to a specific slot when a "Note info" window is open. Support Raw save data. -->
 
 ## Ideas
-* (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
 * (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust.
 * (Medium-Low priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing. Maybe add checkboxes for which notes to import?
 * (Medium-Low priority) Drag (or copy/paste) notes between MPKEdit instances. Could be useful.
-* (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool. Perhaps using WebP spritesheets? 32x32 each cover ... 1024x512 could store all games. But would be low quality.
-* (Very Low priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
+* (Low priority) Add support for MMF note files (isolated to v64jr users). Would be fun.
+* (Very Low priority) Add support for Adaptoid note files. I was against it at first, but might be interesting to look at (it's heavily limited, however).
+* (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
 * (Very low priority) Undo support (Undo a delete, etc.) - this might be a big job for very little gain. Just don't click delete.
-* (Very Low priority) Able to save notes in internal web browser database, retrieve saves from it. Would be a lot of work, and would take a lot of space. Probably best to use IndexedDB for this rather than LocalStorage.
+* (Very Low priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
 * (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
+* (Very Low priority) Able to save notes in internal web browser database, retrieve saves from it. Would be a lot of work, and would take a lot of space. Probably best to use IndexedDB for this rather than LocalStorage.
+* (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool. Perhaps using WebP spritesheets? 32x32 each cover ... 1024x512 could store all games. But would be low quality. Probably won't ever do this.
+<!-- * Default to MPKNote format for all note exports. Add option to use Raw files if no comment is present. Why? Not unless there's something super useful that applies to all note files, not just comments. Update: actually did this. lol timestamps anyone? -->
 <!-- * (Medium priority) Show DexDrive stats in config or somewhere. Honestly what was I thinking, what's the point? DexDrive has nothing else to offer. -->
-<!-- * Default to MPKNote format for all note exports. Add option to use Raw files if no comment is present. Why? Not unless there's something super useful that applies to all note files, not just comments. -->
-
 
 
 ## Notes
