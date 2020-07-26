@@ -20,25 +20,17 @@
 ## TODO (Heat death of the universe)
 * Code clean-up (Always going to be an issue I guess)
   * Refactoring/optimization/Variable renaming (prefer ES6)
-* (Low priority) Reverse engineer the libultra code for: 1) Unknown bits/garbage data, other misc things. Low priority since there's nothing really important to RE - it's mostly studying unused bits, which don't improve MPKEdit.
-<!-- * Add a config setting which sets "raw" data export as the default. -->
-<!-- * Import a note to a specific slot when a "Note info" window is open. Support Raw save data. -->
+* (Low priority) Reverse engineer the libultra code for: 1) Unknown bits/garbage data, other misc things. Low priority since there's nothing really important to RE - it's mostly studying unused bits, which wont improve MPKEdit.
 
 ## Ideas
 * (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust.
-* (Medium-Low priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing. Maybe add checkboxes for which notes to import?
-* (Medium-Low priority) Drag (or copy/paste) notes between MPKEdit instances. Could be useful.
 * (Low priority) Add support for MMF note files (isolated to v64jr users). Would be fun.
 * (Very Low priority) Add support for Adaptoid note files. I was against it at first, but might be interesting to look at (it's heavily limited, however).
+* (Medium-Low priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing. Maybe add checkboxes for which notes to import?
+* (Medium-Low priority) Drag (or copy/paste) notes between MPKEdit instances. Could be useful.
 * (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
 * (Very low priority) Undo support (Undo a delete, etc.) - this might be a big job for very little gain. Just don't click delete.
 * (Very Low priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
-* (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
-* (Very Low priority) Able to save notes in internal web browser database, retrieve saves from it. Would be a lot of work, and would take a lot of space. Probably best to use IndexedDB for this rather than LocalStorage.
-* (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool. Perhaps using WebP spritesheets? 32x32 each cover ... 1024x512 could store all games. But would be low quality. Probably won't ever do this.
-<!-- * Default to MPKNote format for all note exports. Add option to use Raw files if no comment is present. Why? Not unless there's something super useful that applies to all note files, not just comments. Update: actually did this. lol timestamps anyone? -->
-<!-- * (Medium priority) Show DexDrive stats in config or somewhere. Honestly what was I thinking, what's the point? DexDrive has nothing else to offer. -->
-
 
 ## Notes
 - Virtual Pro Wrestling 64 contains the hexspeak `CAFE4ABE`.
@@ -62,3 +54,10 @@
 - http://n64.icequake.net/mirror/64scener.parodius.com/tools/nfo/obs-eve3.txt
 - http://n64.icequake.net/mirror/64scener.parodius.com/tools/nfo/memconv.txt
 - http://n64.icequake.net/mirror/64scener.parodius.com/tools/nfo/mpk2n64.txt
+
+## Abandoned ideas
+* Import a note to a specific slot when a "Note info" window is open. Support Raw save data.
+* (Medium priority) Show DexDrive stats in config or somewhere.
+* (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool. Perhaps using WebP spritesheets? 32x32 each cover ... 1024x512 could store all games. But would be low quality. Probably won't ever do this.
+* (Very Low priority) Able to save notes in internal web browser database, retrieve saves from it. Would be a lot of work, and would take a lot of space. Probably best to use IndexedDB for this rather than LocalStorage.
+* (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
