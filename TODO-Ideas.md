@@ -17,11 +17,6 @@
 * (Low priority) Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII). Only affects future unknown homebrew type things.
 * (Low priority) GameTests: Checksummed header bits (See how games react to various differences in the ID header)
 
-## TODO (Heat death of the universe)
-* Code clean-up (Always going to be an issue I guess)
-  * Refactoring/optimization/Variable renaming (prefer ES6)
-* (Low priority) Reverse engineer the libultra code for: 1) Unknown bits/garbage data, other misc things. Low priority since there's nothing really important to RE - it's mostly studying unused bits, which wont improve MPKEdit.
-
 ## Ideas
 * (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust.
 * (Low priority) Add support for MMF note files (isolated to v64jr users). Would be fun.
@@ -31,6 +26,13 @@
 * (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
 * (Very low priority) Undo support (Undo a delete, etc.) - this might be a big job for very little gain. Just don't click delete.
 * (Very Low priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
+
+## TODO (Heat death of the universe)
+* Code clean-up (Always going to be an issue I guess)
+  * Refactoring/optimization/Variable renaming (prefer ES6)
+* (Low priority) Reverse engineer the libultra code for: 1) Unknown bits/garbage data, other misc things. Low priority since there's nothing really important to RE - it's mostly studying unused bits, which wont improve MPKEdit.
+
+--------------
 
 ## Notes
 - Virtual Pro Wrestling 64 contains the hexspeak `CAFE4ABE`.
