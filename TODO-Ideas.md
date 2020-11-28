@@ -80,19 +80,43 @@ Game | Code
 California Speed (U) | `47 11`
 Dual Heroes (U) | `80 02` (Before Name) / `82 02` (After Name)<br>Status bit is written after unknown bits
 Buck Bumble (U) | `82 02`
+Knockout Kings 2000 (U) | `82 03`
 Bomberman 64 (U) | `82 04`
+Mystical Ninja Starring Goemen (U) | `82 04`
+Penny Racers (U) | `82 06` (Custom Track)
 All-Star Baseball 99 (U) | `82 07`
+Quake II (U) | `82 07` (Setup)
+Power Rangers (U) | `82 09`
+Quest 64 (U) | `82 09`
+Space Invaders (U) | `82 09`
+Top Gear Hyper Bike (U) | `82 09`
 Bust-A-Move 2 (U) | `82 0A`
+Namco Museum (U) | `82 0A`
+Twisted Edge Snowboarding | `02 03` (Menu) / `02 00` (Game) / `82 0A` (Ghost)
+Road Rash 64 (U) | `82 0B`
+Shadowgate 64 (U) | `82 0B`
+Ogre Battle 64 (U) | `82 0C`
+Ready 2 Rumble: Round 2 (U) | `82 0E`
 BattleTanx: Global Assault (U) | `82 10`
+Hercules (U) | `82 10`
 WinBack (U) | `82 12`
+Hot Wheels Turbo Racing (U) | `82 12`
 Sarge's Heroes (U) | `82 14`
 Deadly Arts (U) | `82 15` (Character) / `02 03` (System-PakMenu) / `02 00` (Character-PakMenu)
+Vigilante 8 (U) | `82 19`
 Duke Nukem 64 (U) | `82 2A`
+Polaris SnoCross (U) | `82 38`
+Turok: Rage Wars (U) | `CE 0C`
 Gauntlet Legends (U) | `E2 3F`
+Mortal Kombat 4 (U) | `FF FC`
+Wetrix (U) | `02 71`
+Turok: Dinosaur Hunter (U) | `02 00`, however `FF 23` after resaving file
 Blast Corps (U) | `02 00` / `02 03`
 Sarge's Heroes 2 (U) | `02 00`
 Cruisin USA (U) | `02 00`
 007: TWINE (U) | `02 03`
 Fighting Force (U) | `02 03` (Ingame + Menus)
 Forsaken 64 (U) | `02 03`
-
+Hybrid Heaven (U) | `02 03`
+Spider-Man (U) | `02 03`
+Toy Story 2 (U) | `02 03`
