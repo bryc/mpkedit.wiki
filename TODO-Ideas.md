@@ -63,3 +63,8 @@
 * (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool. Perhaps using WebP spritesheets? 32x32 each cover ... 1024x512 could store all games. But would be low quality. Probably won't ever do this.
 * (Very Low priority) Able to save notes in internal web browser database, retrieve saves from it. Would be a lot of work, and would take a lot of space. Probably best to use IndexedDB for this rather than LocalStorage.
 * (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
+
+
+## Game test notes
+### Blast Corps (NoteTable bit flags)
+I played some sessions of Blast Corps, capturing the save data each time. I wanted to investigate the NoteTable's *bit flag section*. I had examples of third-party save files with the following list of values `3A 58`, `82 2E`, `02 B7`, `02 D9`, `02 97`, `02 2D`. However, in my data the first save slot remained unchanged at `02 00` while the latter three empty save slots remained unchanged at `02 03`. This would suggest that at least the NTSC version of the game doesn't rapidly change this value during normal gameplay. This does confirm however that `02 03` is created by the game, and `03` byte is either unknown,  or garbage data. Prior understanding suggests that the `03` byte can be removed without ill effects. I'm left wondering if playing slots 2-4, would it switch to `00` at any point? Or if forced to `00`, would it switch back to `03`?
