@@ -68,3 +68,31 @@
 ## Game test notes
 ### Blast Corps (NoteTable bit flags)
 I played some sessions of Blast Corps (U), capturing the save data each time. I wanted to investigate the NoteTable's *bit flag section*. I had examples of third-party save files of Blast Corps (U) with the following list of values `3A 58`, `82 2E`, `02 B7`, `02 D9`, `02 97`, `02 2D`. However, in my data the first save slot remained unchanged at `02 00` while the latter three empty save slots remained unchanged at `02 03`. This would suggest that at least the NTSC version of the game doesn't rapidly change this value during normal gameplay. This does confirm however that `02 03` is created by the game, and `03` byte is either unknown,  or garbage data. Prior understanding suggests that the `03` byte can be removed without ill effects. I'm left wondering if playing slots 2-4, would it switch to `00` at any point? Or if forced to `00`, would it switch back to `03`?
+
+### List of strange usage of status bytes
+
+The NoteEntry, known as the `__OSDir` struct in libultra, contains 4 odd bytes. `u8 status`, `u8 reserved` and `u16 datasum`. The datasum is almost always 0, in fact it usually overwrites with 0 upon each write. The first byte, the status byte, contains known functionality. The `0x02` bit must be set for save data to be valid, it is a single bit which determines if that slot contains existing data. There is no known function for any other bits, in either the status byte or the reserved byte.
+
+However, by examining games, we see that games tend to write more than just the expected `02 00` to these bytes. Here is a list of oddities I have verified:
+
+Game | Code
+---- | ----
+California Speed (U) | `47 11`
+Dual Heroes (U) | `80 02` (Before Name) / `82 02` (After Name)<br>Status bit is written after unknown bits
+Buck Bumble (U) | `82 02`
+Bomberman 64 (U) | `82 04`
+All-Star Baseball 99 (U) | `82 07`
+Bust-A-Move 2 (U) | `82 0A`
+BattleTanx: Global Assault (U) | `82 10`
+WinBack (U) | `82 12`
+Sarge's Heroes (U) | `82 14`
+Deadly Arts (U) | `82 15` (Character) / `02 03` (System-PakMenu) / `02 00` (Character-PakMenu)
+Duke Nukem 64 (U) | `82 2A`
+Gauntlet Legends (U) | `E2 3F`
+Blast Corps (U) | `02 00` / `02 03`
+Sarge's Heroes 2 (U) | `02 00`
+Cruisin USA (U) | `02 00`
+007: TWINE (U) | `02 03`
+Fighting Force (U) | `02 03` (Ingame + Menus)
+Forsaken 64 (U) | `02 03`
+
