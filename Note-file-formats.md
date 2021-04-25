@@ -73,12 +73,16 @@ When comment text is supplied, this header should appear first before the **Basi
 
 ## Basic Note file
 
+This is a simple binary format for saving notes as files. The `MPKNote` header format above uses this as the main payload.
+
 Offset | Len | Name
 ---- | ---- | ----
 0x00 | 32 | Note Entry
 0x20 | n × 256 | Raw save data
 
-A simple file header is constructed using the associated 32-byte **Note Entry** from the MPK data. The **IndexTable entry point** located at offset `0x07` is not required in a note export, and is thus repurposed with the magic number `0xCAFE` for file identification. Following the Note Entry is the actual **save data itself**, it's length being a multiple of 256. To **detect Basic Note files**, it is only required to check for the existence of `0xCAFE` at offset `0x07`. Optionally, advance to offset `0x20`, and check that the length of the remaining save data is a **multiple of 256**.
+The file header is constructed using the associated 32-byte **Note Entry** from the MPK data. The **IndexTable entry point** located at offset `0x07` is not required in a note export, and is thus repurposed with the magic number `0xCAFE` for use in file identification. Following the Note Entry is the actual **save data itself**, it's length being a multiple of 256. 
+
+To **detect Basic Note files**, it is only required to check for the existence of `0xCAFE` at offset `0x07`. Optionally, advance to offset `0x20`, and check that the length of the remaining save data is a **multiple of 256**.
 
 <!--
 Further data parsing is not currently recommended, as the remaining header bytes lack strict interpretation.
