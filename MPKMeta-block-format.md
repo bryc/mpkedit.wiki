@@ -32,7 +32,9 @@ Offset | Size | Description
 0x07 | 1-4080 | Raw UTF-8 text comment data
 
 
-The **Entry sanity byte** is computed as follows: It is the XOR sum of `0xA5` with bytes at offset `0x01`, `0x02`, `0x03` and `0x04` of the current entry. It's essentially a very simple checksum to let the parser know the Metadata Entry is valid. The second byte (offset `0x01`) specifies the IndexTable location for the note in question. And bytes 2-4 specify the Note game code and region. These 4 bytes are what MPKEdit needs to pair comment data to actual save data in the .MPK file itself. If MPKEdit cannot find the data, the comment is discarded.
+The **Entry sanity byte** is computed as follows: It is the XOR sum of `0xA5` with bytes at offset `0x01`, `0x02`, `0x03` and `0x04` of the current entry. It's essentially a very simple checksum to let the parser know the Metadata Entry is valid. The second byte (offset `0x01`) specifies the IndexTable location for the note in question. And bytes 2-4 specify the Note game code and region. 
+
+These 4 bytes (offset `0x1` and `0x2`) are required for MPKEdit to pair comment data to actual save data in the .MPK file itself. If MPKEdit cannot find the data, the comment is discarded.
 
 ### Calculating the block length
 
