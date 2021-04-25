@@ -25,9 +25,9 @@ Ideas....
 - File attributes/flag
   - Emulator save origin (if the file originates from an emulator)
   - Dexdrive save origin (if the file originates from a DexDrive)  (Rethink this one: DexDrive is obsolete, why support a special indicator?)
-  - ~Flashcart save origin (if the file originates from flashcart - not reliable?)~
+  - ~Flashcart save origin (if the file originates from flashcart)~ (Not reliable)
   - Hacked/cheat file (if the file is modified or illegitimate)
-  - ~ROM hack save (Save file is for a ROM hack of a game)~
+  - ~ROM hack save (Save file is for a ROM hack of a game)~ (Left to user comments ideally.)
   - Undefined / Empty / In-progress / Complete (Save completion indicator) (Maybe just Complete or Not Complete?)
 - Extra timestamp (Latest save date) - could look into it, but not that interested
 
@@ -40,7 +40,7 @@ Offset | Len | Description
 ---- | ---- | ----
 0x00 | 1 | Format version number (should be set to `0x02` for Version 2)
 0x01 | 7 | Magic string `MPKNote`
-0x08 | 1 | `0000 00xx`: (**extend**) 0=none, 1=+1 row (32b), 2=+2 row (48b), 3=+3 row (64b)<br>`0000 xx00`: (**origin**) 0=none, 1=emu, 2=dex/other, 3=reserved<br>`x000 0000`: (**cheated**) 0=genuine save, 1=modified or gameshark used
+0x08 | 1 | `0000 00xx`: (**extend**) 0=none, 1=+1 row (32b), 2=+2 row (48b), 3=+3 row (64b)<br>`0000 xx00`: (**origin**) 0=none, 1=emu, 2=dex/other, 3=reserved<br>`x000 0000`: (**cheated**) 0=genuine save, 1=modified or cheat used
 0x09 | 1 | 
 0x0A | 5 | 40-bit timestamp (unix time) - best possible reference to original save time
 0x0F | 1 | Number of 16-byte blocks used for comment data, `n`
