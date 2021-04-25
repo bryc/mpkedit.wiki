@@ -1,9 +1,12 @@
 ## Page 0
+
+Notes about researching the data found in Page 0. But the graphic is quite useful to detail its overall structure. To see the inner format of the 32-byte ID area block, see "Checksummed ID Area".
+
 ![image](https://user-images.githubusercontent.com/1408749/82303359-d9637f80-9988-11ea-9ad9-e3ba9750752d.png)
 
-In summary, there are 64 bytes that are 98% reliable for extension in this area. If you count the third area, then there are 96 bytes that are about 95% reliable for extension. 
+The above graphic shows the general structure of page 0, the "ID Area". It describes what data is typically found in each section based on analyzing hundreds of example files. Some areas are absolutely critical, some are backups. Some areas sometimes contain meaningless garbage data, at varying frequencies. The rationale for this was to determine if any of these areas could be re-purposed for custom data. The result is "Probably, but it might get overwritten in some edge cases or data failures".
 
-A full area of 128 bytes is possible, but the label area is not reliable, especially the first byte. 224 bytes could potentially be possible, by overwriting back-up slots. However if pak needs to repair, it will overwrite the backups.
+There are 64 bytes that are 98% reliable for extension in this area. If you count the third area, then there are 96 bytes that are about 95% reliable for extension. A full area of 128 bytes is possible, but the label area is not reliable, especially the first byte. 224 bytes could potentially be possible, by overwriting back-up slots. However if a repair operation occurs, it will overwrite the backups.
 
 The label area should be initialized as 0. Factory-sealed Paks seem to leave this at 0. The filled value is only due to `pfsSetLabel` being used in rare cases in some games. All other unused areas should be left to 0 as well, unless I can find a way to use it for additional storage of some stuff.
 
@@ -28,13 +31,13 @@ Note: The possibility of `repaired` and `random` being `serial_high`, is plausib
 ![image](https://user-images.githubusercontent.com/1408749/81239544-2e8bb280-8fd3-11ea-9191-05313c29531a.png)
 
 
-- `banks` has to be exactly 0x01. It is an integer that defines the size of the MPK format. A value higher than 0x01 implies larger than 32K of space - which was never commercially available. It seems games will not behave if this value is higher (but this can be investigated).
-- `deviceid` has to be at least `00 01`. It acts as a bitfield. An error occurs if bit 1 is not set. libultra itself does not use it.
-- `version` seems to be unused, aside to being written during `osPfsInitPak` or `osPfsRepairId`.
-- `serial_low`/`serial_mid` are not used by libultra. however the SDK mentions each Controller Pak has a unique serial number here, and that it is used for insertion/removal. But the "Controller Pak Library" doesn't seem to check it in any way.
+- `banks` has to be exactly `0x01`. It is an integer that defines the capacity of the MPK. A value higher than 0x01 implies larger than 32K of space - which was never commercially available. It seems games will not behave if this value is higher (but this could be investigated).
+- `deviceid` has to be at least `00 01`. It acts as a bitfield. If bit 1 is not set (`(id->deviceid & 0x01) == 0`), an error occurs and `osRepairPackId` is executed. libultra itself does not use it for anything, it simply checks for this bit.
+- `version` is not used or validated, aside to being copied during `osPfsInitPak` (`pfs->version = 0`, struct's initialized value) or `osPfsRepairId` (`newid->version = badid->version`).
+- `serial_low`/`serial_mid` are not used by libultra (aside from being copied during `osPfsRepairId`). however the SDK mentions each Controller Pak has a unique serial number here (assigned by Nintendo), and that it is used for insertion/removal. But the "Controller Pak Library" doesn't seem to check it in any way. Their initial value is 0 in the struct, which may or may not be responsible for some values turning into 0.
 - `repaired`. This is set to -1 (`FF FF FF FF`) in `__osRepairPackId`, indicating a repair was done on the pak.
-- `random` represents the current value of the **CP0 Count Register**, as obtained by `osGetCount`. It is a u32.
-- `checksum`/`inverted_checksum` are checksums which sum the preceeding 14 words (u16).
+- `random` is not actually random, it just represents the current value of the **CP0 Count Register**, as obtained by `osGetCount`. It is an unsigned 32-bit int.
+- `checksum`/`inverted_checksum` are checksums which sum the preceding 14 words (in 16-bit chunks).
 
 ```c
 // for reference: native implementation of osidchecksum.
@@ -68,9 +71,34 @@ typedef struct {
 ```
 - if `status` is set to 0, it is defined as `DIR_STATUS_EMPTY`, meaning it determines the existence of this note.
 - `status` has a flag known as `DIR_STATUS_OCCUPIED`, defined as a value of `0x02`. This is checked against in libultra. There also appears to be a `DIR_STATUS_UNKNOWN`, which has the value of 0x01 - but it has no references, so it may be unused.
+- Other bits: `PFS_INITIALIZED`, `PFS_CORRUPTED`
 - Other bits sometimes get set in `status`, as well as `reserved`, which is puzzling. I don't seem to have an answer for it yet.
 - `data_sum` seems to be set to `0` when writing to MPK, and is never used for its intended purpose, which was perhaps a checksum.
+- `game_code` and `company_code` cannot have the value 0 (as per condition `(company_code == 0) || (game_code == 0)`)
 
+Various snippets regarding Status bits:
+```
+// -------------------------------------------------------
+/* File System status */
+#define PFS_INITIALIZED		0x1
+#define PFS_CORRUPTED		0x2		/* File system was corrupted */
+#define PFS_ID_BROKEN		0x4
+#define PFS_MOTOR_INITIALIZED	0x8
+#define	PFS_GBPAK_INITIALIZED	0x10
+// -------------------------------------------------------
+if (fixed != 0)
+	pfs->status |= PFS_CORRUPTED;
+else
+	pfs->status &= ~PFS_CORRUPTED;
+return(0);
+// -------------------------------------------------------
+pfs->status ^= PFS_INITIALIZED;
+// -------------------------------------------------------
+pfs->status |= PFS_INITIALIZED;
+// -------------------------------------------------------
+if (!(pfs->status & PFS_INITIALIZED))
+	return(PFS_ERR_INVALID);
+```
 
 
 # Inode Table stuff
