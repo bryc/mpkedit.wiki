@@ -24,7 +24,7 @@ Ideas....
 - Checksum or hash - a solution for file integrity. Not enough room, has to use extensions.
 - File attributes/flag
   - Emulator save origin (if the file originates from an emulator)
-  - Dexdrive save origin (if the file originates from a DexDrive)
+  - Dexdrive save origin (if the file originates from a DexDrive)  (Rethink this one: DexDrive is obsolete, why support a special indicator?)
   - ~Flashcart save origin (if the file originates from flashcart - not reliable?)~
   - Hacked/cheat file (if the file is modified or illegitimate)
   - ~ROM hack save (Save file is for a ROM hack of a game)~
