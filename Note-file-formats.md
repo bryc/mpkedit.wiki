@@ -60,6 +60,8 @@ We will see. but the timestamps are important.
 
 ## MPKNote header - Version 1
 
+The MPKNote header format was made to allow embedding text comments to notes. Extra data like timestamps are being looked into for future format versions.
+
 Offset | Len | Description
 ---- | ---- | ----
 0x00 | 1 | Format version number (should be set to `0x01` for Version 1)
