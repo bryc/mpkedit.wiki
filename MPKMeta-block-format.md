@@ -28,13 +28,15 @@ Offset | Size | Description
 0x00 | 1 | Entry sanity byte (Result of XORing `0xA5` and offsets 1-4 of Note Entry)
 0x01 | 1 | IndexTable offset for specified note
 0x02 | 3 | Last 3 bytes of Game Code (eg. 'OPE' of N**OPE**)
-0x05 | 2 | Comment length in bytes (1-4080)
+0x05 | 2 | Comment length in bytes (1-4080) (Ideally only use first 12 bits)
 0x07 | 1-4080 | Raw UTF-8 text comment data
 
 
 The **Entry sanity byte** is computed as follows: It is the XOR sum of `0xA5` with bytes at offset `0x01`, `0x02`, `0x03` and `0x04` of the current entry. It's essentially a very simple checksum to let the parser know the Metadata Entry is valid. The second byte (offset `0x01`) specifies the IndexTable location for the note in question. And bytes 2-4 specify the Note game code and region. 
 
 These 4 bytes (offset `0x1` and `0x2`) are required for MPKEdit to pair comment data to actual save data in the .MPK file itself. If MPKEdit cannot find the data, the comment is discarded.
+
+Note: The size of the comment cannot exceed 4080 bytes, and only 12 bits are required to store this number. It is possible that the upper 4 bits could be repurposed in a future format version.
 
 ### Calculating the block length
 
