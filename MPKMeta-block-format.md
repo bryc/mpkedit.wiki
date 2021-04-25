@@ -1,8 +1,10 @@
 **MPKEdit** supports a block-extension format to store additional metadata in .MPK files, mostly intended for adding user comments to save files, but may be extended in the future. When saving comments to .MPK files, the MPKMeta block is appended _to the end_ of the .MPK.
 
+The current MPKMeta version is `0x00`. The format is described below.
+
 This data may be stripped by emulators that aren't aware of its existence (although some emulators I tested leave it alone). It however *will* be stripped when transferring to a real MPK. It's mostly useful for adding comments to your saves and archiving online somewhere.
 
-The current MPKMeta version is `0x00`. The format is described below.
+In the future it would be great if N64 emulators supported this format directly, to allow automatic note timestamps or in-app commenting. I'm still drafting the timestamp specs, but if you are an emulator author and think keeping track of each note index being written to is plausible for timestamping, please get in touch. :)
 
 ## MPKMeta block - Revision 0
 
