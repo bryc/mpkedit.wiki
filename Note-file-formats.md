@@ -60,7 +60,7 @@ We will see. but the timestamps are important.
 
 ## MPKNote header - Version 1
 
-The MPKNote header format was made to allow embedding text comments to notes. Extra data like timestamps are being looked into for future format versions.
+The MPKNote header format was made to allow embedding text comments to notes.
 
 Offset | Len | Description
 ---- | ---- | ----
@@ -72,6 +72,8 @@ Offset | Len | Description
 – | – | **Basic Note file** data (see below for structure)
 
 When comment text is supplied, this header should appear first before the **Basic Note file** data. The comment block size is variable, represented here by `n` at offset `0x0F`. The comment data is UTF-8 encoded and can be up to 4080 bytes in size. The comment data length can be calculated using `n * 16` where `n` is 0-255. The comment data should be terminated by a `NULL` character.
+
+Note: MPKEdit currently implements some features of version 2, namely timestamps (so that old files still save timestamps). The 5 bytes of the Unix timestamp are written in Big Endian byte order at `0x0A`.
 
 ## Basic Note file
 
