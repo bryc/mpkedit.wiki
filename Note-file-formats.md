@@ -73,7 +73,7 @@ When comment text is supplied, this header should appear first before the **Basi
 
 ## Basic Note file
 
-This is a simple binary format for saving notes as files. The `MPKNote` header format above uses this as the main payload.
+This is a simple binary format for saving notes as files. The `MPKNote` header format uses this as the main payload.
 
 Offset | Len | Name
 ---- | ---- | ----
