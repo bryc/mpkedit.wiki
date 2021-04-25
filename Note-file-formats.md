@@ -10,7 +10,7 @@ Potential new features for Revision 2:
 Note: There is a Unix timestamp saved with comment data for testing purposes (32-bit unsigned, up to year 2106). This is just for testing purposes, so don't rely on it.
 -->
 
-Note file formats supported in MPKEdit are described below. The current version of MPKNote is `0x01`.
+Note file formats supported in MPKEdit are described below. The current version of MPKNote is `0x01` (Scroll past "version 3 and 2" which I'm still brainstorming).
 
 ## MPKNote header - Version 3
 
