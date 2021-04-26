@@ -69,35 +69,20 @@ typedef struct {
     /* 0x10 */ u8 game_name[PFS_FILE_NAME_LEN];
 } __OSDir;
 ```
-- if `status` is set to 0, it is defined as `DIR_STATUS_EMPTY`, meaning it determines the existence of this note.
-- `status` has a flag known as `DIR_STATUS_OCCUPIED`, defined as a value of `0x02`. This is checked against in libultra. There also appears to be a `DIR_STATUS_UNKNOWN`, which has the value of 0x01 - but it has no references, so it may be unused.
-- Other bits: `PFS_INITIALIZED`, `PFS_CORRUPTED`
-- Other bits sometimes get set in `status`, as well as `reserved`, which is puzzling. I don't seem to have an answer for it yet.
-- `data_sum` seems to be set to `0` when writing to MPK, and is never used for its intended purpose, which was perhaps a checksum.
-- `game_code` and `company_code` cannot have the value 0 (as per condition `(company_code == 0) || (game_code == 0)`)
+- The OSDir status byte (`dir.status`) should not be confused with the OSPfs status byte (pfs.status). 
+- `dir.status` only has one flag, known as "DIR_STATUS_OCCUPIED" or "DIR_WRITTEN", which has a value of `0x02`. This bit is checked and written in `osPfsReadWriteFile`. This byte gets set to 0 ("DIR_STATUS_EMPTY") if the note is deleted or the file system becomes corrupted.
+- Other bits are often set in `dir.status` and `dir.reserved`. They serve no purpose and are likely just garbage data leftover from function calls or uninitialized variables. However I haven't traced the origins to be sure. `dir.reserved` is never used.
+- `dir.data_sum` is initialized to 0 in `osPfsAllocateFile`, which means it is written to 0 during each write? A checksum of save data is never calculated and this value is not checked.
+- `game_code` and `company_code` cannot have the value 0, as this is used to indicate a note does not exist (as per condition `(company_code != 0) && (game_code != 0)`)
 
 Various snippets regarding Status bits:
-```
-// -------------------------------------------------------
-/* File System status */
-#define PFS_INITIALIZED		0x1
-#define PFS_CORRUPTED		0x2		/* File system was corrupted */
-#define PFS_ID_BROKEN		0x4
-#define PFS_MOTOR_INITIALIZED	0x8
-#define	PFS_GBPAK_INITIALIZED	0x10
-// -------------------------------------------------------
-if (fixed != 0)
-	pfs->status |= PFS_CORRUPTED;
-else
-	pfs->status &= ~PFS_CORRUPTED;
-return(0);
-// -------------------------------------------------------
-pfs->status ^= PFS_INITIALIZED;
-// -------------------------------------------------------
-pfs->status |= PFS_INITIALIZED;
-// -------------------------------------------------------
-if (!(pfs->status & PFS_INITIALIZED))
-	return(PFS_ERR_INVALID);
+```c
+if (flag == PFS_WRITE && !(dir.status & PFS_WRITTEN)) 
+    dir.status |= PFS_WRITTEN;
+////////////////////////////////////////////////////////
+    if ((flag == PFS_READ) && ((dir.status & PFS_WRITTEN) == 0))
+        return(PFS_ERR_BAD_DATA);
+////////////////////////////////////////////////////////
 ```
 
 
