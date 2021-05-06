@@ -3,9 +3,6 @@
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
 * (High priority) Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
-* (High priority) [Note table re-ordering by drag/drop](https://github.com/bryc/mempak/issues/14).
-  * Likely going to be a separate mode, as that is most practical.
-  * Consider accidental operations, drag conflicts and data integrity with respect to all display modes.
 * (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
 * (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
