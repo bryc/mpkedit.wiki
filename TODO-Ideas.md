@@ -1,12 +1,18 @@
-## TODO (2020)
-* (High priority) Fix bug in pixicon - top right pixel is missing.
+## TODO (2021)
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
-* (High priority) Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
-* (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
+* (High priority) Fix bug in pixicon - top right pixel is missing.
+* (High priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
+
+----
 * (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
   * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
+* (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
+
+## TODO (2020)
+
+
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
   * Per-game data parsing engine for displaying save variable contents.
 * (Medium priority) Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc). Find all the affected files, and see if an automated solution can be applied.
@@ -27,7 +33,6 @@
 ## TODO (Heat death of the universe)
 * Code clean-up (Always going to be an issue I guess)
   * Refactoring/optimization/Variable renaming (prefer ES6)
-* (Low priority) Reverse engineer the libultra code for: 1) Unknown bits/garbage data, other misc things. Low priority since there's nothing really important to RE - it's mostly studying unused bits, which wont improve MPKEdit.
 
 --------------
 
@@ -67,6 +72,8 @@
 I played some sessions of Blast Corps (U), capturing the save data each time. I wanted to investigate the NoteTable's *bit flag section*. I had examples of third-party save files of Blast Corps (U) with the following list of values `3A 58`, `82 2E`, `02 B7`, `02 D9`, `02 97`, `02 2D`. However, in my data the first save slot remained unchanged at `02 00` while the latter three empty save slots remained unchanged at `02 03`. This would suggest that at least the NTSC version of the game doesn't rapidly change this value during normal gameplay. This does confirm however that `02 03` is created by the game, and `03` byte is either unknown,  or garbage data. Prior understanding suggests that the `03` byte can be removed without ill effects. I'm left wondering if playing slots 2-4, would it switch to `00` at any point? Or if forced to `00`, would it switch back to `03`?
 
 ### List of strange usage of status bytes
+
+_Note: These bytes are probably just garbage data from uninitialized variables. It would be rather difficult and fruitless to debug exactly where and how these patterns occur, so I'm trying not to care anymore._
 
 The NoteEntry, known as the `__OSDir` struct in libultra, contains 4 odd bytes. `u8 status`, `u8 reserved` and `u16 datasum`. The datasum is almost always 0, in fact it usually overwrites with 0 upon each write. The first byte, the status byte, contains known functionality. The `0x02` bit must be set for save data to be valid, it is a single bit which determines if that slot contains existing data. There is no known function for any other bits, in either the status byte or the reserved byte.
 
