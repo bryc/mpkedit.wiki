@@ -10,13 +10,14 @@
   * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
 * (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
 
+----
+
+* (Medium priority) Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc). Find all the affected files, and see if an automated solution can be applied.
+* (Medium priority) Add Note title renaming (find a way to ensure user can only type or paste valid characters, find a way to handle NULs).
+
 ## TODO (2020)
-
-
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
   * Per-game data parsing engine for displaying save variable contents.
-* (Medium priority) Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc). Find all the affected files, and see if an automated solution can be applied.
-* (Medium priority) Add Note title renaming (advanced feature, for debugging purposes) - JS console command.
 * (Low priority) Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII). Only affects future unknown homebrew type things.
 * (Low priority) GameTests: Checksummed header bits (See how games react to various differences in the ID header)
 
