@@ -11,7 +11,7 @@ It's a bit of a blow, but there are still 94 left that somehow made it unscathed
 
 # The Problem with Emulators
 
-Update: As of May 2021, Larper64 now generates a proper random serial number in the header (based on my research attempting to show what the original factory contents looked like). Project64, Mupen64plus and Ven64 still use the original static Mupen64 header, but all received patches for fixing the `0x03` issue mentioned below.
+Update: As of May 2021, Larper64 now generates a proper random serial number in the header (based on my research attempting to show what the original factory contents looked like). Project64, Mupen64plus and Cen64 still use the original static Mupen64 header, but all received patches for fixing the `0x03` issue mentioned below.
 
 As of May 2020, all the recent emulators piggyback off each other when it comes to Controller Pak code. That list includes: Mupen64, Project64, Mupen64plus, ParaLLEl, Cen64 and Larper64.
 
