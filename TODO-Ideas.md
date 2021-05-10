@@ -1,3 +1,28 @@
+## RetroArch .srm support
+
+RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file contains allocated memory for all possible save data, even if the game does not support one or the other. Here's the layout:
+
+Type | Offset | Size
+---- | ------ | ----
+EEPROM | 0 | 2048
+MPK P1 | 2048 | 32768
+MPK P2 | 34816 | 32768
+MPK P3 | 67584 | 32768
+MPK P4 | 100352 | 32768
+SRAM | 133120 | 32768
+FLASH | 165888 | 131072
+
+The primary focus is MPKEdit is to read and write single 32 KiB .MPK files. The DexDrive format is supported for import-only, because it can be easily converted to a plain .MPK. The MPK4 format contains 4 paks in one, and is currently supported by simply loading the first pak. This of course means an MPK4 that only has pak data in port 2-4 cannot be read.
+
+MPKEdit is not going to support '4 controllers' at once, because it's not an emulator. The best I can do is allow choosing which port (1-4) to load. and the chosen port will be the port that gets updated.
+
+Mupen64Plus-NX's format adds additional complexity because it contains EEPROM, SRAM and FLASH. But it can be handled much in the same way as MPK4.
+
+### MPK4 proposal
+
+- If a file's size is exactly 131072 bytes, we assume it contains 4 independent structures.
+- If a file's size is exactly 165888 bytes, we assume it is .SRM
+
 ## TODO (2021)
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
