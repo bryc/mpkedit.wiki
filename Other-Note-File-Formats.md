@@ -25,7 +25,12 @@ Raw Data | Binary data
 
 # .a64 (Adaptoid)
 
-A text-based format. It's probably worse than .mmf because it's loose and not obvious.
+A text-based format that isn't too reliable. It has quite a few failure points.
+
+- This format can fail to parse Japanese saves, because { and } represent some Japanese symbols.
+- This format fails to save Wave Race 64 saves because it assumes pubCode will be ASCII.
+- Other games that rely on noteName may fail to save or load properly.
+- This format will fail to save if homebrew  doesn't use ASCII.
 
 ```
 .a64 header should look something like this:
