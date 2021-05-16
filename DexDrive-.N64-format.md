@@ -16,5 +16,5 @@ Offset | Len | Description
 ### Notes
 - DexPlorer is surprisingly lenient when opening files; it doesn't seem to validate the header.
 - NRage's input plugin creates .N64 files that only contain the string '123-456-STD'. Thus based on incomplete information. These are the only files that do not contain `00 00 01 00` at `0x10`.
-- To detect this format, the string `123-456-STD` is more than sufficient due to it being 12 bytes. ALL .N64 files have this.
+- To detect this format, the string `123-456-STD` is more than sufficient due to it being 11 bytes. ALL .N64 files have this.
 - `d[16] === 0 && d[17] === 0 && d[18] <= 1 && d[19] === 0 && d[20] <= 1` is possible, but overly verbose.
