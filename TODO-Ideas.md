@@ -24,10 +24,11 @@ Mupen64Plus-NX's format adds additional complexity because it contains EEPROM, S
 - If a file's size is exactly 165888 bytes, we assume it is .SRM
 
 ## TODO (2021)
+* (High priority) Incorporate deviceid bit check, and '01' bank check.
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
-* (High priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
+* (Med priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
 
 ----
 * (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
