@@ -1,6 +1,6 @@
 MPKEdit has basic support for DexDrive .N64 files for importing. It can even scrape comment text, but it doesn't incorporate a full understanding of the format.
 
-So, here's my attempt to document the offsets a bit better.
+So, here's my attempt to document it a bit better.
 
 ## 64-byte header
 
