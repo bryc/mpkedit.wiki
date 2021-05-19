@@ -1,17 +1,21 @@
 MPKEdit has basic support for DexDrive .N64 files for importing. It can even scrape comment text, but it doesn't incorporate a full understanding of the format.
 
-So, here's my attempt to document it a bit better.
+So, here's my attempt to document it a bit better. Though much of this is inconclusive.
 
-## 64-byte header
+## 64-byte header (.N64 DexDrive file)
 
 Offset | Len | Description
 ---- | ---- | ----
 0x00 | 12 | ASCII string `123-456-STD`, plus a `NULL` terminator.
-0x0C | 4 | Unknown.
-0x10 | 4 | Unknown. Always `00 00 01 00`.
-0x14 | 1 | Unknown. Always either `0x00` or `0x01`. Could mean DexPlorer version.
-0x15 | 16 | Unknown. May refer to 16 note slots or comments. Bytes are often set to `0x03`.
-0x25 | 27 | No clue. All sorts of random data here. Often set to `0x00` (for version `0x00`)
+0x0C | 4  | Unknown, appears random, though sometimes 0.
+0x10 | 4  | Unknown, but always `00 00 01 00`
+0x14 | 1  | DexPlorer program version? Always `0x00` or `0x01`.
+0x15 | 16 | Unknown. May refer to 16 note slots or comments. Bytes are often set to `0x03` or `0x00`. Sometimes `0x81`, `0x4E`, `0x3B` or `0xDE` show up in specific areas here.
+0x25 | 1  | Unknown, appears random, though sometimes 0.
+0x26 | 2  | Unknown. Always `00 00`, aside from one edge case (1 in 512 chance _not_ being 0).
+0x28 | 1  | Unknown. Most often `0x00`, but `0x02` occurs 84 times, `0x82` occurs 19 times.
+0x29 | 1  | Unknown. Almost always `0x00`, but can be also `0x02` or `0x82`. No other values occur here.
+0x30 | 22 | Unknown. Bytes are often 0, but can appear quite random.
 
 ### Notes
 - DexPlorer is surprisingly lenient when opening files; it doesn't seem to validate the header.
@@ -50,4 +54,72 @@ Looking at just that area, there are 20 repeating patterns:
 
 Still, I don't see any clear logic, One byte seems to often be `0x4E` (N), but it can also be `0x3B` (;), or `0xDE` (Þ)
 
+Here is a byte-by-byte statistical analysis looking for unique values:
+
+Offset | Possibilities | Notable possibilities
+------ | ------ | ------
+0 | 1 | ASCII "1"
+1 | 1 | ASCII "2"
+2 | 1 | ASCII "3"
+3 | 1 | ASCII "-"
+4 | 1 | ASCII "4"
+5 | 1 | ASCII "5"
+6 | 1 | ASCII "6"
+7 | 1 | ASCII "-"
+8 | 1 | ASCII "S"
+9 | 1 | ASCII "T"
+10 | 1 | ASCII "D"
+11 | 1 | `0x00`
+12 | 46 | `0x00`×427
+13 | 32 | `0x00`×458, `0xE6`×8
+14 | 36 | `0x00`×440, `0x6E`×9, `0x05`×8
+15 | 24 | `0x00`×459, `0x90`×8
+16 | 1 | `0x00`
+17 | 1 | `0x00`
+18 | 1 | `0x01`
+19 | 1 | `0x00`
+20 | 2 | `0x00`×332, `0x01`×176
+21 | 7 | `0x03`×375, `0x00`×104, `0x81`×19, `0x80`×2, `0xFF`×2, `0xFE`×2, `0x10`×2
+22 | 5 | `0x03`×375, `0x00`×123, `0x01`×6, `0x02`×1, `0x07`×1
+23 | 5 | `0x03`×375, `0x00`×123, `0x01`×6, `0x02`×1, `0x07`×1 (always same as previous?)
+24 | 5 | `0x03`×375, `0x4E`×99, `0x3B`×13, `0xDE`×10, `0x00`×3 (very odd!)
+25 | 4 | `0x03`×375, `0x00`×124, `0x4E`×6, `0x3B`×1
+26 | 42 | `0x03`×375, `0x00`×53
+27 | 31 | `0x03`×375, `0x00`×90
+28 | 23 | `0x03`×375, `0x00`×93
+29 | 24 | `0x03`×375, `0x00`×89
+30 | 29 | `0x03`×375, `0x00`×86
+31 | 24 | `0x03`×375, `0x00`×96
+32 | 21 | `0x03`×375, `0x00`×99
+33 | 23 | `0x03`×375, `0x00`×99
+34 | 23 | `0x03`×375, `0x00`×92
+35 | 23 | `0x03`×375, `0x00`×94
+36 | 25 | `0x03`×375, `0x00`×95
+37 | x | 
+38 | x | 
+39 | x | 
+40 | x | 
+41 | x | 
+42 | x | 
+43 | x | 
+44 | x | 
+45 | x | 
+46 | x | 
+47 | x | 
+48 | x | 
+49 | x | 
+50 | x | 
+51 | x | 
+52 | x | 
+53 | x | 
+54 | x | 
+55 | x | 
+56 | x | 
+57 | x | 
+58 | x | 
+59 | x | 
+60 | x | 
+61 | x | 
+62 | x | 
+63 | x | 
 
