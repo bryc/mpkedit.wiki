@@ -1,6 +1,7 @@
 
 
 ## TODO (2021)
+* (High priority) Fix Bug: Comments don't load in RetroArch format.
 * (High priority) Fix Bug: Reorder notes don't reorder comments as well.
 * (High priority) Incorporate deviceid bit check, and '01' bank check.
 * (High priority) Add way to change region of a save file.
