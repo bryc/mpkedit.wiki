@@ -1,3 +1,21 @@
+
+
+## TODO (2021)
+* (High priority) Fix Bug: Reorder notes don't reorder comments as well.
+* (High priority) Incorporate deviceid bit check, and '01' bank check.
+* (High priority) Add way to change region of a save file.
+* (High priority) Add support for RetroArch SRM file somehow (they're weird)
+* (High priority) Fix bug in pixicon - top right pixel is missing.
+* (Med priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
+
+----
+* (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
+  * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
+  * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
+* (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
+
+
+
 ## RetroArch .srm support
 
 RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file contains allocated memory for all possible save data, even if the game does not support one or the other. Here's the layout:
@@ -23,23 +41,18 @@ Mupen64Plus-NX's format adds additional complexity because it contains EEPROM, S
 - If a file's size is exactly 131072 bytes, we assume it contains 4 independent structures.
 - If a file's size is exactly 165888 bytes, we assume it is .SRM
 
-## TODO (2021)
-* (High priority) Incorporate deviceid bit check, and '01' bank check.
-* (High priority) Add way to change region of a save file.
-* (High priority) Add support for RetroArch SRM file somehow (they're weird)
-* (High priority) Fix bug in pixicon - top right pixel is missing.
-* (Med priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
-
-----
-* (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
-  * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
-  * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
-* (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
-
 ----
 
 * (Medium priority) Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc). Find all the affected files, and see if an automated solution can be applied.
 * (Medium priority) Add Note title renaming (find a way to ensure user can only type or paste valid characters, find a way to handle NULs).
+
+
+
+
+
+
+-----
+
 
 ## TODO (2020)
 * (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
