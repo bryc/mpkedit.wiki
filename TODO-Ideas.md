@@ -7,6 +7,7 @@
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
+* (Med priority) Add a filename `prompt()`, allowing the user to set filename. Default to normal names, but allow user to change the name.
 * (Med priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
 
 ----
