@@ -1,5 +1,7 @@
 Just for fun, I thought I'd try to make a parser for other note files. These formats use strings, so are not that hard to handle in JS. 
 
+Though honestly, I don't feel they are worth implementing. Instead, I've just documented the formats, and commented on the potential issues inherent in them. In essence, Adaptoid64 is highly flawed, essentially broken. And MMF is annoying and incredibly rare (less than 4 files in existence, and actual creation software is unknown).
+
 # .mmf
 
 I have no idea what creates this file, but it's probably some utility for Z64/V64/CD64. A few MMF files are found in Dextrose's archives.
