@@ -4,6 +4,7 @@
 * (High priority) Fix Bug: Comments don't load in RetroArch format.
 * (High priority) Fix Bug: Reorder notes don't reorder comments as well.
 * (High priority) Incorporate deviceid bit check, and '01' bank check.
+* * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable.
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
@@ -19,6 +20,8 @@
 
 
 ## RetroArch .srm support
+
+Note: Already added basic support. Some issues need ironing out regarding comments. Also, I need to think about games which may have EEPROM, SRAM, or Flash in addition to MPK. I don't want to worry about the pak slots 3-4 for now.
 
 RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file contains allocated memory for all possible save data, even if the game does not support one or the other. Here's the layout:
 
