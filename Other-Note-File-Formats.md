@@ -27,7 +27,7 @@ Raw Data | Binary data
 
 # .a64 (Adaptoid)
 
-A text-based format that isn't too reliable. It has quite a few failure points.
+A text-based format that isn't reliable. It has quite a few failure points.
 
 - This format can fail to parse Japanese saves, because { and } represent some Japanese symbols.
 - This format fails to save Wave Race 64 saves because it assumes pubCode will be ASCII.
