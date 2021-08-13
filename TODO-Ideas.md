@@ -66,7 +66,7 @@ Mupen64Plus-NX's format adds additional complexity because it contains EEPROM, S
 * (Low priority) GameTests: Checksummed header bits (See how games react to various differences in the ID header)
 
 ## Ideas
-* (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust.
+<!-- * DONE - (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust. -->
 * (Low priority) Add support for MMF note files (isolated to v64jr users). Would be fun.
 * (Very Low priority) Add support for Adaptoid note files. I was against it at first, but might be interesting to look at (it's heavily limited, however).
 * (Medium-Low priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing. Maybe add checkboxes for which notes to import?
