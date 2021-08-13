@@ -1,29 +1,38 @@
-
-
-## TODO (2021)
-* (High priority) Fix Bug: Comments don't load in RetroArch format.
-* (High priority) Fix Bug: Reorder notes don't reorder comments as well.
-* (High priority) Incorporate deviceid bit check, and '01' bank check.
-* * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable. Perhaps a prompt such as "This file appears corrupt, but may be repairable. Attempt repair?"
+## TODO (Current)
+* (Very High priority) Fix Bug: Reorder notes strips comment data.
+* (Very High priority) Fix Bug: Comments don't load in RetroArch format. Need to figure out what the problem even is here, I forget.
 * (High priority) Add way to change region of a save file.
-* (High priority) Add support for RetroArch SRM file somehow (they're weird)
-* (High priority) Fix bug in pixicon - top right pixel is missing.
-* (Med priority) Add a filename `prompt()`, allowing the user to set filename. Default to normal names, but allow user to change the name.
-* (Med priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
+* (High priority) Incorporate deviceid bit check, and '01' bank check.
+  * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable. Perhaps a prompt such as "This 
+file appears corrupt, but may be repairable. Attempt repair?"
 
 ----
+
 * (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
   * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
-* (High priority) GameTests: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
+* (Medium priority) Develop heuristic detection ASCII GameCode/Company Code. Typically check if bit 7 is set. If check fails, display the hex as monospace text instead, e.g. DEADBEEF. This is simply to allow undocumented homebrew stuff to not look ugly.
+* (Medium priority) Fix bug in pixicon - top right pixel is missing.
+----
 
+* (Medium priority) Add a filename `prompt()`, allowing the user to set filename. Default to normal names, but allow user to change the name.
+* (Medium priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
+* (Med priority) Explore Emulator/DexDrive etc. detection heuristics, for adding that information to Note Info window.
+* (Low priority) Heuristics for mismatched DexDrive comments. Some files may have mismatched comments, such as wwf_no_mercy_caw_b.N64. It may be possible to find unused comments and apply them to existing save data. I'll need to first find all the affected files.
 
+# Main Tasks
 
-## RetroArch .srm support
+## Fix remaining reorder issues
 
-Note: Already added basic support. Some issues need ironing out regarding comments. Also, I need to think about games which may have EEPROM, SRAM, or Flash in addition to MPK. I don't want to worry about the pak slots 3-4 for now.
+Reordering works well, but it strips comment data. This should not be happening.
 
-RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file contains allocated memory for all possible save data, even if the game does not support one or the other. Here's the layout:
+Comment data should work regardless of order, because it only relies on the IndexTable value and the GameCode. So it would seem that this is a simple issue of comment data being stripped during the reorder process.
+
+## RetroArch Mupen64Plus-Next .SRM Support
+
+_Current status: I implemented basic .SRM support, however MPKEdit will strip away EEPROM, SRAM, etc. Some games may use both native and MPK, so a complete solution should be done next. Also, there seems to be an issue regarding comments being lost._
+
+RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file allocates memory for all possible save data, even if the game does not support one or the other. Here's the structure:
 
 Type | Offset | Size
 ---- | ------ | ----
@@ -35,53 +44,63 @@ MPK P4 | 100352 | 32768
 SRAM | 133120 | 32768
 FLASH | 165888 | 131072
 
-The primary focus is MPKEdit is to read and write single 32 KiB .MPK files. The DexDrive format is supported for import-only, because it can be easily converted to a plain .MPK. The MPK4 format contains 4 paks in one, and is currently supported by simply loading the first pak. This of course means an MPK4 that only has pak data in port 2-4 cannot be read.
+### A proposal for enhanced MPK4 support...
 
-MPKEdit is not going to support '4 controllers' at once, because it's not an emulator. The best I can do is allow choosing which port (1-4) to load. and the chosen port will be the port that gets updated.
+The primary focus is MPKEdit is to read and write single 32 KiB .MPK files. The DexDrive format is supported for import-only, because it can be easily converted to a plain .MPK. Similar to .SRM, MPK4 format used by Raphnet contains 4 paks in one, and is currently supported by simply loading the first pak. This of course means an MPK4 that only has pak data in port 2-4 cannot be read.
 
-Mupen64Plus-NX's format adds additional complexity because it contains EEPROM, SRAM and FLASH. But it can be handled much in the same way as MPK4.
+MPKEdit is not going to support '4 controllers' at once, because it's not an emulator. The best I can do is a**llow choosing which port (1-4) to load**. and the chosen port will be the port that gets updated.  Alternatively, one may be able to **switch between banks on-the-fly**.
 
-### MPK4 proposal
+Luckily, detection is not an impossible task.
 
 - If a file's size is exactly 131072 bytes, we assume it contains 4 independent structures.
 - If a file's size is exactly 165888 bytes, we assume it is .SRM
 
+However, some substantial modifications will be needed to properly support both .SRM and MPK4.
+
+## Note Name Renaming issue
+
+Note renaming works fine, but it's broken if the extension is used. Extension cannot be modified in this case.
+
+A better solution should be implemented I think. But it's lower priority and this feature is currently discouraged anyway.
+
 ----
 
-* (Medium priority) Heuristics for existing DexDrive comments that aren't perfectly matched to a note (wwf_no_mercy_caw_b.N64, etc). Find all the affected files, and see if an automated solution can be applied.
-* (Medium priority) Add Note title renaming (find a way to ensure user can only type or paste valid characters, find a way to handle NULs).
+## TODO (Low priority)
 
-
-
-
-
-
------
-
-
-## TODO (2020)
-* (Medium priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
+* (Low priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
   * Per-game data parsing engine for displaying save variable contents.
-* (Low priority) Graceful fallback for custom hex GameCode / Company Code. (Detect printable ASCII). Only affects future unknown homebrew type things.
-* (Low priority) GameTests: Checksummed header bits (See how games react to various differences in the ID header)
+* (Low priority) GameTests battery: Go through games and see how they react to changes to ID header bits. Possibly unnecessary now.
+* (High priority) GameTests battery: Game note tests (Data Constraints, [Duplicate data use between notes](https://github.com/bryc/mempak/issues/8), etc.)
 
-## Ideas
-<!-- * DONE - (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust. -->
-* (Low priority) Add support for MMF note files (isolated to v64jr users). Would be fun.
-* (Very Low priority) Add support for Adaptoid note files. I was against it at first, but might be interesting to look at (it's heavily limited, however).
-* (Medium-Low priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing. Maybe add checkboxes for which notes to import?
-* (Medium-Low priority) Drag (or copy/paste) notes between MPKEdit instances. Could be useful.
-* (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`
-* (Very low priority) Undo support (Undo a delete, etc.) - this might be a big job for very little gain. Just don't click delete.
-* (Very Low priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
+## Idea box (Super low priority)
+
+* (Low priority) Hold SHIFT or CTRL when loading a N64/MPK to import notes instead of replacing. Maybe add checkboxes for which notes to import?
+* (Low priority) Drag (or copy/paste) notes between MPKEdit instances. Could be useful, but is it even possible?
+
+<!--
+
+## DONE
+* (Medium priority) Themes (Dark Theme etc.) - Would require a lot of CSS trickery, may end up using CSS variables. But could help make the CSS robust.
+* (Medium priority) Add Note title renaming (find a way to ensure user can only type or paste valid characters, find a way to handle NULs).
+* (High priority) Add support for RetroArch SRM file somehow (they're weird)
+
+
+-->
 
 ## TODO (Heat death of the universe)
 * Code clean-up (Always going to be an issue I guess)
   * Refactoring/optimization/Variable renaming (prefer ES6)
+* (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
+* (Low priority) Add support for MMF note files (isolated to v64jr users). Would be fun.
+* (Low priority but interesting) Note name _beautify_ database, e.g. `ASB '99 ROSTER` > `All-Star Baseball 99: Roster` or `DKRACING-TIMES` > `Diddy Kong Racing: Track records`. This would be tedious.
+* (Very low priority) Undo support (Undo a delete, etc.) - this might be a big job for very little gain. Just don't click delete.
+
+<!--
 
 ## Abandoned ideas
 * Import a note to a specific slot when a "Note info" window is open. Support Raw save data.
 * (Medium priority) Show DexDrive stats in config or somewhere.
 * (Very Low priority) Automatic game box/cart art. Copyright may be an issue, as well as a highly inflated size. But would be possible and very cool. Perhaps using WebP spritesheets? 32x32 each cover ... 1024x512 could store all games. But would be low quality. Probably won't ever do this.
 * (Very Low priority) Able to save notes in internal web browser database, retrieve saves from it. Would be a lot of work, and would take a lot of space. Probably best to use IndexedDB for this rather than LocalStorage.
-* (Very Low priority) Flexible and verbose, configurable debug output - This would require a Rewrite of the whole app. I have enough debug info for now.
+* (Very Low priority) Add support for Adaptoid note files. I was against it at first, but might be interesting to look at (it's heavily limited, however).
+-->
