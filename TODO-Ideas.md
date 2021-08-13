@@ -4,7 +4,7 @@
 * (High priority) Fix Bug: Comments don't load in RetroArch format.
 * (High priority) Fix Bug: Reorder notes don't reorder comments as well.
 * (High priority) Incorporate deviceid bit check, and '01' bank check.
-* * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable.
+* * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable. Perhaps a prompt such as "This file appears corrupt, but may be repairable. Attempt repair?"
 * (High priority) Add way to change region of a save file.
 * (High priority) Add support for RetroArch SRM file somehow (they're weird)
 * (High priority) Fix bug in pixicon - top right pixel is missing.
