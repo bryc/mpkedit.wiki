@@ -24,9 +24,24 @@ file appears corrupt, but may be repairable. Attempt repair?"
 
 ## Fix remaining reorder issues
 
-Reordering works well, but it strips comment data. This should not be happening.
+Reordering works well, but it strips comment data (AND timestamp data). This should not be happening.
 
 Comment data should work regardless of order, because it only relies on the IndexTable value and the GameCode. So it would seem that this is a simple issue of comment data being stripped during the reorder process.
+
+OK, so I believe the issue stems from the fact that the State's NoteTable object is the de facto source of comments. 
+
+I coded a "comment salvaging" feature, which would restore comments when deleting or importing a note, when it results in modified data.
+This works because it relies on the NoteTable index being the same, and loads it back into `tmpComments`. It also breaks timestamp data.
+
+This happens because reordering notes changes the NoteTable index.
+
+There are two solutions:
+
+1. Code a way to 'move' timestamp and comment data to the correct location.
+2. Store timestamp in MPKMeta block, and refer to this data block during operations.
+
+It might be a big job, we'll see.
+
 
 ## RetroArch Mupen64Plus-Next .SRM Support
 
