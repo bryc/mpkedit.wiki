@@ -2,7 +2,19 @@ MPKEdit has basic support for DexDrive .N64 files for importing. It can even scr
 
 So, here's my attempt to document it a bit better. Though much of this is inconclusive.
 
+## Overall structure
+
+The .N64 DexDrive format is simply a normal 32,768 byte .MPK file with a 4,160 byte header.
+
+Offset | Len | Description
+---- | ---- | ----
+0x00 | 64 | DexPlorer Header
+0x40 | 256×16 | ASCII text comments, 16 distinct sections respective to each note slot.
+
+
 ## 64-byte header (.N64 DexDrive file)
+
+Unfortunately, much of this header is unknown and changing values has no effect in DexPlorer itself.
 
 Offset | Len | Description
 ---- | ---- | ----
