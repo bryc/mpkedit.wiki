@@ -9,7 +9,8 @@ The .N64 DexDrive format is simply a normal 32,768 byte .MPK file with a 4,160 b
 Offset | Len | Description
 ---- | ---- | ----
 0x00 | 64 | DexPlorer Header
-0x40 | 256×16 | ASCII text comments, 16 distinct sections respective to each note slot.
+0x40 | 256×16 | ASCII text comments, 16 distinct chunks respective to each note slot.
+0x1040 | 32,768 | The .MPK data
 
 
 ## 64-byte header (.N64 DexDrive file)
