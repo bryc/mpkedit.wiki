@@ -123,3 +123,4 @@ Offset | Possibilities | Notable possibilities
 62 | 40 | `0x00`×424, `0x6E`×9
 63 | 23 | `0x00`×458
 
+So in conclusion... it's inconclusive. There doesn't seem to be anything important in the data, AFAICT. The important stuff is already done: detection of DexDrive files and extraction of comment text. I was hoping maybe the header controlled ordering of comments, but apparently not.
