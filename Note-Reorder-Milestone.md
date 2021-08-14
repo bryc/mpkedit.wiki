@@ -22,3 +22,5 @@ Before | After
 1 Check all 16 DexDrive comments, finding non-empty ones.<br>2 Verify that comments point to valid notes.<br>3 Store comment in the NoteTable at the specific ID. | 1 Check all 16 DexDrive comments, finding non-empty ones.<br>2 Verify that comments point to valid notes.<br>3 Store this in MPKMeta using startIndex+gameCode rather than ID.
 
 OK, so the solution? Stop storing this data in the NoteTable, store it in a new object representing the MPKMeta data.
+
+We can also use this for storing the 'current file' filename data. But I shouldn't get ahead of myself too much.
