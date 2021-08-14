@@ -27,4 +27,93 @@ We can also use this for storing the 'current file' filename data. But I shouldn
 
 - Add MPKMeta object to MPKEdit root object. It's an array of objects. It should mirror the MPKMeta binary data.
 - Add Timestamp field to MPKMeta format. It's time.
-- 
+
+
+## Filename and Filesize of Input File
+
+To really grasp this problem, we should look at all angles. The Filename and Filesize of the input file is also a monkey-patched aspect. 
+
+In order to obtain certain important file info, it is passed through `MPKEdit.Parser`:
+
+```js
+// https://github.com/bryc/mempak/blob/master/js/init.js#L15
+reader.onload = function(e) {
+    MPKEdit.Parser(new Uint8Array(e.target.result), files[i].name, files[i].lastModified, files[i].size);
+};
+
+// This area also controls the cutoff point for data size. We stop at 98144, but this will need to be increased to fully support MPK4 and SRM.
+```
+
+Parser is where the magic happens.
+
+One of the first thing it does, is check the filesize here, and set `origsize` to true if it matches two specific sizes. In this case, the first 2048 bytes are stripped off.
+
+It also sets curfile to the filename, which is a cache of the current filename. This is used to check if the parser is currently parsing a loaded file, or if it is simply reparsing data after the internal data is modified. It's a bit hacky.
+
+```js
+// https://github.com/bryc/mempak/blob/master/js/parser.js#L570
+
+curfile = filename;
+
+if(origsize === 296960 || origsize === 34816) origsize = true, data = data.slice(2048);
+```
+
+After that, these values are stored in the `State` object.
+
+
+```js
+MPKEdit.State.filename = filename || MPKEdit.State.filename;
+MPKEdit.State.filemod = filemod || MPKEdit.State.filemod;
+MPKEdit.State.MupenNext = origsize || MPKEdit.State.MupenNext;
+```
+
+As far as `MupenNext` is concerned, we move to state.js. It is used to determine whether or not to save data as SRM format or not. Again, a bit hacky.
+
+```js
+// https://github.com/bryc/mempak/blob/master/js/state.js#L118
+
+if(State.MupenNext === true) outputMPK = MPKEdit.Uint8Concat(new Uint8Array(2048),outputMPK);
+
+
+if(State.MupenNext === true) fn = fn.slice(0,-4);
+```
+
+As far as `filemod` is concerned, it gets used for setting the timestamp of note files internally.
+
+```js
+// https://github.com/bryc/mempak/blob/master/js/parser.js#L576
+insertNote(data, filemod);
+```
+
+It is used again here, and we see a reference to `tmpComments`.
+
+```js
+// https://github.com/bryc/mempak/blob/master/js/parser.js#L483
+
+// tmpComments must be used here because saving directly to MPKEdit.State
+// will cause comments to be lost when MPK data is re-parsed.
+if(cmt) tmpComments[i] = cmt; // TODO: This is POSSIBLY not needed anymore, due to presence of MPKCmts block in State.data???
+tmpStamp[i] = tS || Math.round(filemod/1000);
+```
+
+tmpComments and tmpStamp are global variables used to store stuff that needs to be retained between parsings.
+
+```js
+// https://github.com/bryc/mempak/blob/master/js/parser.js#L234
+                // Load any temporary comments (DexDrive or insertNote)
+                if(tmpComments[id]) {
+                    comment = tmpComments[id] || undefined;
+                } else if(!curfile) {
+                    // Salvage pre-existing comments in NoteTable.
+                    comment = (MPKEdit.State.NoteTable[id]||{}).comment || undefined;
+                }
+                // Load any timestamp
+                if(tmpStamp[id]) {
+                    timeStamp = tmpStamp[id] || undefined;
+                } else if(!curfile) {
+                    // Salvage pre-existing comments in NoteTable.
+                    timeStamp = (MPKEdit.State.NoteTable[id]||{}).timeStamp || undefined;
+                }
+```
+
+So this should help me wrangle about. But definitely a lot of rethinking needs to occur.
