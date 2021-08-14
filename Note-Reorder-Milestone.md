@@ -24,3 +24,7 @@ Before | After
 OK, so the solution? Stop storing this data in the NoteTable, store it in a new object representing the MPKMeta data.
 
 We can also use this for storing the 'current file' filename data. But I shouldn't get ahead of myself too much.
+
+- Add MPKMeta object to MPKEdit root object. It's an array of objects. It should mirror the MPKMeta binary data.
+- Add Timestamp field to MPKMeta format. It's time.
+- 
