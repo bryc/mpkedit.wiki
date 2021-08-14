@@ -1,3 +1,19 @@
+# So what really needs to be done, practically?
+
+So in essence, I need to make it so that comments are saved to a better location in the MPKEdit object, and not be tied to a specific ID. Such that, when performing a re-order, it keeps the link from comment <-> to noteEntry.
+
+I need to program it so that when parsing/loading the UI, the CommentHandler has to do a proper scan of the IndexTable.
+
+This will also have to be implemented by the MPKMeta decoder, whereby it decodes the MPKMeta data into the object.
+
+Furthermore, this has to be done with timestamps as well. And at this point, I should implement timestamps into the MPKMeta binary data.
+
+So yeah, not a small job, but a necessary one.
+
+
+
+# Previous Comments
+
 After implementing Note reordering, I realized some of my monkey patched code is coming back to haunt me.
 
 It has to do with my attempt of combining **internal Note data** (e.g. noteName, pubCode) with **external metadata** (such as comments and timestamps). Essentially, I used the **NoteTable** structure to store comments and timestamps, and during edit operations MPKEdit triggers a **reparse operation**. This in turn ends up rebuilding the NoteTable structure from scratch, stripping any custom data contained in it.
