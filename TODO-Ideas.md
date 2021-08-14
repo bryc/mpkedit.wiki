@@ -1,5 +1,5 @@
 ## TODO (Current)
-* (Very High priority) Fix Bug: Reorder notes strips comment data.
+* (Very High priority) Fix Bug: Reordering notes causes loss of comments and timestamps.
 * (Very High priority) Fix Bug: Comments don't load in RetroArch format. Need to figure out what the problem even is here, I forget.
 * (High priority) Add way to change region of a save file.
 * (High priority) Incorporate deviceid bit check, and '01' bank check.
