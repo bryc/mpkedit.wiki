@@ -55,7 +55,7 @@ The IndexTable's structure is specific enough that it follows certain rules, tha
 
 ![image](https://user-images.githubusercontent.com/1408749/129498556-fb9abee7-36db-49ac-9c2a-16f4030fdd29.png)
 
-In general, all the `00`s that are highlighted green _must be zero_. And because there's a backup of the IndexTable, we can do this test twice. Testing for the existence of 256 zero bytes in a specific location, is likely an extremely good sanity check. As a cherry on top, we can also verify the IndexTable checksums in the same process.
+In general, all the `00`s that are highlighted green _must be zero_. And because there's a backup of the IndexTable, we can do this test twice. Testing for the existence of 246 zero bytes in a specific location, is likely an extremely good sanity check. As a cherry on top, we can also verify the IndexTable checksums in the same process.
 
 This seems to be the best option. Although there is one buggy DexDrive file that would fail this (out of 500, so it's quite rare), so I'd have to look into that as well.
 
