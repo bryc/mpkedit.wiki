@@ -24,13 +24,13 @@ file appears corrupt, but may be repairable. Attempt repair?"
 
 ## Automatic ID repair
 
-Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data on a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums. The games provide a last ditch effort to 'repair' or 'reformat' the pak, with a warning that data may be lost, in hopes to salvage data.
+Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data on a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums. On the other hand, the games provide a last ditch option to 'repair' or 'reformat' the pak, also providing a warning to indicate that data may be lost.
 
-MPKEdit aims to do everything as correctly as possible, and so blindly taking a risk like that would be against the design philosophy. 
+MPKEdit aims to do everything as correctly as possible, and so blindly taking a risk like that would be against the design philosophy. Not to mention, I don't want to concern the user with making such a choice unless absolutely necessary. There are already parts of MPKEdit that silently repair minor issues; the user doesn't need to be concerned about operations that are necessary and 100% risk-free.
 
-However, this issue appears relatively common, and it's not even the first time I've heard of a corrupt ID block getting in the way of valid data.
+In any case, this issue appears relatively common, and it's not even the first time I've heard of a corrupt ID block getting in the way of valid data. So it looks like this issue should be fixed.
 
-The question then becomes, how can I detect this situation, and silently repair the ID block? It can't be too complicated or deeply nested in parsing logic; this is still the initial line of defense; we don't want to let any invalid files in. So what are our options?
+The question then becomes, how can I detect this situation, and silently repair the ID block? It can't be too complicated or deeply nested in parsing logic; this is still the initial line of defense; and it has to be rock solid, as we don't want to let any invalid files in. So what are our options?
 
 <!-- 
 #### Parity of ID blocks
@@ -47,7 +47,7 @@ So while a nice party trick, parity is not going to be reliable in all cases.
 
 --> 
 
-I previously considered the parity of the ID blocks, but this doesn't appear universally reliable. The solution would have to be 100% reliable.
+I previously considered the parity of the ID blocks, but this doesn't appear universally reliable. The solution would have to be 100% reliable. There only seems to be one good option...
 
 #### IndexTable sanity
 
