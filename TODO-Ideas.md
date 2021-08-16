@@ -22,6 +22,42 @@ file appears corrupt, but may be repairable. Attempt repair?"
 
 # Main Tasks
 
+## Automatic ID repair
+
+Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data on a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums. The games provide a last ditch effort to 'repair' or 'reformat' the pak, with a warning that data may be lost, in hopes to salvage data.
+
+MPKEdit aims to do everything as correctly as possible, and so blindly taking a risk like that would be against the design philosophy. 
+
+However, this issue appears relatively common, and it's not even the first time I've heard of a corrupt ID block getting in the way of valid data.
+
+The question then becomes, how can I detect this situation, and silently repair the ID block? It can't be too complicated or deeply nested in parsing logic; this is still the initial line of defense; we don't want to let any invalid files in. So what are our options?
+
+<!-- 
+#### Parity of ID blocks
+
+In practice, the four ID blocks are identical, because the latter three are supposed to be backups of the first. In the two affected cases, this is no different:
+
+![image](https://user-images.githubusercontent.com/1408749/129498044-ba0a0b7e-abb0-4779-a407-14268de4a518.png)
+
+However, there is a case in the left file, where one byte differs. This is a problem. This could be a case of random corruption, or it could be a case of a backup desync issue. To combat this, we could simply compare everything but the checksum. But we still cannot guarantee that a similar anomaly won't occur again.
+
+However, parity is not a requirement. If all 4 slots are different yet valid, it is still acceptable as long as at least one is valid (the valid slot then gets copied to the other remaining slots).
+
+So while a nice party trick, parity is not going to be reliable in all cases.
+
+--> 
+
+I previously considered the parity of the ID blocks, but this doesn't appear universally reliable. The solution would have to be 100% reliable.
+
+#### IndexTable sanity
+
+The IndexTable's structure is specific enough that it follows certain rules, that we may be able to exploit here.
+
+![image](https://user-images.githubusercontent.com/1408749/129498556-fb9abee7-36db-49ac-9c2a-16f4030fdd29.png)
+
+In general, all the `00`s that are highlighted green _must be zero_. And because there's a backup of the IndexTable, we can do this test twice. Testing for the existence of 256 zero bytes in a specific location, is likely an extremely good sanity check. As a cherry on top, we can also verify the IndexTable checksums in the same process.
+
+This seems to be the best option. Although there is one buggy DexDrive file that would fail this (out of 500, so it's quite rare), so I'd have to look into that as well.
 
 
 ## RetroArch Mupen64Plus-Next .SRM Support
