@@ -1,8 +1,10 @@
 ## TODO (Current)
+
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
 * (Very High priority) Fix Bug: Reordering notes causes loss of comments and timestamps.
 * (Very High priority) Fix Bug: Comments don't load in RetroArch format. Need to figure out what the problem even is here, I forget.
+* (High priority) Add Note export to the detail modal. Not hugely important but seems like quality of life improvement.
 * (High priority) Add way to change region of a save file.
 * (High priority) Incorporate deviceid bit check, and '01' bank check.
   * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable. Perhaps a prompt such as "This 
