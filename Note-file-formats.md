@@ -40,7 +40,7 @@ Offset | Len | Description
 0x00 | 1 | Format version number (should be set to `0x02` for Version 2)
 0x01 | 7 | Magic string `MPKNote`
 0x08 | 2 | 
-0x0A | 5 | 40-bit timestamp (unix time) - best possible reference to original save time
+0x0A | 5 | 40-bit timestamp (`unixtime`), big endian
 0x0F | 1 | Number of 16-byte blocks used for comment data, `n`
 0x10 | n × 16 | Comment data (UTF-8, NUL-terminated)
 – | – | **Basic Note file** data (see below for structure)
@@ -48,7 +48,7 @@ Offset | Len | Description
 
 <!-- `0000 00xx`: (**extend**) 0=none, 1=+1 row (32b), 2=+2 row (48b), 3=+3 row (64b)<br>`0000 xx00`: (**origin**) 0=none, 1=emu, 2=dex/other, 3=reserved<br>`x000 0000`: (**cheated**) 0=genuine save, 1=modified or cheat used -->
 
-This is a backwards compatible addition to the previous version. This version adds an optional 40-bit timestamp. The timestamp can be considered a 40-bit `AND` mask of 64-bit `unixtime`, effectively an unsigned 40-bit integer. This gives a final timestamp date of 2/19/36812 at 7:36:15 PM, which should be fine for 34.5 thousand years.
+This is a backwards compatible addition to the previous version. This version adds an optional 40-bit timestamp (big endian `unixtime`). The timestamp can be considered a 40-bit `AND` mask of 64-bit `unixtime`, effectively an unsigned 40-bit integer. This gives a final timestamp date of 2/19/36812 at 7:36:15 PM, which should be fine for 34.5 thousand years.
 
 In general, this timestamp should represent the earliest possible time of saving, but since no emulator or hardware can automatically do this, we have to settle for the next best option.
 
