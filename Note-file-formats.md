@@ -23,14 +23,13 @@ Ideas....
 - Parse comment as JSON or something similar (establish metadata standard)
 - Checksum or hash - a solution for file integrity. Not enough room, has to use extensions.
 - File attributes/flag
-  - Emulator save origin (if the file originates from an emulator)
-  - Dexdrive save origin (if the file originates from a DexDrive)  (Rethink this one: DexDrive is obsolete, why support a special indicator?)
+  - Emulator save origin (if the file originates from an emulator) (will be unreliable as mpk file generation becomes more accurate)
+  - ~Dexdrive save origin (if the file originates from a DexDrive)~  (Rethink this one: DexDrive is obsolete, why support a special indicator?)
   - ~Flashcart save origin (if the file originates from flashcart)~ (Not reliable)
-  - Hacked/cheat file (if the file is modified or illegitimate)
+  - Hacked/cheat file (allow user to specify if the file is modified or illegitimate)
   - ~ROM hack save (Save file is for a ROM hack of a game)~ (Left to user comments ideally.)
   - Undefined / Empty / In-progress / Complete (Save completion indicator) (Maybe just Complete or Not Complete?)
 - Extra timestamp (Latest save date) - could look into it, but not that interested
-
 
 ## MPKNote header - Version 2
 
