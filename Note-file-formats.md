@@ -62,7 +62,7 @@ This is the actual timestamp priority:
 4. The collective `date-modified` of an MPK file containing notes.
 5. At time-of-saving note file.
 
-The remaining 16-bits will be either a checksum/CRC, or a bit field for any potential useful flags.
+Still undecided what to do with the remaining 16-bits. It could be either a checksum/CRC, or a bit field for any potential useful flags. Neither application seems that useful, 16-bit checksums are weak could be redundant as games usually employ a form of checksum anyway. And I can't think of any useful flags to add. It could very well be left reserved.
 
 ## MPKNote header - Version 1
 
