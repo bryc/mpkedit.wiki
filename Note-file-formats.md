@@ -83,14 +83,14 @@ Note: MPKEdit currently implements some features of version 2, namely timestamps
 
 ## Basic Note file
 
-This is a simple binary format for saving notes as files. The `MPKNote` header format uses this as the main payload.
+This is a simple binary format for saving notes as files.
 
 Offset | Len | Name
 ---- | ---- | ----
 0x00 | 32 | Note Entry
 0x20 | n × 256 | Raw save data
 
-The file header is constructed using the associated 32-byte **Note Entry** from the MPK data. The **IndexTable entry point** located at offset `0x07` is not required in a note export, and is thus repurposed with the magic number `0xCAFE` for use in file identification. Following the Note Entry is the actual **save data itself**, it's length being a multiple of 256. 
+The file header is constructed using the associated 32-byte **Note Entry** from the MPK data. The **IndexTable entry point** located at offset `0x07` is not required in a note export, and is thus repurposed with the magic number `0xCAFE` as a file identifier. Following the 32-byte Note Entry is the actual **save data itself**, it's length being a multiple of 256. 
 
 To **detect Basic Note files**, it is only required to check for the existence of `0xCAFE` at offset `0x07`. Optionally, advance to offset `0x20`, and check that the length of the remaining save data is a **multiple of 256**.
 
