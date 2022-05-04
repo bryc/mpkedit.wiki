@@ -8,19 +8,16 @@ Potential new features for Revision 2:
 * Potentially increased header size (+16 bytes)
 
 Note: There is a Unix timestamp saved with comment data for testing purposes (32-bit unsigned, up to year 2106). This is just for testing purposes, so don't rely on it.
--->
 
-Note file formats supported in MPKEdit are described below. The current version of MPKNote is `0x01` (Scroll past "version 3 and 2" which I'm still brainstorming).
+## MPKNote header - potential future version
 
-## MPKNote header - Version 3
-
-Planning ahead a bit. Version 3 will likely need a larger header size. Version byte will be 3, and it would be interesting to make Version 2 "forwards compatible - ignoring any extra features v3 may add.
+Any potential future version will likely need a larger header size, and potentially not backwards compatible. But there's hardly a reason for one. Version byte will be 3, and it would be interesting to make Version 2 "forwards compatible - ignoring any extra features v3 may add.
 
 I need to decide on a size, be it 16 extra or 32 extra bytes. Or perhaps one byte which defines extra header rows, like how comments are done?
 
 Ideas....
 
-- ~Parse comment as JSON or something similar (establish metadata standard)~
+- ~Parse comment as JSON or something similar~ (this wouldn't be backwards compatible)
 - Checksum or hash - a solution for file integrity. Not enough room, has to use extensions.
 - File attributes/flag
   - ~Emulator save origin (if the file originates from an emulator)~ (will be unreliable as mpk file generation becomes more accurate)
@@ -29,18 +26,20 @@ Ideas....
   - Hacked/cheat file (allow user to specify if the file is modified or illegitimate)
   - ~ROM hack save (Save file is for a ROM hack of a game)~ (Left to user comments ideally.)
   - ~Undefined / Empty / In-progress / Complete (Save completion indicator)~ (can be left to user comments)
-- Extra timestamp (Latest save date) - could look into it, but not that interested
+- Extra timestamp (Latest save date) - could look into it, but not that interested, needless complexity.
+-->
+
+Note file formats supported in MPKEdit are described below. The current version of MPKNote is `0x01`.
 
 ## MPKNote header - Version 2
 
-Still a draft while I massage everything out. I think I will force this to be the default .note format, as it is most useful.
+Still a draft while I massage everything out.
 
 Offset | Len | Description
 ---- | ---- | ----
 0x00 | 1 | Format version number (should be set to `0x02` for Version 2)
 0x01 | 7 | Magic string `MPKNote`
-0x08 | 1 | 
-0x09 | 1 | 
+0x08 | 2 | 
 0x0A | 5 | 40-bit timestamp (unix time) - best possible reference to original save time
 0x0F | 1 | Number of 16-byte blocks used for comment data, `n`
 0x10 | n × 16 | Comment data (UTF-8, NUL-terminated)
@@ -49,16 +48,21 @@ Offset | Len | Description
 
 <!-- `0000 00xx`: (**extend**) 0=none, 1=+1 row (32b), 2=+2 row (48b), 3=+3 row (64b)<br>`0000 xx00`: (**origin**) 0=none, 1=emu, 2=dex/other, 3=reserved<br>`x000 0000`: (**cheated**) 0=genuine save, 1=modified or cheat used -->
 
-This is a backwards compatible addition to the previous version. This version adds a 40-bit timestamp. The timestamp value is defined as (in priority order):
+This is a backwards compatible addition to the previous version. This version adds a 40-bit timestamp. The timestamp can be considered a 40-bit `AND` mask of 64-bit `unixtime`, effectively an unsigned 40-bit integer. This gives a final timestamp date of 2/19/36812 at 7:36:15 PM, which should be fine for 34.5 thousand years.
+
+In general, this timestamp should represent the earliest possible time of saving, but since no emulator or hardware can automatically do this, we have to settle for the next best option.
+
+MPKEdit attempts to choose the earliest timestamp available when saving a note file. If a previosly loaded .MPK has a date-modified attribute, (dumped from a raphnet or flashcart), it will use this date. 
+
+This is the actual timestamp priority:
 
 1. The stored timestamps in the MPKMeta data itself.
 2. The stored internal timestamp found in imported .note file.
 3. The `date-modified`of an imported .note file without any internal timestamp.
 4. The collective `date-modified` of an MPK file containing notes.
+5. At time-of-saving note file.
 
-There may be a checksum/hash value, I am not sure yet. 16-bits is not a lot - maybe it's better spent as bitflags. If used, I will propose a simple algorithm called cyrb16. It will protect all of the data, starting from the timestamp all the way to the end of the file, allowing it detect any errors the comment data (if existing) as well as the note data.
-
-We will see. but the timestamps are important.
+The remaining 16-bits will be either a checksum/CRC, or a bit field for any potential useful flags.
 
 ## MPKNote header - Version 1
 
