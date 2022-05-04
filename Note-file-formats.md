@@ -56,11 +56,11 @@ MPKEdit attempts to choose the earliest timestamp available when saving a note f
 
 This is the actual timestamp priority:
 
-1. The stored timestamps in the MPKMeta data itself.
+1. The stored timestamps in the [`MPKMeta`](https://github.com/bryc/mempak/wiki/MPKMeta-block-format) extension data itself (yet to be implemented).
 2. The stored internal timestamp found in imported .note file.
-3. The `date-modified`of an imported .note file without any internal timestamp.
-4. The collective `date-modified` of an MPK file containing notes.
-5. At time-of-saving note file.
+3. The `date-modified` of an imported .note file without any internal timestamp.
+4. The overall `date-modified` of an MPK file containing notes.
+5. At time-of-saving note file (technically impossible to trigger).
 
 Still undecided what to do with the remaining 16-bits. It could be either a checksum/CRC, or a bit field for any potential useful flags. Neither application seems that useful, 16-bit checksums are weak could be redundant as games usually employ a form of checksum anyway. And I can't think of any useful flags to add. It could very well be left reserved.
 
