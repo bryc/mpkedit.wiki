@@ -14,7 +14,7 @@ In the future it would be great if N64 emulators supported this format directly,
 Offset | Size | Description
 ---- | ---- | ----
 0x00 | 7 | `MPKMeta` magic string
-0x07 | 1 | Format version code (Current = `0x00`). Return an error for any unsupported version codes.
+0x07 | 1 | Format version code (Current = `0x00`). Return an error for any unsupported version codes, because future versions may not be backwards compatible.
 0x08 | 4 | Hash of _entire_ MPKMeta block, with hashfield zeroed out (using 32-bits MurmurHash3_128).
 0x0C | 3 | Unused
 0x0F | 1 | Number of Metadata Entries (1-16)
