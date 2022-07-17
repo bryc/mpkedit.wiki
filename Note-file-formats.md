@@ -39,7 +39,7 @@ Offset | Len | Description
 ---- | ---- | ----
 0x00 | 1 | Format version number (should be set to `0x02` for Version 2)
 0x01 | 7 | Magic string `MPKNote`
-0x08 | 2 | 
+0x08 | 2 | reserved
 0x0A | 5 | 40-bit timestamp (`unixtime`), big endian
 0x0F | 1 | Number of 16-byte blocks used for comment data, `n`
 0x10 | n × 16 | Comment data (UTF-8, NUL-terminated)
@@ -62,7 +62,7 @@ This is the actual timestamp priority:
 4. The overall `date-modified` of an MPK file containing notes.
 5. At time-of-saving note file (technically impossible to trigger).
 
-Still undecided what to do with the remaining 16-bits. It could be either a checksum/CRC, or a bit field for any potential useful flags. Neither application seems that useful, 16-bit checksums are weak could be redundant as games usually employ a form of checksum anyway. And I can't think of any useful flags to add. It could very well be left reserved.
+Still undecided what to do with the remaining 16-bits. It could be either a checksum/CRC, or a bit field for any potential useful flags. Neither application seems that useful, 16-bit checksums are weak and could be redundant as games usually employ a form of checksum anyway and so the game will likely fail to load regardless. And I can't think of any useful flags to add. It could very well be left reserved.
 
 ## MPKNote header - Version 1
 
