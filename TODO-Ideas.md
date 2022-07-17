@@ -1,4 +1,5 @@
 ## TODO (Imperative)
+* (Very High priority) Add timestamp support to the MPK Block format.
 * (Very High priority) Fix Bug: Comments don't load in RetroArch format. Need to figure out what the problem even is here, I forget.
 ## TODO (Current)
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
