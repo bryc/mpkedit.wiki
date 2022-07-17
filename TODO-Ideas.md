@@ -1,5 +1,4 @@
 ## TODO (Imperative)
-* (Very High priority) Fix Bug: Reordering notes causes loss of comments and timestamps.
 * (Very High priority) Fix Bug: Comments don't load in RetroArch format. Need to figure out what the problem even is here, I forget.
 ## TODO (Current)
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
