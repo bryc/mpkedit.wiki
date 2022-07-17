@@ -48,6 +48,7 @@ Thus the formula for calculating the full block would be: `16 + EntryCount * (7 
 
 One of course has to parse the full entry list to obtain and sum all the individual `commentLength` values.
 
+<!-- Note about MurmurHash3: Apparently, MMH3 has a low "hamming distance" of 1 and is not good for reliably (i.e mathematically) detecting tiny errors such as bit flips or 'bit rot'. In hindsight, a CRC32 might have in fact been the better choice, though the only reason I used it is for parsing verbosity so that it rejects any file that fails the checksum. A CRC32 would do nothing but _guarantee_ that a bit flip would get detected (hashes don't have this guarantee, but most of the time, will). This does nothing to provide a means of recovery from such a bit flip, so it's quite pointless. In fact, I'm tempted to remove the MMH3 hash as it's almost overkill; you can parse the file without it, it simply provides more confidence that the data is valid. So I'm leaving it for now. -->
 
 <!-- Hidden note:
 
