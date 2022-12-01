@@ -1,4 +1,5 @@
 ## TODO (Imperative)
+* (Very High priority) Fix note sort bug.. can't drag to empty slots when they're shown. Did I not test that?
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (Very High priority) Add timestamp support to the MPK Block format.
 * (Medium priority) Fix bug in pixicon - top right pixel is missing.
