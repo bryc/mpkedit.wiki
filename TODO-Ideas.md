@@ -1,6 +1,5 @@
 ## TODO (Imperative)
 * (Very High priority) Add timestamp support to the MPK Block format.
-* (Very High priority) Fix Bug: Comments don't load in RetroArch format. Need to figure out what the problem even is here, I forget.
 ## TODO (Current)
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
@@ -64,6 +63,8 @@ In general, all the `00`s that are highlighted green _must be zero_. And because
 This seems to be the best option. Although there is one buggy DexDrive file that will fail this (1 out of ~500, so it's quite rare), so I'd have to look into that as well.
 
 ## RetroArch Mupen64Plus-Next .SRM Support
+
+_Update Dec 1 2022: I decided I will keep only basic .SRM support. EEPROM/SRAM is stripped, and only the first MPK can be seen/edited. A full solution will be more complicated than I care to do it. The main intention is to at least be able to extract note files._
 
 _Current status: I implemented basic .SRM support, however MPKEdit will strip away EEPROM, SRAM, etc. Some games may use both native and MPK, so a complete solution should be done next. Also, there seems to be an issue regarding comments being lost._
 
