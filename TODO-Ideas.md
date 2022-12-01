@@ -1,10 +1,12 @@
 ## TODO (Imperative)
 * (Very High priority) Add timestamp support to the MPK Block format.
+* (Medium priority) Fix bug in pixicon - top right pixel is missing.
+* (Medium priority) Do a direct Libultra port for comparing parsing/repairing results & test cases, etc. Could be very insightful.
+* (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
+* (High priority) Add way to change region of a save file.
 ## TODO (Current)
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
-* (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
 * (High priority) Add Note export to the detail modal. Not hugely important but seems like quality of life improvement.
-* (High priority) Add way to change region of a save file.
 * (High priority) Incorporate deviceid bit check, and '01' bank check.
   * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable. Perhaps a prompt such as "This 
 file appears corrupt, but may be repairable. Attempt repair?"
@@ -15,7 +17,7 @@ file appears corrupt, but may be repairable. Attempt repair?"
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
   * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
 * (Medium priority) Develop heuristic detection ASCII GameCode/Company Code. Typically check if bit 7 is set. If check fails, display the hex as monospace text instead, e.g. DEADBEEF. This is simply to allow undocumented homebrew stuff to not look ugly.
-* (Medium priority) Fix bug in pixicon - top right pixel is missing.
+
 ----
 
 * (Medium priority) Add a filename `prompt()`, allowing the user to set filename. Default to normal names, but allow user to change the name.
