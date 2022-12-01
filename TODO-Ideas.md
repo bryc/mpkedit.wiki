@@ -4,6 +4,13 @@
 * (Medium priority) Do a direct Libultra port for comparing parsing/repairing results & test cases, etc. Could be very insightful.
 * (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
 * (High priority) Add way to change region of a save file.
+* (Low priority) `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
+* (Low priority) Improve the `IndexTable` diagrams a bit, with opacity and mouseover stuff.
+
+Honestly everything below here is pretty unimportant or not good enough to do.
+
+---- 
+
 ## TODO (Current)
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (High priority) Add Note export to the detail modal. Not hugely important but seems like quality of life improvement.
@@ -15,7 +22,6 @@ file appears corrupt, but may be repairable. Attempt repair?"
 
 * (High priority) Improved ability to repair/parse `IndexTable` as good or better as libultra.
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
-  * `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
 * (Medium priority) Develop heuristic detection ASCII GameCode/Company Code. Typically check if bit 7 is set. If check fails, display the hex as monospace text instead, e.g. DEADBEEF. This is simply to allow undocumented homebrew stuff to not look ugly.
 
 ----
