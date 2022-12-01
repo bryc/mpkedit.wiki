@@ -1,4 +1,4 @@
-## TODO (Imperative)
+## TODO
 * (Very High priority) Fix note sort bug.. can't drag to empty slots when they're shown. Did I not test that?
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (Very High priority) Add timestamp support to the MPK Block format.
@@ -10,12 +10,14 @@
 * (High priority) Add way to change region of a save file.
 * (Low priority) `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
 * (Low priority) Improve the `IndexTable` diagrams a bit, with opacity and mouseover stuff.
+* (Low priority) Attempt 'emulator detection' of MPK files. i.e. display a message if the file originates from emulator. DexDrive too maybe.
+  * Just for fun. I abandoned the idea of using flags to store that info in note files, and its not reliable anyway.
 
 Honestly everything below here is pretty unimportant or not good enough to do.
 
 ---- 
 
-## TODO (Current)
+## TODO (Old)
 * (Medium priority) Develop heuristic detection ASCII GameCode/Company Code. Typically check if bit 7 is set. If check fails, display the hex as monospace text instead, e.g. DEADBEEF. This is simply to allow undocumented homebrew stuff to not look ugly.
 * (High priority) Add Note export to the detail modal. Not hugely important but seems like quality of life improvement.
 * (High priority) Incorporate deviceid bit check, and '01' bank check. **This is possibly unnecessary if I do the libultra port first**.
