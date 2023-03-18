@@ -40,6 +40,38 @@ file appears corrupt, but may be repairable. Attempt repair?"
 
 # Main Tasks
 
+## Consider grouping Delete / Export into a "..." menu
+
+For added flexibility, I could convert the two buttons, Delete and Export, into its own dropdown menu.
+
+* Export
+* Export (Raw)
+* Add to Archive
+* Delete
+
+This could facilitate certain new options like 'Add to Archive' more cleanly.
+
+
+## Archive / Database pane
+
+Alright. I've had this idea for a while but it felt almost out of scope, too ambitious, but thinking about it more, I think some people could find it useful. So I want to do an outline.
+
+The idea is a browser-based **database** of your save files, not bound to the 16-note limit of normal MPK paks.
+
+The main idea is to roughly simulate the workflow of saving notes externally, but do it internally, and provide a more dedicated interface, while also allowing backup and restoring of the whole database as a ZIP file.
+
+Other finer points:
+
+* IndexedDB for storage (more resilient, handles binary data better)
+* Store 'date archived' metadata - should be handled similarly to how date-modified is handled when saving note files.
+* * Basically, the interface switches to let you sort by date, perhaps with a 'timeago' scheme, grouping stuff
+* In addition to sorting by date, filtering by game should be possible, so prior revisions of the same game are shown.
+* Comments should be highly visible and perhaps allow inline-editing.
+* Import/Export is extremely important - use ZIP format with zero compression(?)
+* * Ensure that all metadata is losslessly retained. A root JSON file might be required to store some stuff.
+* A nice to have would be browser sync, but if this cannot be done in Brave/Opera/Chromium I will possibly scrap it.
+
+
 ## Automatic ID repair
 
 *This issue will likely be resolved by studying libultra decomp and doing a custom port/full analysis.*
