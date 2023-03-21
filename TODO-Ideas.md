@@ -1,4 +1,5 @@
 ## TODO
+* (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
 * (Very High priority) Add option to use **Basic note file**.
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (Very High priority) Add timestamp support to the MPK Block format.
@@ -6,7 +7,6 @@
 * (Medium priority) More robust NoteName editing (deal with extension issue.)
 * (Medium priority) Do a direct libultra port for comparing parsing results. Could be very insightful.
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
-* (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
 * (High priority) Add way to change region of a save file.
 * (Low priority) `IndexTable` Defrag (Rebuild) and Randomize (for debugging purposes/fun).
 * (Low priority) Improve the `IndexTable` diagrams a bit, with opacity and mouseover stuff.
