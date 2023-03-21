@@ -96,11 +96,11 @@ In general, all the `00`s that are highlighted green _must be zero_. And because
 
 This seems to be the best option. Although there is one buggy DexDrive file that will fail this (1 out of ~500, so it's quite rare), so I'd have to look into that as well.
 
-## RetroArch Mupen64Plus-Next .SRM Support
+## Mupen64Plus-Next .SRM Support
 
-_Update Dec 1 2022: I decided I will keep **only basic .SRM support**. EEPROM/SRAM is stripped, and only the first MPK can be seen/edited. A full solution will be more complicated than I care to do it. The main intention is to at least be able to extract note files._
+Status: Finished, pending one potential minor enhancement. A possible concern of comments being lost within this mode should also be investigated.
 
-_Current status: I implemented basic .SRM support, however MPKEdit will strip away EEPROM, SRAM, etc. Some games may use both native and MPK, so a complete solution should be done next. Also, there seems to be an issue regarding comments being lost._
+MPKEdit can now detect these files, and import the P1 MPK data only. I have abandoned any possibility of outputting in this format. Some games (BattleTanx) allow you to save to a different port. It might be worthwhile to add a simple "port detector", which can check certain offsets to determine which port contains the actual note. However I have no intention to support the case where multiple ports contain notes, it will be handled as an error. Again, this implementation is strictly import-only, as the code and work required for a "full" implementation is not worth it.
 
 RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file allocates memory for all possible save data, even if the game does not support one or the other. Here's the structure:
 
@@ -114,17 +114,9 @@ MPK P4 | 100352 | 32768
 SRAM | 133120 | 32768
 FLASH | 165888 | 131072
 
-### A proposal for enhanced MPK4 support...
-
-**This is mostly theoretical stuff and would rely on a full SRM implementation. Unlikely to bother.**
-
-The primary focus is MPKEdit is to read and write single 32 KiB .MPK files. The DexDrive format is supported for import-only, because it can be easily converted to a plain .MPK. Similar to .SRM, MPK4 format used by Raphnet contains 4 paks in one, and is currently supported by simply loading the first pak. This of course means an MPK4 that only has pak data in port 2-4 cannot be read.
-
-MPKEdit is not going to support '4 controllers' at once, because it's not an emulator. The best I can do is a**llow choosing which port (1-4) to load**. and the chosen port will be the port that gets updated.  Alternatively, one may be able to **switch between banks on-the-fly**.
+**A note about Raphnet MPK4 format:** Raphnet's N64 USB adapter defines a format called MPK4, which is just four 32,768 byte MPK files concatenated together. I believe the intention is that these represent controller ports 1 to 4. This system is similar to the above RetroArch scheme, but without the additional save types. Currently MPKEdit supports this by simply loading only P1 data. I have no clue if it's possible to have data in ports 2-4, considering the design of the adapter only has one or two controller ports.
 
 Luckily, detection is not an impossible task.
 
-- If a file's size is exactly 131072 bytes, we assume it contains 4 independent structures.
-- If a file's size is exactly 165888 bytes, we assume it is .SRM
-
-However, some substantial modifications will be needed to properly support both .SRM and MPK4.
+- If a file's size is exactly 131072 bytes, we assume it is MPK4.
+- If a file's size is exactly 165888 bytes, we assume it is .SRM.
