@@ -52,7 +52,7 @@ Offset | Size | Name
 0x00 | 32 | Note Entry
 0x20 | n × 256 | Raw save data
 
-The **Note Entry** is a raw data structure taken directly from MPK data. However, the two-byte **IndexTable entry point** located at offset `0x07` is not relevant in a note export, and has been specially repurposed as a file identifier, using the magic number `0xCAFE`. Immediately after this is the actual **save data itself**, of which the length will always be a multiple of 256. 
+The **Note Entry** is a raw data structure taken directly from MPK data. However, the two-byte **IndexTable entry point** located at offset `0x07` is not relevant in a note export, and has been specially repurposed as a file identifier, using the magic number `0xCAFE`. Immediately after this is the actual **save data itself**, of which the length will always be a multiple of 256. When importing this data, `0xCAFE` must be replaced with the correct entry point.
 
 To **detect Basic Note files**, it is only required to check for the existence of `0xCAFE` at offset `0x07`. 
 Optionally, you can check if **filesize minus 32 is a multiple of 256**. Going even further, check that bytes `0x0A` and `0x0B` both equal zero which can be used to strengthen the file magic.
