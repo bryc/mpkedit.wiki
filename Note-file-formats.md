@@ -62,6 +62,7 @@ Optionally, you can check if **filesize minus 32 is a multiple of 256**. Going e
 # Misc TODO (ignore)
 
 - Checksum likely to be added in the unused 16-bit space. Also likely to use existing hash algorithm MurmurHash128. Rationale for inclusion: It is an early warning system for potential data corruption. It will not fix problems, and problems are likely to be rare in most contexts, but can alert the user that something may have changed, either minor or major, that could compromise the file. It's a safety fallback, likely to not be needed, but if its ever needed, it could be a godsend. Reasons for accepting 16-bit instead of 32-bit: Technically the checksum is optional and only a nicety, we also don't rely on it for heavy parsing/validation, therefore, as a pure checksum, 16-bits really are sufficient, even for save files which may take up as much as 123 pages.
+  - Considerations: While MurmurHash128 is technically documented elsewhere, I fixed a few issues that make it incompatible with the original function. Implementers may see this as 'too much work' to deal with, and might prefer something 'more standard', or 'more simple'. CRC-16 comes with its own issues of quality and implementation ambiguity. And a simple checksum, even with certain basic improvements, still might be subject to additional implementation debugging time. The best course of action is to provide test strings with their expected values, and perhaps provide an example port in plain C as a guide (though JS is very C-like anyway, some syntax is less clear).
 
 <!--
 
