@@ -41,7 +41,6 @@ This is the actual timestamp priority:
 
 Note: The initial **Format version number** of `0x00` was used for a short period during initial implementation. It is obsolete, but MPKEdit supports it _just in case_ (Import only). **Supporting it is completely optional** (see code if desired), because likely no one even used it, and those who did can simply use MPKEdit to re-save. I only mention it here for completeness. It's essentially the same as version `0x01`, using the same **magic string**, but the comment data has a fixed length of 256 bytes, and stores an 8-bit NUL-terminated string using the `iso-8859-1` encoding (basically just extended ASCII). This was chosen to match the way DexDrive stored comments.
 
-Note: I am considering using a CRC-16 for the reserved data. It's only purpose would be to alert the user that the data is corrupted. Depending on how important that is will determine if I go that route. CRC-16 is not perfectly reliable if the data is too large.
 
 ## Basic Note file
 
@@ -56,3 +55,33 @@ The **Note Entry** is a raw data structure taken directly from MPK data. However
 
 To **detect Basic Note files**, it is only required to check for the existence of `0xCAFE` at offset `0x07`. 
 Optionally, you can check if **filesize minus 32 is a multiple of 256**. Going even further, check that bytes `0x0A` and `0x0B` both equal zero which can be used to strengthen the file magic.
+
+
+********************
+
+# Misc TODO (ignore)
+
+- Checksum likely to be added in the unused 16-bit space. Also likely to use existing hash algorithm MurmurHash128. Rationale for inclusion: It is an early warning system for potential data corruption. It will not fix problems, and problems are likely to be rare in most contexts, but can alert the user that something may have changed, either minor or major, that could compromise the file. It's a safety fallback, likely to not be needed, but if its ever needed, it could be a godsend. Reasons for accepting 16-bit instead of 32-bit: Technically the checksum is optional and only a nicety, we also don't rely on it for heavy parsing/validation, therefore, as a pure checksum, 16-bits really are sufficient, even for save files which may take up as much as 123 pages.
+
+<!--
+
+Note: I am considering using a CRC-16 for the reserved data. It's only purpose would be to alert the user that the data is corrupted. Depending on how important that is will determine if I go that route. CRC-16 is not perfectly reliable if the data is too large.
+
+Update: There's a high likelihood that I will indeed add a checksum. The simple reason, is that without a checksum, i
+
+Update: I will possibly add a 16-bit checksum. The reason is simple.
+
+* Without a checksum: You can only hope the data is safe.
+* With a checksum: If valid, there is a fair chance it is safe.
+
+A valid checksum is not a guarantee that your data is safe, and it can't help you if it becomes corrupt.
+But what it can do, is alert you, if a detectable problem actually exists in the data.
+Sometimes bitrot errors go undetected and cause very little damage, but there is still value in knowing.
+Perhaps an option to "skip" the error would also be valuable, so the user can assess the damage.
+Again, value in knowing and having the option to assess.
+
+However, there are concerns. We only have 16 bits of free space. This won't be a strong checksum. Some save files contain up to ~30 KB, which means our 16 bits are being stressed. So in theory, we want an algorithm that acts as a PRF; therefore a CRC-16 might be a poor choice. CRC-16 is ideal for short packets of data, and can be extremely effective in those scenarios, but we need to cover a much larger area. Therefore, the only viable option is to use a high quality PRF or hash.
+
+Ultimately, I will likely just use the current hash that already exists, MurmurHash128. Perhaps a XOR of all 4 results, and only using the first 16 bits.
+
+--> 
