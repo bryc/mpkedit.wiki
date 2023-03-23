@@ -74,27 +74,35 @@ Other finer points:
 
 ## Automatic ID repair
 
-*This issue will likely be resolved by studying libultra decomp and doing a custom port/full analysis.*
+*More insight to this issue might be obtained by a full reveng of the mempak lib.*
 
-Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data on a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums. On the other hand, the games provide a last ditch option to 'repair' or 'reformat' the pak, also providing a warning to indicate that data may be lost.
+Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data through a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums, while the mempak library code prompts the user to attempt a repair, with a warning to indicate that data may be lost.
 
-MPKEdit aims to do everything as correctly as possible, and so blindly taking a risk like that would be against the design philosophy. Not to mention, I don't want to concern the user with making such a choice unless absolutely necessary. There are already parts of MPKEdit that silently repair minor issues; the user doesn't need to be concerned about operations that are necessary and 100% risk-free.
+MPKEdit aims to do everything as correctly as possible, and so blindly taking a risk like that would be against my design philosophy. Not to mention, I don't want to concern the user with making such a choice unless absolutely necessary. There are already parts of MPKEdit that silently repair minor issues; the user doesn't need to be concerned about operations that are necessary and 100% risk-free.
 
 In any case, this issue appears relatively common, and it's not even the first time I've heard of a corrupt ID block getting in the way of valid data. So it looks like this issue should be fixed.
 
 The question then becomes, how can I detect this situation, and silently repair the ID block? It can't be too complicated or deeply nested in parsing logic; this is still the initial line of defense; and it has to be rock solid, as we don't want to let any invalid files in. So what are our options?
 
-I previously considered the parity of the ID blocks, but this doesn't appear universally reliable. The solution would have to be 100% reliable. There only seems to be one good option...
+I previously considered the parity of the ID blocks, but this doesn't appear universally reliable. The solution would have to be 100% reliable. I do have one possibility:
 
-#### IndexTable sanity
+#### IndexTable sanity check
 
-The IndexTable's structure is specific enough that it follows certain rules, that we may be able to exploit here.
+The IndexTable's structure is specific enough that it follows certain rules, that we may be able to easily exploit here.
 
 ![image](https://user-images.githubusercontent.com/1408749/129498556-fb9abee7-36db-49ac-9c2a-16f4030fdd29.png)
 
-In general, all the `00`s that are highlighted green _must be zero_. And because there's a backup of the IndexTable, we can do this test twice. Testing for the existence of 246 zero bytes in specific locations is likely an extremely good sanity check. And as a cherry on top, we can also verify the IndexTable checksums during the same process.
+All the `00`s that are highlighted green _must be_ zero. The adjacent values _must be_ either 1, 3 or 5-127. And because there's a backup of the IndexTable, we can do this test twice. Testing for the existence of 246 zero bytes alone, is potentially a useful sanity check.
 
-This seems to be the best option. Although there is one buggy DexDrive file that will fail this (1 out of ~500, so it's quite rare), so I'd have to look into that as well.
+Although there is one buggy DexDrive file that will fail this (1 out of ~500, so it's quite rare), so I'd have to look into that as well. Not to mention, if higher capacity MPK files ever catch on, these 'zero bytes' stop being zero. The rule is only possible when all MPK files are 32 KiB, but there's a hidden unused feature that breaks this rule, sadly.
+
+OK so, it's not perfect, but it could be just a few extra lines.. but what about option #2?
+
+#### Re-engineer `checkIndexes` to be reusable.
+
+The fact is, my `checkIndexes` function already checks for zero bytes, etc. But it goes beyond that, crossreferencing with note data. While it too, will need to be changed if support for higher capacity paks is ever added, re-using this function might be the best way to help us solve this ID repair issue.
+
+The logic is pretty simple.... If the ID area is completely corrupt, but the indexes/notes indicate valid data..., we should probably allow the file, and I guess, forcibly repair the checksum.
 
 ## Mupen64Plus-Next .SRM Support
 
