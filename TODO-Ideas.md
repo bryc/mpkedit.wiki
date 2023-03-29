@@ -75,6 +75,12 @@ Other finer points:
 
 ## Automatic ID repair
 
+Update: Rather than rework `checkIndexes`, I decided to make a new function, `checkIndexesFast`, which only does the bare minimum required. While this does mean that we spend more time checking if a file is invalid, I think the tradeoff is fair. It's a relatively quick function that doesn't do any expensive operations. It also only kicks in if the header is invalid. And it ultimately gives us the flexibility to confidently load files with a corrupt header, just like N64 hardware can do.
+
+What remains to be done, is the actual **ID repair operation**, which is a whole other bag of worms.
+
+****
+
 *More insight to this issue might be obtained by a full reveng of the mempak lib.*
 
 Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data through a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums, while the mempak library code prompts the user to attempt a repair, with a warning to indicate that data may be lost.
@@ -97,13 +103,7 @@ All the `00`s that are highlighted green _must be_ zero. The adjacent values _mu
 
 Although there is one buggy DexDrive file that will fail this (1 out of ~500, so it's quite rare), so I'd have to look into that as well. Not to mention, if higher capacity MPK files ever catch on, these 'zero bytes' stop being zero. The rule is only possible when all MPK files are 32 KiB, but there's a hidden unused feature that breaks this rule, sadly.
 
-OK so, it's not perfect, but it could be just a few extra lines.. but what about option #2?
-
-#### Re-engineer `checkIndexes` to be reusable.
-
-The fact is, my `checkIndexes` function already checks for zero bytes, etc. But it goes beyond that, crossreferencing with note data. While it too, will need to be changed if support for higher capacity paks is ever added, re-using this function might be the best way to help us solve this ID repair issue.
-
-The logic is pretty simple.... If the ID area is completely corrupt, but the indexes/notes indicate valid data..., we should probably allow the file, and I guess, forcibly repair the checksum.
+OK so, it's not perfect, but it could be just a few extra lines..
 
 ## Mupen64Plus-Next .SRM Support
 
