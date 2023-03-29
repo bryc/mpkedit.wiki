@@ -107,11 +107,12 @@ The logic is pretty simple.... If the ID area is completely corrupt, but the ind
 
 ## Mupen64Plus-Next .SRM Support
 
-Status: Finished, pending one potential minor enhancement. A possible concern of comments being lost within this mode should also be investigated. Might be due to the fact that .SRM files appear to save with 2048 extra bytes prepended, and also the fact that .SRM files cannot actually support comments.
+Status: 99% Done.
 
-MPKEdit can now detect these files, and import the P1 MPK data only. I have abandoned any possibility of outputting in this format. Some games (BattleTanx) allow you to save to a different port. It might be worthwhile to add a simple "port detector", which can check certain offsets to determine which port contains the actual note. However I have no intention to support the case where multiple ports contain notes, it will be handled as an error. Again, this implementation is strictly import-only, as the code and work required for a "full" implementation is not worth it.
+* Other save types are removed during saving. To remedy this, either an elegant solution, or significant restructuring is required.
+* Only Port 1 is used currently. Further enhancement could involve a "port detector"; which uses simple logic to determine which offsets contain actual notes. If only one of them contains notes, use that. If more than one does, throw error. This is an extreme edge case (BattleTanx), and likely isn't a simple change, so is not important.
 
-RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file allocates memory for all possible save data, even if the game does not support one or the other. Here's the structure:
+Further information: RetroArch's Mupen64Plus-Next emulator saves a single 290 KiB `.srm` file for each game. This file allocates memory for all possible save data, even if the game does not support one or the other. Here's the structure:
 
 Type | Offset | Size
 ---- | ------ | ----
