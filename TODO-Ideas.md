@@ -106,7 +106,7 @@ The logic is pretty simple.... If the ID area is completely corrupt, but the ind
 
 ## Mupen64Plus-Next .SRM Support
 
-Status: Finished, pending one potential minor enhancement. A possible concern of comments being lost within this mode should also be investigated.
+Status: Finished, pending one potential minor enhancement. A possible concern of comments being lost within this mode should also be investigated. Might be due to the fact that .SRM files appear to save with 2048 extra bytes prepended, and also the fact that .SRM files cannot actually support comments.
 
 MPKEdit can now detect these files, and import the P1 MPK data only. I have abandoned any possibility of outputting in this format. Some games (BattleTanx) allow you to save to a different port. It might be worthwhile to add a simple "port detector", which can check certain offsets to determine which port contains the actual note. However I have no intention to support the case where multiple ports contain notes, it will be handled as an error. Again, this implementation is strictly import-only, as the code and work required for a "full" implementation is not worth it.
 
