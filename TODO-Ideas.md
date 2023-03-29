@@ -1,6 +1,5 @@
 ## TODO
 * (Very High priority) When saving .SRM, use `confirm` box to ask the user to confirm if they want .SRM or .MPK. Or find a more elegant solution.
-* (Very High priority) Option to put timestamp in filenames instead of hash. I find it actually more useful.
 * (Very High priority) Add option to use **Basic note file**.
 * (Very High priority) Make comment box larger, or at least resizable; feels too small to read anything of value.
 * (Very High priority) Add timestamp support to the MPK Block format.
