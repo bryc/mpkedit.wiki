@@ -21,9 +21,6 @@ Honestly everything below here is pretty unimportant or not good enough to do.
 * (Medium priority) Develop heuristic detection ASCII GameCode/Company Code. Typically check if bit 7 is set. If check fails, display the hex as monospace text instead, e.g. DEADBEEF. This is simply to allow undocumented homebrew stuff to not look ugly.
 * (High priority) Add Note export to the detail modal. Not hugely important but seems like quality of life improvement.
 * (High priority) Incorporate deviceid bit check, and '01' bank check. **This is possibly unnecessary if I do the libultra port first**.
-  * Think about skipping the ID check entirely. Some MPK files can have a corrupt ID, but are recoverable. Perhaps a prompt such as "This 
-file appears corrupt, but may be repairable. Attempt repair?"
-
 ----
 
 ## TODO (Low priority)
