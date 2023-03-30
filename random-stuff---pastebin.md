@@ -59,7 +59,37 @@ const parityCheck = function(data) {
 }
 ```
 
+## Automatic ID repair
 
+Update: Rather than rework `checkIndexes`, I decided to make a new function, `checkIndexesFast`, which only does the bare minimum required. While this does mean that we spend more time checking if a file is invalid, I think the tradeoff is fair. It's a relatively quick function that doesn't do any expensive operations. It also only kicks in if the header is invalid. And it ultimately gives us the flexibility to confidently load files with a corrupt header, just like N64 hardware can do.
+
+What remains to be done, is the actual **ID repair operation**, which is a whole other bag of worms.
+
+****
+
+*More insight to this issue might be obtained by a full reveng of the mempak lib.*
+
+Two users have shown examples of MPK files which do not load in MPKEdit, yet are able to repair the data through a real game. This happens because MPKEdit rejects any MPK files which fail all four checksums, while the mempak library code prompts the user to attempt a repair, with a warning to indicate that data may be lost.
+
+MPKEdit aims to do everything as correctly as possible, and so blindly taking a risk like that would be against my design philosophy. Not to mention, I don't want to concern the user with making such a choice unless absolutely necessary. There are already parts of MPKEdit that silently repair minor issues; the user doesn't need to be concerned about operations that are necessary and 100% risk-free.
+
+In any case, this issue appears relatively common, and it's not even the first time I've heard of a corrupt ID block getting in the way of valid data. So it looks like this issue should be fixed.
+
+The question then becomes, how can I detect this situation, and silently repair the ID block? It can't be too complicated or deeply nested in parsing logic; this is still the initial line of defense; and it has to be rock solid, as we don't want to let any invalid files in. So what are our options?
+
+I previously considered the parity of the ID blocks, but this doesn't appear universally reliable. The solution would have to be 100% reliable. I do have one possibility:
+
+#### IndexTable sanity check
+
+The IndexTable's structure is specific enough that it follows certain rules, that we may be able to easily exploit here.
+
+![image](https://user-images.githubusercontent.com/1408749/129498556-fb9abee7-36db-49ac-9c2a-16f4030fdd29.png)
+
+All the `00`s that are highlighted green _must be_ zero. The adjacent values _must be_ either 1, 3 or 5-127. And because there's a backup of the IndexTable, we can do this test twice. Testing for the existence of 246 zero bytes alone, is potentially a useful sanity check.
+
+Although there is one buggy DexDrive file that will fail this (1 out of ~500, so it's quite rare), so I'd have to look into that as well. Not to mention, if higher capacity MPK files ever catch on, these 'zero bytes' stop being zero. The rule is only possible when all MPK files are 32 KiB, but there's a hidden unused feature that breaks this rule, sadly.
+
+OK so, it's not perfect, but it could be just a few extra lines..
 
 # Refactoring Notes
 
