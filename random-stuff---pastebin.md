@@ -1,5 +1,66 @@
 A pastebin of sorts.
 
+# Header ID Heuristics
+
+This was intended to improve the accuracy of parsing when trying to repair corrupt data.
+The concern was spending a lot of computation reading data from irrelevant files. I want to be able to reject files as quickly as possible. I also didn't want to rely on specific file extensions, as that "whitelist" approach is lazy and requires adding multiple new extensions as they appear.
+
+This whole issue stems from the fact that my `checkHeader` function is too strict. In rare cases, the "ID" of a Controller Pak becomes corrupt (meaning, its checksum, and the backup checksums, become wrong). When this occurs, there is no reliable way to automatically detect and repair it, without inferring that the rest if the filesystem is still in tact.
+
+And the simplest solution is to just _let it fail_, and continue to parse the filesystem anyway. But considering how verbose my main parser is, I wasn't comfortable allowing .ZIP files to get that far, I wanted a relatively quick and efficient way to reject files before it got that far.
+
+I came up with a simplified version of the filesystem parser, which only checks whether its basic state is legal. I was pretty happy with this, it seemed short and simple enough.
+
+But then I said _what if_, and wondered if I could reliably reject files even before the filesystem needs to be parsed. This was the result.
+
+The idea was, I would exploit some facts about how the ID blocks work, mainly the fact that there's intended to be 4 identical copies of the data. I then looked into strengthening it by involving an important byte value. Basically the bank size is stored here, and as to be exactly `0x01`, or things blow up.
+
+It was imperfect, as the fact that I'm trying to recover corrupt data means there might be corruptions in this data, and there are. So I decided to make a 'score' system, which gives a confidence level of how similar they are. But again, I found this to be not quite reliable, so I had to add in further checks.
+
+Ultimately I was left with too much code, and not enough assurances. It's a nice function, but its liable to reject a file that can still be parsed by the checking the indextable.
+
+Also the fact that it technically makes the code longer to run, which is exactly what I'm trying to do, and the Index checker itself, is much more a reliable indicator.
+
+```js
+const parityCheck = function(data) {
+  let zum = 0, sum = 0, bank = true;
+  
+  if(data[0x20+26] != 0x01 ||
+     data[0x60+26] != 0x01 ||
+	 data[0x80+26] != 0x01 ||
+	 data[0xC0+26] != 0x01) {
+    bank = false; console.log("BAD");
+	 }
+  
+  for(let i = 0; i < 32; i++) {
+    let a = data[0x20+i], b = data[0x60+i],
+        c = data[0x80+i], d = data[0xC0+i];
+	zum += a+b+c+d;
+    switch (true) {
+      case (a==b && b==c && c==d):
+        sum++; break;
+      case (a==b && b==c || a==c && c==d ||
+            b==c && c==d || a==b && b==d):
+        sum+=0.75; break;
+      default:
+        break;
+    }
+  }
+  console.log(sum, zum);
+  
+  // if all bytes were zero, we can skip
+  if(zum === 0) return false;
+  // some valid files have invalid bank value, but usually sum=32
+  else if(bank == false && sum == 32) return true; 
+  // some files have a valid bank value, but sum >=29
+  else if(bank == true && sum >= 29) return true;
+  
+  return false;
+}
+```
+
+
+
 # Refactoring Notes
 
 These are notes for the refactor. In general, I'm going to be reviewing every line of code, checking for any errors, or ways to optimize and improve the code's structure and readability. I need to add comments badly, so I will be commenting the code heavily.
