@@ -34,6 +34,7 @@ Honestly everything below here is pretty unimportant or not good enough to do.
 * (Low priority) Hex view: Display save data as raw hex/ascii. **Currently done for note table data**
   * Per-game data parsing engine for displaying save variable contents.
 * (Medium priority) Allow user to specify/modify output filename. Not really an issue if the user already supplies a MPK file. Perhaps, specify the name for "New.mpk" on launch?
+* (Silly idea) Investigate the effectiveness of a bit-flip recovery scheme in the header. If a checksum becomes corrupt by a single bit flip, can we safely repair it? Is it a good idea? Is it redundant?
 
 # Main Tasks
 
