@@ -5,6 +5,7 @@
   * To clarify, MPKEdit detects loaded .SRM format from Mupen64Plus. Saving will keep the structure. The option to get plain .MPK for other emulators/purposes would be useful.
 * (Very High priority) Add timestamp support to the MPKMeta format.
 * (Medium priority) Fix bug in pixicon - top right pixel is missing.
+  * Rename references to "icons" to "pixicons".
 * (Medium priority) More robust NoteName editing (deal with extension issue.)
 * (Medium priority) Do a direct libultra port for comparing parsing results. Could be very insightful.
   * Design test cases that libultra can repair but not MPKEdit. Improve `checkIndexes`.
