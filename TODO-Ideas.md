@@ -3,7 +3,7 @@
 * (Very High priority) Add option to use **Basic note file**.
   * ![image](https://github.com/bryc/mpkedit/assets/1408749/44d4a863-028e-4934-ab68-04e97e180813)
   * Rationale? My MPKNote header only adds comments and a timestamp. Some apps may use the more pure original format. However this **should only affect saving notes that have no comments**, and should not be enabled by default. So yeah, mostly this will be useful for legacy software that does not support the new header; I think raphnet is the only software potentially affected, but having this option enables flexibility.
-  * Why not default behavior? Because internal timestamps are more reliable than "date modified" in many respects; I and perhaps others might appreciate the piece of mind of having an internal timestamp, if somehow the "date modified" field is lost somehow (during file transfer/upload etc).
+  * Why not default behavior? Because internal timestamps are more reliable than "date modified" in many respects; I and perhaps others might appreciate the piece of mind of having an internal timestamp, if somehow the "date modified" field is lost somehow (during file transfer/upload etc). The additional header is also quite compact, and relatively straight-forward.
 * (Very High priority) When saving .SRM, use `confirm` box to ask the user to confirm if they want .SRM or .MPK. Or find a more elegant solution.
   * To clarify, MPKEdit detects loaded .SRM format from Mupen64Plus. Saving will keep the structure. The option to get plain .MPK for other emulators/purposes would be useful.
 * (Very High priority) Add timestamp support to the MPKMeta format.
