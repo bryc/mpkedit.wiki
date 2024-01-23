@@ -23,5 +23,6 @@ To the end user, this will appear as if one of their save files were deleted, bu
 There are some caveats to be aware of.
 
 * If one of a note's indexes turns into 0x01, it will be interpreted as a valid end marker. Potentially this means that the file will be truncated, and will essentially be corrupt. An invalid key index would also be created, and this will end up being erased. In theory this could be detected by counting the number of End markers, but I'm unsure if a truly reliable course of action could be applied.
-* * I verified that Libultra will truncate the affected note; it can't detect that the note was resized.
+* * I verified that Libultra will truncate the affected note; it can't detect that the note was resized. No change necessary to match.
 * If a corruption occurs that causes one index chain to connect to another index chain, the possibility of needing to erase both may arise.
+* * Libultra will erase BOTH notes if they contain a duplicate index. MPKEdit currently refuses to load this file due to the fact "duplicate indexes" cause a critical error.
