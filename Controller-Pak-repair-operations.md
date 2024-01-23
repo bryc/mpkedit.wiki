@@ -56,3 +56,50 @@ I suppose it might be worth reviewing the file detection scheme, to determine wh
 
 .bak = Backup files, often created by hex editors like HxD.
 ```
+
+## checkHeader
+`checkHeader` is the first line of defense when checking if a Controller Pak is valid. It contains four checksum-protected blocks.
+
+#### Step 1
+
+The first thing it does is attempt to verify that the four checksums are correct. At least one checksum needs to be correct to pass this test. There's a built-in fix that can detect bugged DexDrive data that is known to have an incorrect checksum.
+
+#### Step 2
+
+If all four checksums are incorrect, we enter the "ID Repair" stage. Normally this would be the end and we would reject the file as corrupt, but Libultra is entirely capable of recovering data even if the checksums are all incorrect.
+
+The first thing we do is a quick sanity check. There are 8 unused bytes in the IndexTable that are normally zero. This test can be done twice; one for primary, and another for backup.
+
+The idea is that it's cheaper to stop here if the test fails than proceed. Whether this is smart or misguided is for you to decide.
+
+There are two known cases where this data is not zero, and there's added support to detect these additional cases.
+
+#### Step 3
+
+So if the checksum fails and the sanity check passes, we reach "Fast IndexTable check" stage.
+
+The idea here is that there are some fundamental logical truths to the structure of a valid IndexTable.
+
+1. The IndexTable has a backup copy, and under ideal conditions it is identical to the primary copy. While indeed a backup can allow a corrupt primary to be restored, considering this check only occurs in the rare circumstance that all 4 header checksums failed, I think verifying equality at this stage is a reasonable and effective sanity check.
+    * In theory, we could prioritize an `OR` validation of primary/backup. If only one passes, the other is corrupt. In this case, an equality check could be considered overkill.
+2. Under the assumption of the default bank size, we know certain bytes can only be zero, and other bytes can only be within 5-127 or 3.
+3. It should never be possible to find duplicate indexes being used. This implies two files share data, which is simply impossible. This particular rule is probably the most "foolproof", however it requires keeping a lookup table, which is still relatively fast.
+
+This particular loop will `return false` if it encounters bad data.
+
+However, it doesn't stop yet. It then checks the 8-bit checksum of the primary table.
+
+If the IndexTable checksum fails, it will do make a final effort:
+
+1. Check if at least 7 bits of the primary checksum are correct.
+2. Check if the backup checksum is identical to the primary checksum. (Which is actually a bug.. hmmm). I suppose my intention was to check if the backup checksum was valid, but I think this is NOT correct?
+
+And that's it.
+
+#### Step 4
+
+After all 4 checksums have failed, and we performed a quick check of the filesystem, and it passes fully, we have reached this stage.
+
+Simply put, it will proceed loading the file as if nothing happened.
+
+On a real Controller Pak, I imagine it would be important to write a correct checksum at this time, as well as the required bits.
