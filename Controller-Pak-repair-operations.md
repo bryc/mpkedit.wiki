@@ -103,3 +103,9 @@ After all 4 checksums have failed, and we performed a quick check of the filesys
 Simply put, it will proceed loading the file as if nothing happened.
 
 On a real Controller Pak, I imagine it would be important to write a correct checksum at this time, as well as the required bits.
+
+# readNotes
+
+When checkHeader passes, it becomes time to read the `NoteTable` data.
+
+The reason we want to do this first, is because it holds the `startIndex` for each note. This is information we can use to corroborate the integrity of the IndexTable. 
