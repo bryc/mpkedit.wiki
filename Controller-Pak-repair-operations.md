@@ -10,7 +10,7 @@ I've known that Libultra was able to fix file indexing errors that MPKEdit could
 
 The main concern is that I don't want to undermine the strictness of the validator; because it must serve as a file-format detector as well. So I'll have to maintain a balance.
 
-# Step 1
+# Phase 1
 
 The first update I got working is able to erase any **key indexes** which aren't associated with a **note**. Basically, every file on a Controller Pak specifies a **starting index**, also known as an _entry point_. By taking advantage of certain logic, we can find all the starting indexes without even looking at the Note Table. And we can also recognize that the starting indexes in the Note Table should correspond exactly to the key indexes. If any key index was found that is not in the Note Table, we can assume that it's invalid, because it represents unreachable data. In theory it may represent recoverable data, but it would require outside intervention and is not the responsibility of a general library.
 
