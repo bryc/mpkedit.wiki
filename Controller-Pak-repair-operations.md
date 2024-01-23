@@ -27,3 +27,7 @@ There are some caveats to be aware of.
 * If a corruption occurs that causes one index chain to connect to another index chain, the possibility of needing to erase both may arise.
 * * Libultra will erase BOTH notes if they contain a duplicate index. MPKEdit currently refuses to load this file due to the fact "duplicate indexes" cause a critical error.
 * * Even if I allow execution to continue, the duplicate index usage requires separate additional handling.
+
+# Phase 2
+
+* Libultra indeed requires the left digit to be zero, but it only erases the note. MPKEdit requires _ALL_ digits to be zero, which is true for any C-Pak using the default bank size. In theory, Libultra could avoid actually recover this data by simply forcing it to be zero again with the assumption that it is out of range on default bank size. But I'm not sure if MPKEdit itself could afford to be this lenient. This may be something exclusive to the Libdragon port.
