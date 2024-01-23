@@ -38,7 +38,7 @@ There are some caveats to be aware of.
 I suppose it might be worth reviewing the file detection scheme, to determine what is safe and what isn't.
 
 * Any file is accepted. The maximum file size is 290 KiB (296,960 bytes). The reason for this maximum is to support Mupen64plus files.
-* While 32,768 is the typical size of a Controller Pak, it cannot be relied on extensively due to my block footer used for storing timestamps and comments, which causes a variable file size.
+* While 32,768 is the typical size of a Controller Pak, it cannot be relied on extensively due to my block footer used for storing timestamps and comments, which causes a variable file size. There may also be truncated Controller Pak files, but this would be rare.
 * There is currently no restriction on accepted file extensions. If I start to use one, here is the list of known extensions:
 ```
 .note = MPKEdit note file.
