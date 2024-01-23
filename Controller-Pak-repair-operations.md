@@ -1,0 +1,26 @@
+# Background
+
+The focus of MPKEdit's parser had always been *strict detection of valid data*. Because the user can attempt to load any file, and MPKEdit can support multiple filetypes, I wanted to ensure that if a file loaded, you knew it had passed rigorous validity testing and was not corrupt. I felt this was important, because the actual C-Pak filesystem data structure is unfortunately not strongly defined.
+
+However, Controller Paks are sometimes subject to corruption. Libultra, the official library that contains the code which handles Controller Pak operations, does not need to do any strict file detection; it can always assume that the input data will only ever be a Controller Pak, and so it can loosen up on the strictness of its checks.
+
+Therefore, it can focus straight away on detecting corrupt data, repairing it as much as possible, and even reformatting the filesystem to an empty state as a final resort.
+
+I've known that Libultra was able to fix file indexing errors that MPKEdit could not. That is to say, MPKEdit would reject a file that Libultra would be able to repair and load. And I wanted to explore the possibility of matching this support in MPKEdit.
+
+The main concern is that I don't want to undermine the strictness of the validator; because it must serve as a file-format detector as well. So I'll have to maintain a balance.
+
+# Step 1
+
+The first update I got working is able to erase any **key indexes** which aren't associated with a **note**. Basically, every file on a Controller Pak specifies a **starting index**, also known as an _entry point_. By taking advantage of certain logic, we can find all the starting indexes without even looking at the Note Table. And we can also recognize that the starting indexes in the Note Table should correspond exactly to the key indexes. If any key index was found that is not in the Note Table, we can assume that it's invalid, because it represents unreachable data. In theory it may represent recoverable data, but it would require outside intervention and is not the responsibility of a general library.
+
+In any case, what this update does is erase any Notes whose indexes have no end marker, and also it will erase indexes associated with a key index that doesn't exist in the NoteTable. A single bitflip could allow this to occur, causing a break in the chain of a particular note's data sequence.
+
+To the end user, this will appear as if one of their save files were deleted, but the remaining data is kept in tact. This is the only acceptable action.
+
+### Caveats
+
+There are some caveats to be aware of.
+
+* If one of a note's indexes turns into 0x01, it will be interpreted as a valid end marker. Potentially this means that the file will be truncated, and will essentially be corrupt. An invalid key index would also be created, and this will end up being erased. In theory this could be detected by counting the number of End markers, but I'm unsure if a truly reliable course of action could be applied.
+* If a corruption occurs that causes one index chain to connect to another index chain, the possibility of needing to erase both may arise.
