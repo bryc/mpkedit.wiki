@@ -26,3 +26,4 @@ There are some caveats to be aware of.
 * * I verified that Libultra will truncate the affected note; it can't detect that the note was resized. No change necessary to match.
 * If a corruption occurs that causes one index chain to connect to another index chain, the possibility of needing to erase both may arise.
 * * Libultra will erase BOTH notes if they contain a duplicate index. MPKEdit currently refuses to load this file due to the fact "duplicate indexes" cause a critical error.
+* * Even if I allow execution to continue, the duplicate index usage requires separate additional handling.
