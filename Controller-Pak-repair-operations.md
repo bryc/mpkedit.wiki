@@ -31,3 +31,28 @@ There are some caveats to be aware of.
 # Phase 2
 
 * Libultra indeed requires the left digit to be zero, but it only erases the note. MPKEdit requires _ALL_ digits to be zero, which is true for any C-Pak using the default bank size. In theory, Libultra could avoid actually recover this data by simply forcing it to be zero again with the assumption that it is out of range on default bank size. But I'm not sure if MPKEdit itself could afford to be this lenient. This may be something exclusive to the Libdragon port.
+
+
+# Re-evaluate file detection?
+
+I suppose it might be worth reviewing the file detection scheme, to determine what is safe and what isn't.
+
+* Any file is accepted. The maximum file size is 290 KiB (296,960 bytes). The reason for this maximum is to support Mupen64plus files.
+* While 32,768 is the typical size of a Controller Pak, it cannot be relied on extensively due to my block footer used for storing timestamps and comments, which causes a variable file size.
+* There is currently no restriction on accepted file extensions. If I start to use one, here is the list of known extensions:
+```
+.note = MPKEdit note file.
+.rawnote = Raw note data (identifiable info in filename).
+.mpk = Standard single Controller Pak dump (32,768 bytes / 32 KiB)
+.pak = Used by the Ares emulator.
+.srm = Used by RetroArch save files.
+.n64 = DexDrive single Controller Pak dump (36,928 bytes / 36 KiB)
+.bin = Generic binary file. Used by 64drive for virtual paks (virtpak1.bin, virtpak4.bin)
+
+.cpk = Rare, but potentially used before.
+.cpak = Rare, but potentially used before.
+.mempak = Rare, but potentially used before.
+.sav = Unknown, but a generic extension used for emulator save files.
+
+.bak = Backup files, often created by hex editors like HxD.
+```
