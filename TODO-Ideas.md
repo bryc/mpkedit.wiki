@@ -54,6 +54,20 @@ For added flexibility, I could convert the two buttons, Delete and Export, into 
 
 This could facilitate certain new options like 'Add to Archive' more cleanly.
 
+## Copy a note from one C-Pak to another
+
+It's possible to save notes as .note files, and these files can be loaded into any .mpk manually. And it's actually kind of flexible to keep your notes outside of a .MPK file, to be free of the 16-note limitation.
+
+But there's no reason we can't provide added convenience. At first I considered adding a tabbed interface, but this would be a lot of extra code.
+
+But there may be another way.
+
+We could use the Clipboard itself. Of course this would overwrite people's clipboard... but it'd be the easiest method.
+
+Another option would be to use Local Storage or IndexedDB to sort of store a 'temp' file that can be easily moved to and from .MPK files.
+In theory this could be integrated into the "Archive / Database" idea. It being permanent, but with a temporary section for copying between two tabs.
+
+One problem with this is that any custom visual indicator would not be instantly updated between tabs. There might be a way to do it using timers or events though.
 
 ## Archive / Database pane
 
